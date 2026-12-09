@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLIND SPOT — CS2</title>
+
+  <!-- Подключаю шрифты с кириллицей, ничего лишнего -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind для базовой сетки и отступов -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ground: '#0b0c0e',
+            surface: '#111317',
+            surfaceAlt: '#15181d',
+            ink: '#e4e8ed',
+            muted: '#8c96a2',
+            steel: '#8399ad',
+            crimson: '#b84646',
+          },
+          borderRadius: {
+            none: '0px',
+            sm: '2px',
+            DEFAULT: '2px',
+            md: '3px',
+            lg: '4px',
+            xl: '4px',
+            full: '9999px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Простой тёмный фон без фоновых сеток и подсветок */
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0b0c0e;
+      color: #e4e8ed;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Живой тонкий маркер у активной ссылки навигации при наведении */
+    nav a:not(.border):hover {
+      text-decoration: underline;
+      text-decoration-color: rgba(131, 153, 173, 0.55);
+      text-underline-offset: 6px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272c35;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a4250;
+    }
+  </style>
+</head>
+<body class="bg-ground text-ink antialiased flex flex-col min-h-screen">
+
+  <!-- Шапка -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-ground/95">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5 py-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel">
+        <span class="font-mono text-sm sm:text-base font-medium tracking-[0.14em] text-white">
+          BLIND SPOT
+        </span>
+        <span class="border border-steel/40 px-1.5 py-0.5 font-mono text-[11px] text-steel">
+          CS2
+        </span>
+      </a>
+
+      <!-- Навигация по разделам -->
+      <nav aria-label="Навигация по разделам" class="hidden sm:flex items-center gap-5">
+        <a href="#roster" data-i18n="nav_roster" class="text-sm text-muted transition-colors hover:text-white">
+          Состав
+        </a>
+        <a href="#matches" data-i18n="nav_matches" class="text-sm text-muted transition-colors hover:text-white">
+          Игры
+        </a>
+        <a href="#format" data-i18n="nav_format" class="text-sm text-muted transition-colors hover:text-white">
+          Формат
+        </a>
+        <a href="#join" data-i18n="nav_join" class="border border-white/15 bg-surface px-3 py-1.5 text-sm text-white transition-colors hover:border-steel/50">
+          Вступить
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Переключатель языка RU / EN -->
+        <div role="group" aria-label="Language / Язык" class="inline-flex border border-white/15 bg-surface">
+          <button
+            id="lang-ru-btn"
+            type="button"
+            data-lang="ru"
+            aria-pressed="true"
+            class="px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white"
+          >
+            RU
+          </button>
+          <button
+            id="lang-en-btn"
+            type="button"
+            data-lang="en"
+            aria-pressed="false"
+            class="border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white"
+          >
+            EN
+          </button>
+        </div>
+
+        <!-- Кнопка меню для телефона -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Открыть меню"
+          class="inline-flex sm:hidden items-center justify-center border border-white/15 bg-surface px-2.5 py-1.5 font-mono text-xs text-muted hover:border-steel/40 hover:text-white"
+        >
+          <span id="mobile-menu-label">МЕНЮ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее меню на мобилке -->
+    <div id="mobile-nav" class="hidden sm:hidden border-t border-white/10 bg-surface px-4 py-2.5">
+      <nav aria-label="Мобильная навигация" class="flex flex-col divide-y divide-white/5">
+        <a href="#roster" data-i18n="nav_roster" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
+          Состав
+        </a>
+        <a href="#matches" data-i18n="nav_matches" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
+          Игры
+        </a>
+        <a href="#format" data-i18n="nav_format" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
+          Формат
+        </a>
+        <a href="#join" data-i18n="nav_join" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
+          Вступить
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Первый экран -->
+    <section class="border-b border-white/10 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 font-mono text-xs text-steel">
+            <span class="inline-block h-1.5 w-1.5 bg-crimson" aria-hidden="true"></span>
+            <span data-i18n="hero_tag">COUNTER-STRIKE 2 // КОМАНДА</span>
+          </div>
+
+          <h1 class="mt-3 font-mono text-3xl sm:text-5xl font-medium tracking-[0.08em] text-white">
+            BLIND SPOT
+          </h1>
+
+          <p data-i18n="hero_desc" class="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
+            Собираем рабочий стак по CS2 без пафоса, криков и лишнего шума. Смотрим демки, гоняем праки, не тильтуем после проигранного пистолета и держим нормальный темп.
+          </p>
+
+          <!-- Две кнопки перехода -->
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#roster"
+              data-i18n="hero_cta_roster"
+              class="inline-flex w-full sm:w-auto items-center justify-center border border-steel/50 bg-steel/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-steel hover:bg-steel/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+            >
+              К составу и слотам
+            </a>
+
+            <a
+              href="#join"
+              data-i18n="hero_cta_join"
+              class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/50 bg-crimson/10 px-5 py-2.5 text-sm font-medium text-[#f0d0d0] transition-colors hover:border-crimson hover:bg-crimson/20 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
+            >
+              Как вступить
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Состав и слоты -->
+    <section id="roster" class="border-b border-white/10 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 data-i18n="roster_title" class="text-xl sm:text-2xl font-semibold text-white">
+              Состав и слоты
+            </h2>
+            <p data-i18n="roster_desc" class="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
+              Кто сейчас в строю и какие места ещё пустуют. Всё лежит в обычном массиве внизу файла — залез, поправил пару строк и залил на GitHub.
+            </p>
+          </div>
+
+          <!-- Фильтр по статусам -->
+          <div
+            id="status-filters"
+            role="group"
+            aria-label="Фильтр по статусу"
+            class="flex flex-wrap items-center gap-1.5"
+          >
+            <!-- Кнопки фильтров подставит скрипт -->
+          </div>
+        </div>
+
+        <!-- Карточки -->
+        <div id="roster-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Карточки рисуются через JS из ROSTER_SLOTS -->
+        </div>
+
+        <!-- Если по фильтру пусто -->
+        <div
+          id="roster-empty"
+          data-i18n="roster_empty"
+          class="hidden mt-6 border border-white/10 bg-surface p-6 text-sm text-muted"
+        >
+          По такому статусу сейчас никого нет.
+        </div>
+      </div>
+    </section>
+
+    <!-- Прошедшие игры: праки и официалки -->
+    <section id="matches" class="border-b border-white/10 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 data-i18n="matches_title" class="text-xl sm:text-2xl font-semibold text-white">
+            Прошедшие игры
+          </h2>
+          <p data-i18n="matches_desc" class="mt-1.5 text-sm leading-relaxed text-muted">
+            Короткий журнал того, что уже отыграли. Праки и официалки разведены по двум разным массивам в скрипте, чтобы не смешивать тренировки с турнирами.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <!-- Левое окно: праки -->
+          <div class="border border-white/10 bg-surface p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <h3 data-i18n="pracs_heading" class="font-mono text-sm font-medium text-steel">
+                Праки
+              </h3>
+              <span id="pracs-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
+            </div>
+
+            <div id="pracs-list" class="mt-3 divide-y divide-white/10">
+              <!-- Элементы подставит скрипт из PAST_PRACS -->
+            </div>
+          </div>
+
+          <!-- Правое окно: официалки -->
+          <div class="border border-white/10 bg-surface p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <h3 data-i18n="officials_heading" class="font-mono text-sm font-medium text-crimson">
+                Официалки
+              </h3>
+              <span id="officials-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
+            </div>
+
+            <div id="officials-list" class="mt-3 divide-y divide-white/10">
+              <!-- Элементы подставит скрипт из PAST_OFFICIALS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Формат игры и вступление -->
+    <section id="format" class="border-b border-white/10 py-14 sm:py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <h2 data-i18n="format_title" class="text-xl sm:text-2xl font-semibold text-white">
+            Формат и как вступить
+          </h2>
+          <p data-i18n="format_desc" class="mt-2 text-sm sm:text-base leading-relaxed text-muted">
+            Нам важнее нормальный график, спокойная голова и желание реально разбираться в игре, чем громкие слова и пропажи после пары вечеров.
+          </p>
+        </div>
+
+        <!-- Как устроен процесс -->
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+            <h3 data-i18n="fmt_card1_title" class="font-mono text-sm font-medium text-steel">
+              ПРАКТИКА И РАСПИСАНИЕ
+            </h3>
+            <p data-i18n="fmt_card1_desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Заходим в оговорённые часы на праки, миксы и заготовки. Если план срывается — пишем заранее, без «ой, забыл».
+            </p>
+          </div>
+
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+            <h3 data-i18n="fmt_card2_title" class="font-mono text-sm font-medium text-steel">
+              РАЗБОР ИГР
+            </h3>
+            <p data-i18n="fmt_card2_desc" class="mt-2 text-sm leading-relaxed text-muted">
+              После каток глядим проблемные раунды, тайминги и смоки. Не ищем козла отпущения — просто чиним то, что развалилось.
+            </p>
+          </div>
+
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+            <h3 data-i18n="fmt_card3_title" class="font-mono text-sm font-medium text-steel">
+              СВЯЗЬ И КОЛЛЫ
+            </h3>
+            <p data-i18n="fmt_card3_desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Короткая инфа по делу, тишина в клатчах и никакой истерики, если кто-то не дожал 1v2.
+            </p>
+          </div>
+
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+            <h3 data-i18n="fmt_card4_title" class="font-mono text-sm font-medium text-steel">
+              ПРОСМОТР
+            </h3>
+            <p data-i18n="fmt_card4_desc" class="mt-2 text-sm leading-relaxed text-muted">
+              Сначала катаем несколько тестовых сессий вместе, чтобы понять, сходимся ли по темпу, времени и общению.
+            </p>
+          </div>
+        </div>
+
+        <!-- Шаги для отклика и контакт -->
+        <div id="join" class="mt-10 scroll-mt-20 grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <!-- Шаги -->
+          <div class="lg:col-span-7 border border-white/10 bg-surface p-5 sm:p-6">
+            <h3 data-i18n="steps_title" class="font-mono text-sm font-medium text-white">
+              КАК ОТКЛИКНУТЬСЯ
+            </h3>
+
+            <ol class="mt-4 space-y-4 text-sm">
+              <li class="flex gap-3">
+                <span class="font-mono text-steel">01.</span>
+                <p class="leading-relaxed text-muted">
+                  <span data-i18n="step1_lead" class="font-medium text-ink">Глянь слоты выше.</span>
+                  <span data-i18n="step1_body">Убедись, что есть подходящий статус или свободное место.</span>
+                </p>
+              </li>
+
+              <li class="flex gap-3">
+                <span class="font-mono text-steel">02.</span>
+                <p class="leading-relaxed text-muted">
+                  <span data-i18n="step2_lead" class="font-medium text-ink">Напиши в контакт.</span>
+                  <span data-i18n="step2_body">Коротко скинь ссылку на профиль/аккаунт, напиши свой прайм по времени и как смотришь на командную игру.</span>
+                </p>
+              </li>
+
+              <li class="flex gap-3">
+                <span class="font-mono text-steel">03.</span>
+                <p class="leading-relaxed text-muted">
+                  <span data-i18n="step3_lead" class="font-medium text-ink">Пообщаемся и потестим.</span>
+                  <span data-i18n="step3_body">Если всё сходится — зайдём в войс, обсудим детали и сыграем пару тестовых игр.</span>
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Контакт -->
+          <div class="lg:col-span-5 flex flex-col justify-between border border-white/10 bg-surface p-5 sm:p-6">
+            <div>
+              <div class="flex items-center gap-2 font-mono text-xs text-crimson">
+                <span class="inline-block h-1.5 w-1.5 bg-crimson" aria-hidden="true"></span>
+                <span data-i18n="contact_kicker">КОНТАКТ ДЛЯ ОТКЛИКА</span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                <span data-i18n="contact_hint_pre">Ниже заглушка контакта — впиши свой ник или ссылку в</span>
+                <code class="font-mono text-xs text-ink">CONTACT_CONFIG</code>
+                <span data-i18n="contact_hint_post">внизу файла.</span>
+              </p>
+
+              <div class="mt-4 border border-white/10 bg-ground p-3.5">
+                <div data-i18n="contact_label" class="font-mono text-[11px] text-muted">КОНТАКТ</div>
+                <div id="contact-handle-display" class="mt-1 break-all font-mono text-sm text-white">
+                  <!-- Подставит скрипт -->
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-2.5">
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <button
+                  id="copy-contact-btn"
+                  type="button"
+                  class="flex-1 border border-steel/50 bg-steel/15 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-steel hover:bg-steel/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+                >
+                  <span id="copy-contact-label" data-i18n="copy_btn">Скопировать контакт</span>
+                </button>
+
+                <a
+                  id="contact-link-btn"
+                  href="#join"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="open_btn"
+                  class="inline-flex items-center justify-center border border-white/15 bg-surfaceAlt px-4 py-2.5 text-sm text-ink transition-colors hover:border-steel/40 hover:text-white"
+                >
+                  Открыть
+                </a>
+              </div>
+
+              <!-- Сообщение о копировании вместо alert -->
+              <div
+                id="feedback-banner"
+                role="status"
+                aria-live="polite"
+                class="hidden border border-steel/40 bg-steel/10 px-3 py-2 font-mono text-xs text-ink"
+              >
+                <!-- Текст подставит скрипт -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Футер -->
+  <footer class="bg-ground">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-4 py-6 sm:flex-row sm:items-center sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <span class="font-mono text-xs font-medium tracking-[0.14em] text-white">
+          BLIND SPOT
+        </span>
+        <span class="border border-white/15 px-1.5 py-0.5 font-mono text-[10px] text-muted">
+          CS2
+        </span>
+      </div>
+      <p data-i18n="footer_note" class="font-mono text-xs text-muted">
+        CS2 squad page • без лишнего шума
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Сюда вписываю слоты состава и статусы.
+    // Для status удобно использовать ключи "in_roster", "on_trial", "open_slot" или свой текст.
+    // Поля title, slotType, note можно задавать обычной строкой или объектом { ru, en }.
+    const ROSTER_SLOTS = [
+      {
+        id: 'slot-1',
+        title: { ru: 'Игрок 01', en: 'Player 01' },
+        slotType: { ru: 'Основной слот', en: 'Main slot' },
+        status: 'in_roster',
+        note: { ru: 'Стабильный онлайн, в основе', en: 'Steady schedule, core lineup' }
+      },
+      {
+        id: 'slot-2',
+        title: { ru: 'Игрок 02', en: 'Player 02' },
+        slotType: { ru: 'Основной слот', en: 'Main slot' },
+        status: 'in_roster',
+        note: { ru: 'На месте, играем по графику', en: 'Active, regular sessions' }
+      },
+      {
+        id: 'slot-3',
+        title: { ru: 'Кандидат 03', en: 'Trial 03' },
+        slotType: { ru: 'Просмотр', en: 'Trial spot' },
+        status: 'on_trial',
+        note: { ru: 'Тестим в миксах и праках', en: 'Testing in mixes and pracs' }
+      },
+      {
+        id: 'slot-4',
+        title: { ru: 'Слот 04', en: 'Slot 04' },
+        slotType: { ru: 'Игровое место', en: 'Roster spot' },
+        status: 'open_slot',
+        note: { ru: 'Ищем человека на постоянку', en: 'Looking for a regular player' }
+      },
+      {
+        id: 'slot-5',
+        title: { ru: 'Слот 05', en: 'Slot 05' },
+        slotType: { ru: 'Игровое место', en: 'Roster spot' },
+        status: 'open_slot',
+        note: { ru: 'Свободно, ждём откликов', en: 'Open, taking responses' }
+      },
+      {
+        id: 'slot-6',
+        title: { ru: 'Запас / Просмотр', en: 'Bench / Trial' },
+        slotType: { ru: 'Доп. слот', en: 'Extra slot' },
+        status: 'on_trial',
+        note: { ru: 'Подмена и тестовые игры', en: 'Stand-in and test games' }
+      }
+    ];
+
+    // Прошедшие тренировочные игры (праки) — просто дописываю сюда новые объекты.
+    // result: "win" | "loss" | "draw" (необязательно).
+    const PAST_PRACS = [
+      {
+        date: '2026-12-06',
+        opponent: { ru: 'Микс / Соперник A', en: 'Mix / Opponent A' },
+        map: 'Mirage',
+        score: '13-9',
+        result: 'win',
+        note: { ru: 'Отрабатывали выход на А и ретейк', en: 'Worked on A hits and retakes' }
+      },
+      {
+        date: '2026-12-03',
+        opponent: { ru: 'Старый стак B', en: 'Stack B' },
+        map: 'Inferno',
+        score: '10-13',
+        result: 'loss',
+        note: { ru: 'Просели по миду во второй половине', en: 'Lost mid control in the second half' }
+      },
+      {
+        date: '2026-11-29',
+        opponent: { ru: 'Команда C', en: 'Team C' },
+        map: 'Ancient',
+        score: '13-7',
+        result: 'win',
+        note: { ru: 'Хорошо держали темп после пистолетки', en: 'Kept pace steady after pistol' }
+      }
+    ];
+
+    // Прошедшие официальные матчи — сюда вписываю официалки.
+    const PAST_OFFICIALS = [
+      {
+        date: '2026-12-07',
+        event: { ru: 'Вечерний кубок / Раунд 1', en: 'Evening Cup / Round 1' },
+        opponent: { ru: 'Состав X', en: 'Lineup X' },
+        map: 'Nuke',
+        score: '13-11',
+        result: 'win',
+        note: { ru: 'Дожали в концовке на защите', en: 'Closed it out on CT side' }
+      },
+      {
+        date: '2026-12-01',
+        event: { ru: 'Квалификация / Матч', en: 'Qualifier / Match' },
+        opponent: { ru: 'Состав Y', en: 'Lineup Y' },
+        map: 'Dust2',
+        score: '8-13',
+        result: 'loss',
+        note: { ru: 'Много лишних пиков в начале раундов', en: 'Too many early peeks in rounds' }
+      }
+    ];
+
+    // Тут меняю контакт для связи перед публикацией.
+    const CONTACT_CONFIG = {
+      handle: '@blindspot_cs2_contact',
+      url: 'https://example.com'
+    };
+
+    const UI_TEXT = {
+      ru: {
+        nav_roster: 'Состав',
+        nav_matches: 'Игры',
+        nav_format: 'Формат',
+        nav_join: 'Вступить',
+        menu_open: 'МЕНЮ',
+        menu_close: 'ЗАКРЫТЬ',
+        hero_tag: 'COUNTER-STRIKE 2 // КОМАНДА',
+        hero_desc: 'Собираем рабочий стак по CS2 без пафоса, криков и лишнего шума. Смотрим демки, гоняем праки, не тильтуем после проигранного пистолета и держим нормальный темп.',
+        hero_cta_roster: 'К составу и слотам',
+        hero_cta_join: 'Как вступить',
+        roster_title: 'Состав и слоты',
+        roster_desc: 'Кто сейчас в строю и какие места ещё пустуют. Всё лежит в обычном массиве внизу файла — залез, поправил пару строк и залил на GitHub.',
+        roster_empty: 'По такому статусу сейчас никого нет.',
+        card_slot_label: 'Слот',
+        card_status_label: 'Статус',
+        card_note_label: 'Заметка',
+        filter_all: 'Все',
+        status_in_roster: 'В составе',
+        status_on_trial: 'На просмотре',
+        status_open_slot: 'Открытый слот',
+        matches_title: 'Прошедшие игры',
+        matches_desc: 'Короткий журнал того, что уже отыграли. Праки и официалки разведены по двум разным массивам в скрипте, чтобы не смешивать тренировки с турнирами.',
+        pracs_heading: 'Праки',
+        officials_heading: 'Официалки',
+        matches_empty: 'Пока записей нет.',
+        res_win: 'W',
+        res_loss: 'L',
+        res_draw: 'D',
+        format_title: 'Формат и как вступить',
+        format_desc: 'Нам важнее нормальный график, спокойная голова и желание реально разбираться в игре, чем громкие слова и пропажи после пары вечеров.',
+        fmt_card1_title: 'ПРАКТИКА И РАСПИСАНИЕ',
+        fmt_card1_desc: 'Заходим в оговорённые часы на праки, миксы и заготовки. Если план срывается — пишем заранее, без «ой, забыл».',
+        fmt_card2_title: 'РАЗБОР ИГР',
+        fmt_card2_desc: 'После каток глядим проблемные раунды, тайминги и смоки. Не ищем козла отпущения — просто чиним то, что развалилось.',
+        fmt_card3_title: 'СВЯЗЬ И КОЛЛЫ',
+        fmt_card3_desc: 'Короткая инфа по делу, тишина в клатчах и никакой истерики, если кто-то не дожал 1v2.',
+        fmt_card4_title: 'ПРОСМОТР',
+        fmt_card4_desc: 'Сначала катаем несколько тестовых сессий вместе, чтобы понять, сходимся ли по темпу, времени и общению.',
+        steps_title: 'КАК ОТКЛИКНУТЬСЯ',
+        step1_lead: 'Глянь слоты выше.',
+        step1_body: 'Убедись, что есть подходящий статус или свободное место.',
+        step2_lead: 'Напиши в контакт.',
+        step2_body: 'Кинь ссылку на аккаунт, напиши свой прайм по времени и пару слов о том, как смотришь на командную игру.',
+        step3_lead: 'Пообщаемся и потестим.',
+        step3_body: 'Если мэтч есть — зайдём в войс, обсудим детали и сыграем пару тестовых игр.',
+        contact_kicker: 'КОНТАКТ ДЛЯ ОТКЛИКА',
+        contact_hint_pre: 'Ниже заглушка контакта — впиши свой ник или ссылку в',
+        contact_hint_post: 'внизу файла.',
+        contact_label: 'КОНТАКТ',
+        copy_btn: 'Скопировать контакт',
+        copied_btn: 'Скопировано',
+        open_btn: 'Открыть',
+        copied_msg: 'Скопировал',
+        copy_fail_msg: 'Не получилось скопировать — выдели контакт руками.',
+        copy_err_msg: 'Копирование заблокировано, скопируй вручную.',
+        footer_note: 'CS2 squad page • без лишнего шума'
+      },
+      en: {
+        nav_roster: 'Roster',
+        nav_matches: 'Matches',
+        nav_format: 'Format',
+        nav_join: 'Join',
+        menu_open: 'MENU',
+        menu_close: 'CLOSE',
+        hero_tag: 'COUNTER-STRIKE 2 // TEAM',
+        hero_desc: 'Putting together a solid CS2 roster without drama or fluff. We play straightforward CS, watch demos, fix mistakes together, and keep comms clean.',
+        hero_cta_roster: 'Roster & slots',
+        hero_cta_join: 'How to join',
+        roster_title: 'Roster & slots',
+        roster_desc: 'Who is in the lineup and which spots are open. Pulled straight from a simple JS array so you can edit it by hand before pushing to GitHub.',
+        roster_empty: 'No slots match this status right now.',
+        card_slot_label: 'Slot',
+        card_status_label: 'Status',
+        card_note_label: 'Note',
+        filter_all: 'All',
+        status_in_roster: 'In roster',
+        status_on_trial: 'On trial',
+        status_open_slot: 'Open slot',
+        matches_title: 'Past matches',
+        matches_desc: 'Short log of recent games. Pracs and officials live in separate arrays in the script so you can append new entries by hand.',
+        pracs_heading: 'Pracs',
+        officials_heading: 'Officials',
+        matches_empty: 'No entries logged yet.',
+        res_win: 'W',
+        res_loss: 'L',
+        res_draw: 'D',
+        format_title: 'Format & how to join',
+        format_desc: 'We care about consistent hours, calm comms without yelling, and actually wanting to improve rather than playing two nights and vanishing.',
+        fmt_card1_title: 'PRACTICE & SCHEDULE',
+        fmt_card1_desc: 'We get on at set times for pracs, mixes, and strats. If someone cannot make it, they give a heads-up early.',
+        fmt_card2_title: 'DEMO & GAME REVIEW',
+        fmt_card2_desc: 'After games we check rough rounds, timings, and utility. No finger-pointing—just spotting where we slipped and keeping things simple.',
+        fmt_card3_title: 'COMMS & CALLS',
+        fmt_card3_desc: 'Short, clear info that matters, zero noise over clutches, and level-headed reactions to teammate mistakes.',
+        fmt_card4_title: 'TRIAL PERIOD',
+        fmt_card4_desc: 'We run a few test sessions together first to see how you fit the pace, schedule, and vibe.',
+        steps_title: 'HOW TO APPLY',
+        step1_lead: 'Check the slots above.',
+        step1_body: 'Make sure there is an open spot or a status that fits.',
+        step2_lead: 'Send a message.',
+        step2_body: 'Drop your profile link, share your usual hours, and say a few plain words on how you approach team CS.',
+        step3_lead: 'Talk & run tests.',
+        step3_body: 'If it clicks, we hop in voice, go over the details, and play a couple of test games.',
+        contact_kicker: 'CONTACT FOR TRYOUTS',
+        contact_hint_pre: 'Placeholder contact below—put your handle or link in',
+        contact_hint_post: 'at the bottom of the file.',
+        contact_label: 'CONTACT',
+        copy_btn: 'Copy contact',
+        copied_btn: 'Copied',
+        open_btn: 'Open',
+        copied_msg: 'Copied',
+        copy_fail_msg: 'Could not copy automatically—select the handle manually.',
+        copy_err_msg: 'Clipboard blocked here—copy it manually.',
+        footer_note: 'CS2 squad page • no extra noise'
+      }
+    };
+
+    let currentLang = 'ru';
+    let activeStatusFilter = 'all';
+
+    // Читаю поле, которое может быть либо обычной строкой, либо объектом { ru, en }
+    function pickLang(val) {
+      if (val && typeof val === 'object') {
+        return val[currentLang] ?? val.ru ?? val.en ?? '';
+      }
+      return val ?? '';
+    }
+
+    // Нормализую статус, чтобы работали и ключи "in_roster" / "on_trial" / "open_slot", и русские строки
+    function normalizeStatusKey(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (s === 'in_roster' || s === 'в составе' || s === 'in roster') return 'in_roster';
+      if (s === 'on_trial' || s === 'на просмотре' || s === 'on trial') return 'on_trial';
+      if (s === 'open_slot' || s === 'открытый слот' || s === 'open slot') return 'open_slot';
+      return raw || '';
+    }
+
+    function getStatusLabel(rawStatus) {
+      const key = normalizeStatusKey(rawStatus);
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+      if (key === 'in_roster') return t.status_in_roster;
+      if (key === 'on_trial') return t.status_on_trial;
+      if (key === 'open_slot') return t.status_open_slot;
+      return String(rawStatus || '');
+    }
+
+    // Подбираю цвет границы и точки под статус
+    function getStatusStyle(rawStatus) {
+      const key = normalizeStatusKey(rawStatus);
+
+      if (key === 'in_roster') {
+        return {
+          border: 'border-steel/50 text-steel',
+          dot: 'bg-steel'
+        };
+      }
+
+      if (key === 'on_trial') {
+        return {
+          border: 'border-amber-400/40 text-amber-200/90',
+          dot: 'bg-amber-300'
+        };
+      }
+
+      if (key === 'open_slot') {
+        return {
+          border: 'border-crimson/50 text-[#e69a9a]',
+          dot: 'bg-crimson'
+        };
+      }
+
+      return {
+        border: 'border-white/15 text-muted',
+        dot: 'bg-muted'
+      };
+    }
+
+    // Простое экранирование текста для безопасной вставки в разметку
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Собираю список фильтров из текущих статусов в ROSTER_SLOTS
+    function getFilterOptions() {
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+      const options = [{ key: 'all', label: t.filter_all }];
+      const seen = new Set();
+
+      ROSTER_SLOTS.forEach((slot) => {
+        const key = normalizeStatusKey(slot.status);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        options.push({ key, label: getStatusLabel(slot.status) });
+      });
+
+      return options;
+    }
+
+    function renderFilterButtons() {
+      const container = document.getElementById('status-filters');
+      const options = getFilterOptions();
+
+      container.innerHTML = options
+        .map((opt) => {
+          const isActive = opt.key === activeStatusFilter;
+          const classes = isActive
+            ? 'border-steel/60 bg-steel/20 text-white'
+            : 'border-white/15 bg-surface text-muted hover:border-white/30 hover:text-white';
+
+          return `
+            <button
+              type="button"
+              data-filter="${escapeHtml(opt.key)}"
+              aria-pressed="${isActive}"
+              class="filter-btn border px-3 py-1.5 font-mono text-xs transition-colors ${classes}"
+            >
+              ${escapeHtml(opt.label)}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStatusFilter = btn.getAttribute('data-filter') || 'all';
+          renderFilterButtons();
+          renderRoster();
+        });
+      });
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      const empty = document.getElementById('roster-empty');
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+
+      const filtered = ROSTER_SLOTS.filter((slot) => {
+        if (activeStatusFilter === 'all') return true;
+        return normalizeStatusKey(slot.status) === activeStatusFilter;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered
+        .map((slot, idx) => {
+          const st = getStatusStyle(slot.status);
+          const statusLabel = getStatusLabel(slot.status);
+          const titleText = pickLang(slot.title) || `${t.card_slot_label} ${idx + 1}`;
+          const slotTypeText = pickLang(slot.slotType);
+          const noteText = pickLang(slot.note);
+
+          return `
+            <article class="flex flex-col justify-between border border-white/10 bg-surface p-4 sm:p-5 transition-colors hover:border-white/20">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base font-medium text-white">${escapeHtml(titleText)}</h3>
+                  <span class="inline-flex shrink-0 items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] ${st.border}">
+                    <span class="h-1.5 w-1.5 ${st.dot}" aria-hidden="true"></span>
+                    ${escapeHtml(statusLabel)}
+                  </span>
+                </div>
+
+                <div class="mt-3 border-t border-white/10 pt-3 text-xs">
+                  <span class="font-mono text-muted">${escapeHtml(t.card_slot_label)}:</span>
+                  <span class="ml-1 text-ink">${escapeHtml(slotTypeText || '—')}</span>
+                </div>
+              </div>
+
+              <div class="mt-3 border-t border-white/5 pt-2.5 text-xs leading-relaxed text-muted">
+                <span class="font-mono text-[11px] text-muted/80">${escapeHtml(t.card_note_label)}:</span>
+                <span class="ml-1 text-muted">${escapeHtml(noteText || '—')}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function getResultBadge(res) {
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+      const r = String(res || '').trim().toLowerCase();
+      if (r === 'win' || r === 'w') {
+        return { label: t.res_win, cls: 'border-steel/50 text-steel' };
+      }
+      if (r === 'loss' || r === 'l') {
+        return { label: t.res_loss, cls: 'border-crimson/50 text-[#e69a9a]' };
+      }
+      if (r === 'draw' || r === 'd') {
+        return { label: t.res_draw, cls: 'border-white/20 text-muted' };
+      }
+      return null;
+    }
+
+    function renderMatchList(containerId, countId, items) {
+      const listEl = document.getElementById(containerId);
+      const countEl = document.getElementById(countId);
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+
+      countEl.textContent = String(Array.isArray(items) ? items.length : 0);
+
+      if (!Array.isArray(items) || items.length === 0) {
+        listEl.innerHTML = `<p class="py-3 text-xs text-muted">${escapeHtml(t.matches_empty)}</p>`;
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map((m) => {
+          const opp = pickLang(m.opponent) || '—';
+          const ev = pickLang(m.event);
+          const note = pickLang(m.note);
+          const badge = getResultBadge(m.result);
+
+          return `
+            <div class="py-3 first:pt-1 last:pb-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-mono text-xs text-muted">
+                  <span>${escapeHtml(m.date || '')}</span>
+                  ${m.map ? `<span class="mx-1.5 text-white/25">/</span><span class="text-ink">${escapeHtml(m.map)}</span>` : ''}
+                </div>
+
+                <div class="flex items-center gap-2 font-mono text-xs">
+                  ${m.score ? `<span class="text-white">${escapeHtml(m.score)}</span>` : ''}
+                  ${badge ? `<span class="border px-1.5 py-0.5 text-[10px] ${badge.cls}">${escapeHtml(badge.label)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="mt-1 text-sm font-medium text-white">
+                ${escapeHtml(opp)}
+              </div>
+
+              ${ev ? `<div class="mt-0.5 font-mono text-[11px] text-steel">${escapeHtml(ev)}</div>` : ''}
+              ${note ? `<p class="mt-1 text-xs leading-relaxed text-muted">${escapeHtml(note)}</p>` : ''}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderMatches() {
+      renderMatchList('pracs-list', 'pracs-count', PAST_PRACS);
+      renderMatchList('officials-list', 'officials-count', PAST_OFFICIALS);
+    }
+
+    function setupContact() {
+      const display = document.getElementById('contact-handle-display');
+      const linkBtn = document.getElementById('contact-link-btn');
+      const copyBtn = document.getElementById('copy-contact-btn');
+      const copyLabel = document.getElementById('copy-contact-label');
+      const feedback = document.getElementById('feedback-banner');
+
+      const handle = (CONTACT_CONFIG.handle || '').trim();
+      const rawUrl = (CONTACT_CONFIG.url || '').trim();
+
+      display.textContent = handle || '—';
+
+      if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
+        linkBtn.href = rawUrl;
+        linkBtn.removeAttribute('aria-disabled');
+        linkBtn.classList.remove('opacity-50', 'pointer-events-none');
+      } else {
+        linkBtn.href = '#join';
+        linkBtn.setAttribute('aria-disabled', 'true');
+        linkBtn.classList.add('opacity-50', 'pointer-events-none');
+      }
+
+      let resetTimer = null;
+
+      function showFeedback(message, isError = false) {
+        feedback.textContent = message;
+        feedback.classList.remove('hidden');
+        feedback.classList.toggle('border-crimson/50', isError);
+        feedback.classList.toggle('bg-crimson/10', isError);
+        feedback.classList.toggle('border-steel/40', !isError);
+        feedback.classList.toggle('bg-steel/10', !isError);
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+        const textToCopy = handle || rawUrl;
+        if (!textToCopy) return;
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(textToCopy);
+          } else {
+            const temp = document.createElement('textarea');
+            temp.value = textToCopy;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(temp);
+            if (!ok) throw new Error('execCommand copy failed');
+          }
+
+          copyLabel.textContent = t.copied_btn;
+          showFeedback(`${t.copied_msg}: ${textToCopy}`, false);
+
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copy_btn;
+          }, 2000);
+        } catch (err) {
+          showFeedback(t.copy_err_msg, true);
+        }
+      });
+    }
+
+    function setupMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const nav = document.getElementById('mobile-nav');
+      const links = document.querySelectorAll('.mobile-nav-link');
+
+      function setMenuOpen(isOpen) {
+        const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+        const label = document.getElementById('mobile-menu-label');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        nav.classList.toggle('hidden', !isOpen);
+        if (label) {
+          label.textContent = isOpen ? t.menu_close : t.menu_open;
+        }
+      }
+
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!expanded);
+      });
+
+      links.forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 640) {
+          setMenuOpen(false);
+        }
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ru';
+      document.documentElement.lang = currentLang;
+
+      const t = UI_TEXT[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key && Object.prototype.hasOwnProperty.call(t, key)) {
+          el.textContent = t[key];
+        }
+      });
+
+      const ruBtn = document.getElementById('lang-ru-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      const isRu = currentLang === 'ru';
+
+      ruBtn.setAttribute('aria-pressed', String(isRu));
+      enBtn.setAttribute('aria-pressed', String(!isRu));
+
+      ruBtn.className = isRu
+        ? 'px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
+        : 'px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
+
+      enBtn.className = !isRu
+        ? 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
+        : 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuLabel = document.getElementById('mobile-menu-label');
+      const isMenuOpen = menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
+      if (menuLabel) {
+        menuLabel.textContent = isMenuOpen ? t.menu_close : t.menu_open;
+      }
+
+      renderFilterButtons();
+      renderRoster();
+      renderMatches();
+    }
+
+    function setupLanguageSwitch() {
+      document.getElementById('lang-ru-btn').addEventListener('click', () => applyLanguage('ru'));
+      document.getElementById('lang-en-btn').addEventListener('click', () => applyLanguage('en'));
+    }
+
+    setupLanguageSwitch();
+    setupMobileMenu();
+    setupContact();
+    applyLanguage('ru');
+  </script>
+</body>
+</html>
