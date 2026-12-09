@@ -58,6 +58,13 @@
       color: #e4e8ed;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
+      text-rendering: optimizeLegibility;
+    }
+
+    nav a:not(.border):hover {
+      text-decoration: underline;
+      text-decoration-color: rgba(131, 153, 173, 0.55);
+      text-underline-offset: 6px;
     }
 
     ::-webkit-scrollbar {
@@ -181,7 +188,7 @@
           </p>
 
           <!-- Две кнопки перехода -->
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#roster"
               data-i18n="hero_cta_roster"
@@ -211,7 +218,7 @@
               Состав и слоты
             </h2>
             <p data-i18n="roster_desc" class="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-              Кто сейчас в обойме и какие места свободны. Данные подтягиваются из <code class="font-mono text-xs text-ink">roster.json</code> — удобно править в отдельном файле.
+              Кто сейчас в строю и какие места ещё пустуют. Всё лежит в обычном массиве внизу файла — залез, поправил пару строк и залил на GitHub.
             </p>
           </div>
 
@@ -250,7 +257,7 @@
             Прошедшие игры
           </h2>
           <p data-i18n="matches_desc" class="mt-1.5 text-sm leading-relaxed text-muted">
-            Короткий лог последних матчей. Праки и официалки лежат в отдельных файлах <code class="font-mono text-xs text-ink">pracs.json</code> и <code class="font-mono text-xs text-ink">officials.json</code>.
+            Короткий журнал того, что уже отыграли. Праки и официалки разведены по двум разным массивам в скрипте, чтобы не смешивать тренировки с турнирами.
           </p>
         </div>
 
@@ -261,7 +268,7 @@
               <h3 data-i18n="pracs_heading" class="font-mono text-sm font-medium text-steel">
                 Праки
               </h3>
-              <span id="pracs-count" class="font-mono text-xs text-muted">0</span>
+              <span id="pracs-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
             </div>
 
             <div id="pracs-list" class="mt-3 divide-y divide-white/10">
@@ -275,7 +282,7 @@
               <h3 data-i18n="officials_heading" class="font-mono text-sm font-medium text-crimson">
                 Официалки
               </h3>
-              <span id="officials-count" class="font-mono text-xs text-muted">0</span>
+              <span id="officials-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
             </div>
 
             <div id="officials-list" class="mt-3 divide-y divide-white/10">
@@ -294,45 +301,45 @@
             Формат и как вступить
           </h2>
           <p data-i18n="format_desc" class="mt-2 text-sm sm:text-base leading-relaxed text-muted">
-            Нам важны стабильный онлайн, адекватная связь без криков и желание нормально расти в игре, а не просто зайти пострелять пару вечеров и пропасть.
+            Нам важнее нормальный график, спокойная голова и желание реально разбираться в игре, чем громкие слова и пропажи после пары вечеров.
           </p>
         </div>
 
         <!-- Как устроен процесс -->
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="border border-white/10 bg-surface p-5">
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
             <h3 data-i18n="fmt_card1_title" class="font-mono text-sm font-medium text-steel">
               ПРАКТИКА И РАСПИСАНИЕ
             </h3>
             <p data-i18n="fmt_card1_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Собираемся в оговорённое время на праки, миксы и отработку заготовок. Если не получается прийти — предупреждаем заранее.
+              Заходим в оговорённые часы на праки, миксы и заготовки. Если план срывается — пишем заранее, без «ой, забыл».
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5">
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
             <h3 data-i18n="fmt_card2_title" class="font-mono text-sm font-medium text-steel">
               РАЗБОР ИГР
             </h3>
             <p data-i18n="fmt_card2_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              После игр смотрим спорные раунды, тайминги и раскидки. Без поиска виноватых — просто смотрим, где просели и как сделать проще.
+              После каток глядим проблемные раунды, тайминги и смоки. Не ищем козла отпущения — просто чиним то, что развалилось.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5">
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
             <h3 data-i18n="fmt_card3_title" class="font-mono text-sm font-medium text-steel">
               СВЯЗЬ И КОЛЛЫ
             </h3>
             <p data-i18n="fmt_card3_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Короткая и понятная инфа по делу, без лишнего шума поверх клатчей и спокойное отношение к ошибкам тиммейтов.
+              Короткая инфа по делу, тишина в клатчах и никакой истерики, если кто-то не дожал 1v2.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5">
+          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
             <h3 data-i18n="fmt_card4_title" class="font-mono text-sm font-medium text-steel">
               ПРОСМОТР
             </h3>
             <p data-i18n="fmt_card4_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Сначала играем несколько тестовых сессий вместе, смотрим, как человек вписывается по темпу, графику и общению.
+              Сначала катаем несколько тестовых сессий вместе, чтобы понять, сходимся ли по темпу, времени и общению.
             </p>
           </div>
         </div>
@@ -350,7 +357,7 @@
                 <span class="font-mono text-steel">01.</span>
                 <p class="leading-relaxed text-muted">
                   <span data-i18n="step1_lead" class="font-medium text-ink">Глянь слоты выше.</span>
-                  <span data-i18n="step1_body">Убедись, что есть подходящий статус или свободное место.</span>
+                  <span data-i18n="step1_body">Проверь текущий статус набора и свободные места.</span>
                 </p>
               </li>
 
@@ -380,15 +387,13 @@
                 <span data-i18n="contact_kicker">КОНТАКТ ДЛЯ ОТКЛИКА</span>
               </div>
 
-              <p class="mt-3 text-sm leading-relaxed text-muted">
-                <span data-i18n="contact_hint_pre">Ниже контакт из файла</span>
-                <code class="font-mono text-xs text-ink">contact.json</code>
-                <span data-i18n="contact_hint_post">(или резервная заглушка в скрипте).</span>
+              <p data-i18n="contact_hint" class="mt-3 text-sm leading-relaxed text-muted">
+                Напиши пару слов о себе, скинь профиль и прайм — ответим, как только будем у компа.
               </p>
 
               <div class="mt-4 border border-white/10 bg-ground p-3.5">
-                <div data-i18n="contact_label" class="font-mono text-[11px] text-muted">КОНТАКТ</div>
-                <div id="contact-handle-display" class="mt-1 break-all font-mono text-sm text-white">
+                <div data-i18n="contact_label" class="font-mono text-[11px] text-muted">КОНТАКТЫ</div>
+                <div id="contact-quick-items" class="mt-2.5 font-mono text-xs space-y-1.5">
                   <!-- Подставит скрипт -->
                 </div>
               </div>
@@ -401,18 +406,18 @@
                   type="button"
                   class="flex-1 border border-steel/50 bg-steel/15 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-steel hover:bg-steel/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
                 >
-                  <span id="copy-contact-label" data-i18n="copy_btn">Скопировать контакт</span>
+                  <span id="copy-contact-label" data-i18n="copy_btn">Скопировать всё</span>
                 </button>
 
                 <a
                   id="contact-link-btn"
-                  href="#join"
+                  href="https://t.me/trix7821"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-i18n="open_btn"
                   class="inline-flex items-center justify-center border border-white/15 bg-surfaceAlt px-4 py-2.5 text-sm text-ink transition-colors hover:border-steel/40 hover:text-white"
                 >
-                  Открыть
+                  Открыть Telegram
                 </a>
               </div>
 
@@ -451,104 +456,18 @@
   </footer>
 
   <script>
-    // Запасные данные, если сайт открыт локально с диска или .json ещё не подгрузился.
-    // Основные данные удобно править в отдельных файлах: roster.json, pracs.json, officials.json, contact.json.
-    const ROSTER_SLOTS = [
-      {
-        id: 'slot-1',
-        title: { ru: 'Игрок 01', en: 'Player 01' },
-        slotType: { ru: 'Основной слот', en: 'Main slot' },
-        status: 'in_roster',
-        note: { ru: 'Стабильный онлайн, в основе', en: 'Steady schedule, core lineup' }
-      },
-      {
-        id: 'slot-2',
-        title: { ru: 'Игрок 02', en: 'Player 02' },
-        slotType: { ru: 'Основной слот', en: 'Main slot' },
-        status: 'in_roster',
-        note: { ru: 'На месте, играем по графику', en: 'Active, regular sessions' }
-      },
-      {
-        id: 'slot-3',
-        title: { ru: 'Кандидат 03', en: 'Trial 03' },
-        slotType: { ru: 'Просмотр', en: 'Trial spot' },
-        status: 'on_trial',
-        note: { ru: 'Тестим в миксах и праках', en: 'Testing in mixes and pracs' }
-      },
-      {
-        id: 'slot-4',
-        title: { ru: 'Слот 04', en: 'Slot 04' },
-        slotType: { ru: 'Игровое место', en: 'Roster spot' },
-        status: 'open_slot',
-        note: { ru: 'Ищем человека на постоянку', en: 'Looking for a regular player' }
-      },
-      {
-        id: 'slot-5',
-        title: { ru: 'Слот 05', en: 'Slot 05' },
-        slotType: { ru: 'Игровое место', en: 'Roster spot' },
-        status: 'open_slot',
-        note: { ru: 'Свободно, ждём откликов', en: 'Open, taking responses' }
-      },
-      {
-        id: 'slot-6',
-        title: { ru: 'Запас / Просмотр', en: 'Bench / Trial' },
-        slotType: { ru: 'Доп. слот', en: 'Extra slot' },
-        status: 'on_trial',
-        note: { ru: 'Подмена и тестовые игры', en: 'Stand-in and test games' }
-      }
-    ];
-
-    const PAST_PRACS = [
-      {
-        date: '2026-12-06',
-        opponent: { ru: 'Микс / Соперник A', en: 'Mix / Opponent A' },
-        map: 'Mirage',
-        score: '13-9',
-        result: 'win',
-        note: { ru: 'Отрабатывали выход на А и ретейк', en: 'Worked on A hits and retakes' }
-      },
-      {
-        date: '2026-12-03',
-        opponent: { ru: 'Старый стак B', en: 'Stack B' },
-        map: 'Inferno',
-        score: '10-13',
-        result: 'loss',
-        note: { ru: 'Просели по миду во второй половине', en: 'Lost mid control in the second half' }
-      },
-      {
-        date: '2026-11-29',
-        opponent: { ru: 'Команда C', en: 'Team C' },
-        map: 'Ancient',
-        score: '13-7',
-        result: 'win',
-        note: { ru: 'Хорошо держали темп после пистолетки', en: 'Kept pace steady after pistol' }
-      }
-    ];
-
-    const PAST_OFFICIALS = [
-      {
-        date: '2026-12-07',
-        event: { ru: 'Вечерний кубок / Раунд 1', en: 'Evening Cup / Round 1' },
-        opponent: { ru: 'Состав X', en: 'Lineup X' },
-        map: 'Nuke',
-        score: '13-11',
-        result: 'win',
-        note: { ru: 'Дожали в концовке на защите', en: 'Closed it out on CT side' }
-      },
-      {
-        date: '2026-12-01',
-        event: { ru: 'Квалификация / Матч', en: 'Qualifier / Match' },
-        opponent: { ru: 'Состав Y', en: 'Lineup Y' },
-        map: 'Dust2',
-        score: '8-13',
-        result: 'loss',
-        note: { ru: 'Много лишних пиков в начале раундов', en: 'Too many early peeks in rounds' }
-      }
-    ];
+    // По умолчанию пусто, чтобы на сайте не висели лишние карточки и матчи.
+    // При загрузке с сервера/GitHub подтягиваются roster.json, pracs.json, officials.json и contact.json.
+    const ROSTER_SLOTS = [];
+    const PAST_PRACS = [];
+    const PAST_OFFICIALS = [];
 
     const CONTACT_CONFIG = {
-      handle: '@blindspot_cs2_contact',
-      url: 'https://example.com'
+      handle: '',
+      email: 'sxhew78@gmail.com',
+      discord: '.21trix',
+      telegramUrl: 'https://t.me/trix7821',
+      url: 'https://t.me/trix7821'
     };
 
     const UI_TEXT = {
@@ -564,8 +483,8 @@
         hero_cta_roster: 'К составу и слотам',
         hero_cta_join: 'Как вступить',
         roster_title: 'Состав и слоты',
-        roster_desc: 'Кто сейчас в обойме и какие места свободны. Данные подтягиваются из roster.json — удобно править в отдельном файле.',
-        roster_empty: 'По такому статусу сейчас никого нет.',
+        roster_desc: 'Сейчас список пуст — игроков и слотов пока не вносили. Фильтры по статусам уже на месте, а данные подтягиваются из roster.json или массива в скрипте.',
+        roster_empty: 'Слотов с таким статусом пока нет — список сейчас пустой.',
         card_slot_label: 'Слот',
         card_status_label: 'Статус',
         card_note_label: 'Заметка',
@@ -574,10 +493,10 @@
         status_on_trial: 'На просмотре',
         status_open_slot: 'Открытый слот',
         matches_title: 'Прошедшие игры',
-        matches_desc: 'Короткий лог последних матчей. Праки и официалки лежат в отдельных файлах pracs.json и officials.json.',
+        matches_desc: 'Короткий лог последних матчей. Пока пусто — карт, счёта и записей нет, всё подтянется из pracs.json и officials.json.',
         pracs_heading: 'Праки',
         officials_heading: 'Официалки',
-        matches_empty: 'Пока записей нет.',
+        matches_empty: 'Прошедших игр пока нет.',
         res_win: 'W',
         res_loss: 'L',
         res_draw: 'D',
@@ -593,18 +512,17 @@
         fmt_card4_desc: 'Сначала играем несколько тестовых сессий вместе, смотрим, как человек вписывается по темпу, графику и общению.',
         steps_title: 'КАК ОТКЛИКНУТЬСЯ',
         step1_lead: 'Глянь слоты выше.',
-        step1_body: 'Убедись, что есть подходящий статус или свободное место.',
+        step1_body: 'Проверь текущий статус набора и свободные места.',
         step2_lead: 'Напиши в контакт.',
         step2_body: 'Коротко скинь ссылку на профиль/аккаунт, напиши свой прайм по времени и как смотришь на командную игру.',
         step3_lead: 'Пообщаемся и потестим.',
         step3_body: 'Если всё сходится — зайдём в войс, обсудим детали и сыграем пару тестовых игр.',
         contact_kicker: 'КОНТАКТ ДЛЯ ОТКЛИКА',
-        contact_hint_pre: 'Ниже контакт из файла',
-        contact_hint_post: '(или резервная заглушка в скрипте).',
-        contact_label: 'КОНТАКТ',
-        copy_btn: 'Скопировать контакт',
+        contact_hint: 'Напиши пару слов о себе, скинь профиль и прайм — ответим, как только будем у компа.',
+        contact_label: 'КОНТАКТЫ',
+        copy_btn: 'Скопировать всё',
         copied_btn: 'Скопировано',
-        open_btn: 'Открыть',
+        open_btn: 'Открыть Telegram',
         copied_msg: 'Скопировал',
         copy_fail_msg: 'Не получилось скопировать — выдели контакт руками.',
         copy_err_msg: 'Копирование заблокировано, скопируй вручную.',
@@ -622,8 +540,8 @@
         hero_cta_roster: 'Roster & slots',
         hero_cta_join: 'How to join',
         roster_title: 'Roster & slots',
-        roster_desc: 'Who is in the lineup and which spots are open. Loaded from roster.json so you can edit it in its own file.',
-        roster_empty: 'No slots match this status right now.',
+        roster_desc: 'Empty for now—no players or slots added yet. Status filters stay ready, and data can load from roster.json or the script array.',
+        roster_empty: 'No slots with this status yet—the roster is currently empty.',
         card_slot_label: 'Slot',
         card_status_label: 'Status',
         card_note_label: 'Note',
@@ -632,10 +550,10 @@
         status_on_trial: 'On trial',
         status_open_slot: 'Open slot',
         matches_title: 'Past matches',
-        matches_desc: 'Short log of recent games. Pracs and officials live in separate files: pracs.json and officials.json.',
+        matches_desc: 'Short log of recent games. Empty right now—no maps, scores, or matches logged yet, ready for pracs.json and officials.json.',
         pracs_heading: 'Pracs',
         officials_heading: 'Officials',
-        matches_empty: 'No entries logged yet.',
+        matches_empty: 'No past matches yet.',
         res_win: 'W',
         res_loss: 'L',
         res_draw: 'D',
@@ -651,18 +569,17 @@
         fmt_card4_desc: 'We run a few test sessions together first to see how you fit the pace, schedule, and vibe.',
         steps_title: 'HOW TO APPLY',
         step1_lead: 'Check the slots above.',
-        step1_body: 'Make sure there is an open spot or a status that fits.',
+        step1_body: 'Check current recruitment status and open spots.',
         step2_lead: 'Send a message.',
         step2_body: 'Drop your profile link, share your usual hours, and say a few plain words on how you approach team CS.',
         step3_lead: 'Talk & run tests.',
         step3_body: 'If it clicks, we hop in voice, go over the details, and play a couple of test games.',
         contact_kicker: 'CONTACT FOR TRYOUTS',
-        contact_hint_pre: 'Contact below comes from',
-        contact_hint_post: '(with fallback in the script).',
-        contact_label: 'CONTACT',
-        copy_btn: 'Copy contact',
+        contact_hint: 'Drop a few lines about yourself, your profile link, and usual hours—we will reply once at the PC.',
+        contact_label: 'CONTACTS',
+        copy_btn: 'Copy all',
         copied_btn: 'Copied',
-        open_btn: 'Open',
+        open_btn: 'Open Telegram',
         copied_msg: 'Copied',
         copy_fail_msg: 'Could not copy automatically—select the handle manually.',
         copy_err_msg: 'Clipboard blocked here—copy it manually.',
@@ -738,8 +655,14 @@
 
     function getFilterOptions() {
       const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+      const baseKeys = ['in_roster', 'on_trial', 'open_slot'];
       const options = [{ key: 'all', label: t.filter_all }];
-      const seen = new Set();
+      const seen = new Set(['all']);
+
+      baseKeys.forEach((key) => {
+        seen.add(key);
+        options.push({ key, label: getStatusLabel(key) });
+      });
 
       ROSTER_SLOTS.forEach((slot) => {
         const key = normalizeStatusKey(slot.status);
@@ -902,17 +825,69 @@
       renderMatchList('officials-list', 'officials-count', PAST_OFFICIALS);
     }
 
+    function buildContactLine() {
+      const customHandle = (CONTACT_CONFIG.handle || '').trim();
+      if (customHandle) return customHandle;
+
+      const parts = [];
+      if ((CONTACT_CONFIG.email || '').trim()) parts.push(CONTACT_CONFIG.email.trim());
+      if ((CONTACT_CONFIG.discord || '').trim()) parts.push(`${CONTACT_CONFIG.discord.trim()} (discord)`);
+      if ((CONTACT_CONFIG.telegramUrl || '').trim()) parts.push(`${CONTACT_CONFIG.telegramUrl.trim()} (telegram)`);
+      return parts.join(' / ');
+    }
+
+    async function copyTextSafe(textToCopy) {
+      if (!textToCopy) return false;
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(textToCopy);
+        return true;
+      }
+      const temp = document.createElement('textarea');
+      temp.value = textToCopy;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(temp);
+      if (!ok) throw new Error('execCommand copy failed');
+      return true;
+    }
+
     function syncContactUi() {
-      const display = document.getElementById('contact-handle-display');
+      const quickItems = document.getElementById('contact-quick-items');
       const linkBtn = document.getElementById('contact-link-btn');
 
-      const handle = (CONTACT_CONFIG.handle || '').trim();
-      const rawUrl = (CONTACT_CONFIG.url || '').trim();
+      const email = (CONTACT_CONFIG.email || 'sxhew78@gmail.com').trim();
+      const discord = (CONTACT_CONFIG.discord || '.21trix').trim();
+      const tgUrl = (CONTACT_CONFIG.telegramUrl || CONTACT_CONFIG.url || 'https://t.me/trix7821').trim();
 
-      display.textContent = handle || '—';
+      if (quickItems) {
+        quickItems.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted">mail:</span>
+            <button type="button" data-copy-single="${escapeHtml(email)}" class="single-copy-btn select-all text-left text-ink hover:text-white underline decoration-white/20 underline-offset-4">
+              ${escapeHtml(email)}
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted">discord:</span>
+            <button type="button" data-copy-single="${escapeHtml(discord)}" class="single-copy-btn select-all text-left text-ink hover:text-white underline decoration-white/20 underline-offset-4">
+              ${escapeHtml(discord)}
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted">telegram:</span>
+            <a href="${escapeHtml(tgUrl)}" target="_blank" rel="noopener noreferrer" class="truncate text-steel hover:text-white underline decoration-steel/40 underline-offset-4">
+              ${escapeHtml(tgUrl)}
+            </a>
+          </div>
+        `;
+      }
 
-      if (rawUrl && /^https?:\/\//i.test(rawUrl)) {
-        linkBtn.href = rawUrl;
+      if (tgUrl && /^https?:\/\//i.test(tgUrl)) {
+        linkBtn.href = tgUrl;
         linkBtn.removeAttribute('aria-disabled');
         linkBtn.classList.remove('opacity-50', 'pointer-events-none');
       } else {
@@ -925,6 +900,7 @@
     function setupContact() {
       const copyBtn = document.getElementById('copy-contact-btn');
       const copyLabel = document.getElementById('copy-contact-label');
+      const quickItems = document.getElementById('contact-quick-items');
       const feedback = document.getElementById('feedback-banner');
 
       syncContactUi();
@@ -940,40 +916,37 @@
         feedback.classList.toggle('bg-steel/10', !isError);
       }
 
-      copyBtn.addEventListener('click', async () => {
+      async function handleCopy(textToCopy, updateMainLabel = false) {
         const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-        const handle = (CONTACT_CONFIG.handle || '').trim();
-        const rawUrl = (CONTACT_CONFIG.url || '').trim();
-        const textToCopy = handle || rawUrl;
         if (!textToCopy) return;
-
         try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(textToCopy);
-          } else {
-            const temp = document.createElement('textarea');
-            temp.value = textToCopy;
-            temp.setAttribute('readonly', '');
-            temp.style.position = 'fixed';
-            temp.style.left = '-9999px';
-            document.body.appendChild(temp);
-            temp.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(temp);
-            if (!ok) throw new Error('execCommand copy failed');
-          }
-
-          copyLabel.textContent = t.copied_btn;
+          await copyTextSafe(textToCopy);
           showFeedback(`${t.copied_msg}: ${textToCopy}`, false);
-
-          clearTimeout(resetTimer);
-          resetTimer = setTimeout(() => {
-            copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copy_btn;
-          }, 2000);
+          if (updateMainLabel) {
+            copyLabel.textContent = t.copied_btn;
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copy_btn;
+            }, 2000);
+          }
         } catch (err) {
           showFeedback(t.copy_err_msg, true);
         }
+      }
+
+      copyBtn.addEventListener('click', () => {
+        const textToCopy = buildContactLine();
+        handleCopy(textToCopy, true);
       });
+
+      if (quickItems) {
+        quickItems.addEventListener('click', (event) => {
+          const btn = event.target.closest('.single-copy-btn');
+          if (!btn) return;
+          const val = btn.getAttribute('data-copy-single');
+          handleCopy(val, false);
+        });
+      }
     }
 
     function setupMobileMenu() {
@@ -1089,6 +1062,9 @@
           const data = await contactRes.json();
           if (data && typeof data === 'object') {
             if (typeof data.handle === 'string') CONTACT_CONFIG.handle = data.handle;
+            if (typeof data.email === 'string') CONTACT_CONFIG.email = data.email;
+            if (typeof data.discord === 'string') CONTACT_CONFIG.discord = data.discord;
+            if (typeof data.telegramUrl === 'string') CONTACT_CONFIG.telegramUrl = data.telegramUrl;
             if (typeof data.url === 'string') CONTACT_CONFIG.url = data.url;
             syncContactUi();
           }
@@ -1098,7 +1074,6 @@
         renderRoster();
         renderMatches();
       } catch (err) {
-        // Если открыто локально с диска или .json ещё не созданы, остаются запасные данные выше
       }
     }
 
