@@ -198,11 +198,14 @@
             </a>
 
             <a
-              href="#join"
+              id="hero-form-link"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor"
+              target="_blank"
+              rel="noopener noreferrer"
               data-i18n="hero_cta_join"
               class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/50 bg-crimson/10 px-5 py-2.5 text-sm font-medium text-[#f0d0d0] transition-colors hover:border-crimson hover:bg-crimson/20 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
             >
-              Как вступить
+              Анкета в команду
             </a>
           </div>
         </div>
@@ -364,8 +367,8 @@
               <li class="flex gap-3">
                 <span class="font-mono text-steel">02.</span>
                 <p class="leading-relaxed text-muted">
-                  <span data-i18n="step2_lead" class="font-medium text-ink">Напиши в контакт.</span>
-                  <span data-i18n="step2_body">Коротко скинь ссылку на профиль/аккаунт, напиши свой прайм по времени и как смотришь на командную игру.</span>
+                  <span data-i18n="step2_lead" class="font-medium text-ink">Заполни форму отклика.</span>
+                  <span data-i18n="step2_body">Укажи свой ник, ссылку на профиль/аккаунт, прайм по времени и пару слов о командной игре.</span>
                 </p>
               </li>
 
@@ -377,6 +380,19 @@
                 </p>
               </li>
             </ol>
+
+            <div class="mt-6 border-t border-white/10 pt-4">
+              <a
+                id="steps-form-link"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="form_btn"
+                class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/50 bg-crimson/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-crimson hover:bg-crimson/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
+              >
+                Открыть анкету
+              </a>
+            </div>
           </div>
 
           <!-- Контакт -->
@@ -467,6 +483,7 @@
       email: 'sxhew78@gmail.com',
       discord: '.21trix',
       telegramUrl: 'https://t.me/trix7821',
+      formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor',
       url: 'https://t.me/trix7821'
     };
 
@@ -481,7 +498,7 @@
         hero_tag: 'COUNTER-STRIKE 2 // КОМАНДА',
         hero_desc: 'Собираем рабочий состав по CS2 без лишнего пафоса и бардака. Играем по делу, смотрим демки, правим ошибки вместе и держим нормальный настрой в войсе.',
         hero_cta_roster: 'К составу и слотам',
-        hero_cta_join: 'Как вступить',
+        hero_cta_join: 'Анкета в команду',
         roster_title: 'Состав и слоты',
         roster_desc: 'Текущий ростер и статусы слотов обновляются через roster.json.',
         roster_empty: 'По выбранному статусу записей пока нет.',
@@ -513,10 +530,11 @@
         steps_title: 'КАК ОТКЛИКНУТЬСЯ',
         step1_lead: 'Глянь слоты выше.',
         step1_body: 'Проверь текущий статус набора и свободные места.',
-        step2_lead: 'Напиши в контакт.',
-        step2_body: 'Коротко скинь ссылку на профиль/аккаунт, напиши свой прайм по времени и как смотришь на командную игру.',
+        step2_lead: 'Заполни форму отклика.',
+        step2_body: 'Укажи свой ник, ссылку на профиль/аккаунт, прайм по времени и пару слов о командной игре.',
         step3_lead: 'Пообщаемся и потестим.',
         step3_body: 'Если всё сходится — зайдём в войс, обсудим детали и сыграем пару тестовых игр.',
+        form_btn: 'Открыть анкету',
         contact_kicker: 'КОНТАКТ ДЛЯ ОТКЛИКА',
         contact_hint: 'Напиши пару слов о себе, скинь профиль и прайм — ответим, как только будем у компа.',
         contact_label: 'КОНТАКТЫ',
@@ -538,7 +556,7 @@
         hero_tag: 'COUNTER-STRIKE 2 // TEAM',
         hero_desc: 'Putting together a solid CS2 roster without drama or fluff. We play straightforward CS, watch demos, fix mistakes together, and keep comms clean.',
         hero_cta_roster: 'Roster & slots',
-        hero_cta_join: 'How to join',
+        hero_cta_join: 'Team form',
         roster_title: 'Roster & slots',
         roster_desc: 'Current lineup and slot statuses are managed via roster.json.',
         roster_empty: 'No entries for this status yet.',
@@ -570,10 +588,11 @@
         steps_title: 'HOW TO APPLY',
         step1_lead: 'Check the slots above.',
         step1_body: 'Check current recruitment status and open spots.',
-        step2_lead: 'Send a message.',
-        step2_body: 'Drop your profile link, share your usual hours, and say a few plain words on how you approach team CS.',
+        step2_lead: 'Fill out the application form.',
+        step2_body: 'Share your nickname, profile link, usual hours, and a few plain words on team play.',
         step3_lead: 'Talk & run tests.',
         step3_body: 'If it clicks, we hop in voice, go over the details, and play a couple of test games.',
+        form_btn: 'Open form',
         contact_kicker: 'CONTACT FOR TRYOUTS',
         contact_hint: 'Drop a few lines about yourself, your profile link, and usual hours—we will reply once at the PC.',
         contact_label: 'CONTACTS',
@@ -859,10 +878,20 @@
     function syncContactUi() {
       const quickItems = document.getElementById('contact-quick-items');
       const linkBtn = document.getElementById('contact-link-btn');
+      const heroFormLink = document.getElementById('hero-form-link');
+      const stepsFormLink = document.getElementById('steps-form-link');
 
       const email = (CONTACT_CONFIG.email || 'sxhew78@gmail.com').trim();
       const discord = (CONTACT_CONFIG.discord || '.21trix').trim();
       const tgUrl = (CONTACT_CONFIG.telegramUrl || CONTACT_CONFIG.url || 'https://t.me/trix7821').trim();
+      const formUrl = (CONTACT_CONFIG.formUrl || 'https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor').trim();
+
+      if (heroFormLink && /^https?:\/\//i.test(formUrl)) {
+        heroFormLink.href = formUrl;
+      }
+      if (stepsFormLink && /^https?:\/\//i.test(formUrl)) {
+        stepsFormLink.href = formUrl;
+      }
 
       if (quickItems) {
         quickItems.innerHTML = `
@@ -1090,6 +1119,7 @@
             if (typeof data.email === 'string') CONTACT_CONFIG.email = data.email;
             if (typeof data.discord === 'string') CONTACT_CONFIG.discord = data.discord;
             if (typeof data.telegramUrl === 'string') CONTACT_CONFIG.telegramUrl = data.telegramUrl;
+            if (typeof data.formUrl === 'string') CONTACT_CONFIG.formUrl = data.formUrl;
             if (typeof data.url === 'string') CONTACT_CONFIG.url = data.url;
             syncContactUi();
           }
