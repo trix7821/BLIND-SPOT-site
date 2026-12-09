@@ -1,0 +1,18 @@
+[
+{
+"date": "2026-12-06",
+"opponent": { "ru": "Микс / Соперник A", "en": "Mix / Opponent A" },
+"map": "Mirage",
+"score": "13-9",
+"result": "win",
+"note": { "ru": "Отрабатывали выход на А и ретейк", "en": "Worked on A hits and retakes" }
+},
+{
+"date": "2026-12-03",
+"opponent": { "ru": "Старый стак B", "en": "Stack B" },
+"map": "Inferno",
+"score": "10-13",
+"result": "loss",
+"note": { "ru": "Просели по миду во второй половине", "en": "Lost mid control in the second half" }
+}
+]
