@@ -58,14 +58,6 @@
       color: #e4e8ed;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
-      text-rendering: optimizeLegibility;
-    }
-
-    /* Живой тонкий маркер у активной ссылки навигации при наведении */
-    nav a:not(.border):hover {
-      text-decoration: underline;
-      text-decoration-color: rgba(131, 153, 173, 0.55);
-      text-underline-offset: 6px;
     }
 
     ::-webkit-scrollbar {
@@ -185,11 +177,11 @@
           </h1>
 
           <p data-i18n="hero_desc" class="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
-            Собираем рабочий стак по CS2 без пафоса, криков и лишнего шума. Смотрим демки, гоняем праки, не тильтуем после проигранного пистолета и держим нормальный темп.
+            Собираем рабочий состав по CS2 без лишнего пафоса и бардака. Играем по делу, смотрим демки, правим ошибки вместе и держим нормальный настрой в войсе.
           </p>
 
           <!-- Две кнопки перехода -->
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#roster"
               data-i18n="hero_cta_roster"
@@ -219,7 +211,7 @@
               Состав и слоты
             </h2>
             <p data-i18n="roster_desc" class="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-              Кто сейчас в строю и какие места ещё пустуют. Всё лежит в обычном массиве внизу файла — залез, поправил пару строк и залил на GitHub.
+              Кто сейчас в обойме и какие места свободны. Данные подтягиваются из <code class="font-mono text-xs text-ink">roster.json</code> — удобно править в отдельном файле.
             </p>
           </div>
 
@@ -258,7 +250,7 @@
             Прошедшие игры
           </h2>
           <p data-i18n="matches_desc" class="mt-1.5 text-sm leading-relaxed text-muted">
-            Короткий журнал того, что уже отыграли. Праки и официалки разведены по двум разным массивам в скрипте, чтобы не смешивать тренировки с турнирами.
+            Короткий лог последних матчей. Праки и официалки лежат в отдельных файлах <code class="font-mono text-xs text-ink">pracs.json</code> и <code class="font-mono text-xs text-ink">officials.json</code>.
           </p>
         </div>
 
@@ -269,7 +261,7 @@
               <h3 data-i18n="pracs_heading" class="font-mono text-sm font-medium text-steel">
                 Праки
               </h3>
-              <span id="pracs-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
+              <span id="pracs-count" class="font-mono text-xs text-muted">0</span>
             </div>
 
             <div id="pracs-list" class="mt-3 divide-y divide-white/10">
@@ -283,7 +275,7 @@
               <h3 data-i18n="officials_heading" class="font-mono text-sm font-medium text-crimson">
                 Официалки
               </h3>
-              <span id="officials-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
+              <span id="officials-count" class="font-mono text-xs text-muted">0</span>
             </div>
 
             <div id="officials-list" class="mt-3 divide-y divide-white/10">
@@ -302,45 +294,45 @@
             Формат и как вступить
           </h2>
           <p data-i18n="format_desc" class="mt-2 text-sm sm:text-base leading-relaxed text-muted">
-            Нам важнее нормальный график, спокойная голова и желание реально разбираться в игре, чем громкие слова и пропажи после пары вечеров.
+            Нам важны стабильный онлайн, адекватная связь без криков и желание нормально расти в игре, а не просто зайти пострелять пару вечеров и пропасть.
           </p>
         </div>
 
         <!-- Как устроен процесс -->
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="border border-white/10 bg-surface p-5">
             <h3 data-i18n="fmt_card1_title" class="font-mono text-sm font-medium text-steel">
               ПРАКТИКА И РАСПИСАНИЕ
             </h3>
             <p data-i18n="fmt_card1_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Заходим в оговорённые часы на праки, миксы и заготовки. Если план срывается — пишем заранее, без «ой, забыл».
+              Собираемся в оговорённое время на праки, миксы и отработку заготовок. Если не получается прийти — предупреждаем заранее.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="border border-white/10 bg-surface p-5">
             <h3 data-i18n="fmt_card2_title" class="font-mono text-sm font-medium text-steel">
               РАЗБОР ИГР
             </h3>
             <p data-i18n="fmt_card2_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              После каток глядим проблемные раунды, тайминги и смоки. Не ищем козла отпущения — просто чиним то, что развалилось.
+              После игр смотрим спорные раунды, тайминги и раскидки. Без поиска виноватых — просто смотрим, где просели и как сделать проще.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="border border-white/10 bg-surface p-5">
             <h3 data-i18n="fmt_card3_title" class="font-mono text-sm font-medium text-steel">
               СВЯЗЬ И КОЛЛЫ
             </h3>
             <p data-i18n="fmt_card3_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Короткая инфа по делу, тишина в клатчах и никакой истерики, если кто-то не дожал 1v2.
+              Короткая и понятная инфа по делу, без лишнего шума поверх клатчей и спокойное отношение к ошибкам тиммейтов.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="border border-white/10 bg-surface p-5">
             <h3 data-i18n="fmt_card4_title" class="font-mono text-sm font-medium text-steel">
               ПРОСМОТР
             </h3>
             <p data-i18n="fmt_card4_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Сначала катаем несколько тестовых сессий вместе, чтобы понять, сходимся ли по темпу, времени и общению.
+              Сначала играем несколько тестовых сессий вместе, смотрим, как человек вписывается по темпу, графику и общению.
             </p>
           </div>
         </div>
@@ -389,9 +381,9 @@
               </div>
 
               <p class="mt-3 text-sm leading-relaxed text-muted">
-                <span data-i18n="contact_hint_pre">Ниже заглушка контакта — впиши свой ник или ссылку в</span>
-                <code class="font-mono text-xs text-ink">CONTACT_CONFIG</code>
-                <span data-i18n="contact_hint_post">внизу файла.</span>
+                <span data-i18n="contact_hint_pre">Ниже контакт из файла</span>
+                <code class="font-mono text-xs text-ink">contact.json</code>
+                <span data-i18n="contact_hint_post">(или резервная заглушка в скрипте).</span>
               </p>
 
               <div class="mt-4 border border-white/10 bg-ground p-3.5">
@@ -459,9 +451,8 @@
   </footer>
 
   <script>
-    // Сюда вписываю слоты состава и статусы.
-    // Для status удобно использовать ключи "in_roster", "on_trial", "open_slot" или свой текст.
-    // Поля title, slotType, note можно задавать обычной строкой или объектом { ru, en }.
+    // Запасные данные, если сайт открыт локально с диска или .json ещё не подгрузился.
+    // Основные данные удобно править в отдельных файлах: roster.json, pracs.json, officials.json, contact.json.
     const ROSTER_SLOTS = [
       {
         id: 'slot-1',
@@ -507,8 +498,6 @@
       }
     ];
 
-    // Прошедшие тренировочные игры (праки) — просто дописываю сюда новые объекты.
-    // result: "win" | "loss" | "draw" (необязательно).
     const PAST_PRACS = [
       {
         date: '2026-12-06',
@@ -536,7 +525,6 @@
       }
     ];
 
-    // Прошедшие официальные матчи — сюда вписываю официалки.
     const PAST_OFFICIALS = [
       {
         date: '2026-12-07',
@@ -558,7 +546,6 @@
       }
     ];
 
-    // Тут меняю контакт для связи перед публикацией.
     const CONTACT_CONFIG = {
       handle: '@blindspot_cs2_contact',
       url: 'https://example.com'
@@ -573,11 +560,11 @@
         menu_open: 'МЕНЮ',
         menu_close: 'ЗАКРЫТЬ',
         hero_tag: 'COUNTER-STRIKE 2 // КОМАНДА',
-        hero_desc: 'Собираем рабочий стак по CS2 без пафоса, криков и лишнего шума. Смотрим демки, гоняем праки, не тильтуем после проигранного пистолета и держим нормальный темп.',
+        hero_desc: 'Собираем рабочий состав по CS2 без лишнего пафоса и бардака. Играем по делу, смотрим демки, правим ошибки вместе и держим нормальный настрой в войсе.',
         hero_cta_roster: 'К составу и слотам',
         hero_cta_join: 'Как вступить',
         roster_title: 'Состав и слоты',
-        roster_desc: 'Кто сейчас в строю и какие места ещё пустуют. Всё лежит в обычном массиве внизу файла — залез, поправил пару строк и залил на GitHub.',
+        roster_desc: 'Кто сейчас в обойме и какие места свободны. Данные подтягиваются из roster.json — удобно править в отдельном файле.',
         roster_empty: 'По такому статусу сейчас никого нет.',
         card_slot_label: 'Слот',
         card_status_label: 'Статус',
@@ -587,7 +574,7 @@
         status_on_trial: 'На просмотре',
         status_open_slot: 'Открытый слот',
         matches_title: 'Прошедшие игры',
-        matches_desc: 'Короткий журнал того, что уже отыграли. Праки и официалки разведены по двум разным массивам в скрипте, чтобы не смешивать тренировки с турнирами.',
+        matches_desc: 'Короткий лог последних матчей. Праки и официалки лежат в отдельных файлах pracs.json и officials.json.',
         pracs_heading: 'Праки',
         officials_heading: 'Официалки',
         matches_empty: 'Пока записей нет.',
@@ -595,25 +582,25 @@
         res_loss: 'L',
         res_draw: 'D',
         format_title: 'Формат и как вступить',
-        format_desc: 'Нам важнее нормальный график, спокойная голова и желание реально разбираться в игре, чем громкие слова и пропажи после пары вечеров.',
+        format_desc: 'Нам важны стабильный онлайн, адекватная связь без криков и желание нормально расти в игре, а не просто зайти пострелять пару вечеров и пропасть.',
         fmt_card1_title: 'ПРАКТИКА И РАСПИСАНИЕ',
-        fmt_card1_desc: 'Заходим в оговорённые часы на праки, миксы и заготовки. Если план срывается — пишем заранее, без «ой, забыл».',
+        fmt_card1_desc: 'Собираемся в оговорённое время на праки, миксы и отработку заготовок. Если не получается прийти — предупреждаем заранее.',
         fmt_card2_title: 'РАЗБОР ИГР',
-        fmt_card2_desc: 'После каток глядим проблемные раунды, тайминги и смоки. Не ищем козла отпущения — просто чиним то, что развалилось.',
+        fmt_card2_desc: 'После игр смотрим спорные раунды, тайминги и раскидки. Без поиска виноватых — просто смотрим, где просели и как сделать проще.',
         fmt_card3_title: 'СВЯЗЬ И КОЛЛЫ',
-        fmt_card3_desc: 'Короткая инфа по делу, тишина в клатчах и никакой истерики, если кто-то не дожал 1v2.',
+        fmt_card3_desc: 'Короткая и понятная инфа по делу, без лишнего шума поверх клатчей и спокойное отношение к ошибкам тиммейтов.',
         fmt_card4_title: 'ПРОСМОТР',
-        fmt_card4_desc: 'Сначала катаем несколько тестовых сессий вместе, чтобы понять, сходимся ли по темпу, времени и общению.',
+        fmt_card4_desc: 'Сначала играем несколько тестовых сессий вместе, смотрим, как человек вписывается по темпу, графику и общению.',
         steps_title: 'КАК ОТКЛИКНУТЬСЯ',
         step1_lead: 'Глянь слоты выше.',
         step1_body: 'Убедись, что есть подходящий статус или свободное место.',
         step2_lead: 'Напиши в контакт.',
-        step2_body: 'Кинь ссылку на аккаунт, напиши свой прайм по времени и пару слов о том, как смотришь на командную игру.',
+        step2_body: 'Коротко скинь ссылку на профиль/аккаунт, напиши свой прайм по времени и как смотришь на командную игру.',
         step3_lead: 'Пообщаемся и потестим.',
-        step3_body: 'Если мэтч есть — зайдём в войс, обсудим детали и сыграем пару тестовых игр.',
+        step3_body: 'Если всё сходится — зайдём в войс, обсудим детали и сыграем пару тестовых игр.',
         contact_kicker: 'КОНТАКТ ДЛЯ ОТКЛИКА',
-        contact_hint_pre: 'Ниже заглушка контакта — впиши свой ник или ссылку в',
-        contact_hint_post: 'внизу файла.',
+        contact_hint_pre: 'Ниже контакт из файла',
+        contact_hint_post: '(или резервная заглушка в скрипте).',
         contact_label: 'КОНТАКТ',
         copy_btn: 'Скопировать контакт',
         copied_btn: 'Скопировано',
@@ -635,7 +622,7 @@
         hero_cta_roster: 'Roster & slots',
         hero_cta_join: 'How to join',
         roster_title: 'Roster & slots',
-        roster_desc: 'Who is in the lineup and which spots are open. Pulled straight from a simple JS array so you can edit it by hand before pushing to GitHub.',
+        roster_desc: 'Who is in the lineup and which spots are open. Loaded from roster.json so you can edit it in its own file.',
         roster_empty: 'No slots match this status right now.',
         card_slot_label: 'Slot',
         card_status_label: 'Status',
@@ -645,7 +632,7 @@
         status_on_trial: 'On trial',
         status_open_slot: 'Open slot',
         matches_title: 'Past matches',
-        matches_desc: 'Short log of recent games. Pracs and officials live in separate arrays in the script so you can append new entries by hand.',
+        matches_desc: 'Short log of recent games. Pracs and officials live in separate files: pracs.json and officials.json.',
         pracs_heading: 'Pracs',
         officials_heading: 'Officials',
         matches_empty: 'No entries logged yet.',
@@ -670,8 +657,8 @@
         step3_lead: 'Talk & run tests.',
         step3_body: 'If it clicks, we hop in voice, go over the details, and play a couple of test games.',
         contact_kicker: 'CONTACT FOR TRYOUTS',
-        contact_hint_pre: 'Placeholder contact below—put your handle or link in',
-        contact_hint_post: 'at the bottom of the file.',
+        contact_hint_pre: 'Contact below comes from',
+        contact_hint_post: '(with fallback in the script).',
         contact_label: 'CONTACT',
         copy_btn: 'Copy contact',
         copied_btn: 'Copied',
@@ -686,7 +673,6 @@
     let currentLang = 'ru';
     let activeStatusFilter = 'all';
 
-    // Читаю поле, которое может быть либо обычной строкой, либо объектом { ru, en }
     function pickLang(val) {
       if (val && typeof val === 'object') {
         return val[currentLang] ?? val.ru ?? val.en ?? '';
@@ -694,7 +680,6 @@
       return val ?? '';
     }
 
-    // Нормализую статус, чтобы работали и ключи "in_roster" / "on_trial" / "open_slot", и русские строки
     function normalizeStatusKey(raw) {
       const s = String(raw || '').trim().toLowerCase();
       if (s === 'in_roster' || s === 'в составе' || s === 'in roster') return 'in_roster';
@@ -712,7 +697,6 @@
       return String(rawStatus || '');
     }
 
-    // Подбираю цвет границы и точки под статус
     function getStatusStyle(rawStatus) {
       const key = normalizeStatusKey(rawStatus);
 
@@ -743,7 +727,6 @@
       };
     }
 
-    // Простое экранирование текста для безопасной вставки в разметку
     function escapeHtml(value) {
       return String(value ?? '')
         .replace(/&/g, '&amp;')
@@ -753,7 +736,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    // Собираю список фильтров из текущих статусов в ROSTER_SLOTS
     function getFilterOptions() {
       const t = UI_TEXT[currentLang] || UI_TEXT.ru;
       const options = [{ key: 'all', label: t.filter_all }];
@@ -829,7 +811,7 @@
           const noteText = pickLang(slot.note);
 
           return `
-            <article class="flex flex-col justify-between border border-white/10 bg-surface p-4 sm:p-5 transition-colors hover:border-white/20">
+            <article class="flex flex-col justify-between border border-white/10 bg-surface p-4 sm:p-5">
               <div>
                 <div class="flex items-start justify-between gap-2">
                   <h3 class="text-base font-medium text-white">${escapeHtml(titleText)}</h3>
@@ -920,12 +902,9 @@
       renderMatchList('officials-list', 'officials-count', PAST_OFFICIALS);
     }
 
-    function setupContact() {
+    function syncContactUi() {
       const display = document.getElementById('contact-handle-display');
       const linkBtn = document.getElementById('contact-link-btn');
-      const copyBtn = document.getElementById('copy-contact-btn');
-      const copyLabel = document.getElementById('copy-contact-label');
-      const feedback = document.getElementById('feedback-banner');
 
       const handle = (CONTACT_CONFIG.handle || '').trim();
       const rawUrl = (CONTACT_CONFIG.url || '').trim();
@@ -941,6 +920,14 @@
         linkBtn.setAttribute('aria-disabled', 'true');
         linkBtn.classList.add('opacity-50', 'pointer-events-none');
       }
+    }
+
+    function setupContact() {
+      const copyBtn = document.getElementById('copy-contact-btn');
+      const copyLabel = document.getElementById('copy-contact-label');
+      const feedback = document.getElementById('feedback-banner');
+
+      syncContactUi();
 
       let resetTimer = null;
 
@@ -955,6 +942,8 @@
 
       copyBtn.addEventListener('click', async () => {
         const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+        const handle = (CONTACT_CONFIG.handle || '').trim();
+        const rawUrl = (CONTACT_CONFIG.url || '').trim();
         const textToCopy = handle || rawUrl;
         if (!textToCopy) return;
 
@@ -1063,10 +1052,61 @@
       document.getElementById('lang-en-btn').addEventListener('click', () => applyLanguage('en'));
     }
 
+    async function loadExternalJson() {
+      try {
+        const [rosterRes, pracsRes, officialsRes, contactRes] = await Promise.all([
+          fetch('./roster.json', { cache: 'no-store' }),
+          fetch('./pracs.json', { cache: 'no-store' }),
+          fetch('./officials.json', { cache: 'no-store' }),
+          fetch('./contact.json', { cache: 'no-store' })
+        ]);
+
+        if (rosterRes.ok) {
+          const data = await rosterRes.json();
+          if (Array.isArray(data)) {
+            ROSTER_SLOTS.length = 0;
+            ROSTER_SLOTS.push(...data);
+          }
+        }
+
+        if (pracsRes.ok) {
+          const data = await pracsRes.json();
+          if (Array.isArray(data)) {
+            PAST_PRACS.length = 0;
+            PAST_PRACS.push(...data);
+          }
+        }
+
+        if (officialsRes.ok) {
+          const data = await officialsRes.json();
+          if (Array.isArray(data)) {
+            PAST_OFFICIALS.length = 0;
+            PAST_OFFICIALS.push(...data);
+          }
+        }
+
+        if (contactRes.ok) {
+          const data = await contactRes.json();
+          if (data && typeof data === 'object') {
+            if (typeof data.handle === 'string') CONTACT_CONFIG.handle = data.handle;
+            if (typeof data.url === 'string') CONTACT_CONFIG.url = data.url;
+            syncContactUi();
+          }
+        }
+
+        renderFilterButtons();
+        renderRoster();
+        renderMatches();
+      } catch (err) {
+        // Если открыто локально с диска или .json ещё не созданы, остаются запасные данные выше
+      }
+    }
+
     setupLanguageSwitch();
     setupMobileMenu();
     setupContact();
     applyLanguage('ru');
+    loadExternalJson();
   </script>
 </body>
 </html>
