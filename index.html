@@ -218,7 +218,7 @@
               Состав и слоты
             </h2>
             <p data-i18n="roster_desc" class="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-              Кто сейчас в строю и какие места ещё пустуют. Всё лежит в обычном массиве внизу файла — залез, поправил пару строк и залил на GitHub.
+              Текущий ростер и статусы слотов обновляются через roster.json.
             </p>
           </div>
 
@@ -238,13 +238,13 @@
           <!-- Карточки рисуются через JS из ROSTER_SLOTS -->
         </div>
 
-        <!-- Если по фильтру пусто -->
+        <!-- Если по фильтру нет записей -->
         <div
           id="roster-empty"
           data-i18n="roster_empty"
           class="hidden mt-6 border border-white/10 bg-surface p-6 text-sm text-muted"
         >
-          По такому статусу сейчас никого нет.
+          По выбранному статусу записей пока нет.
         </div>
       </div>
     </section>
@@ -257,7 +257,7 @@
             Прошедшие игры
           </h2>
           <p data-i18n="matches_desc" class="mt-1.5 text-sm leading-relaxed text-muted">
-            Короткий журнал того, что уже отыграли. Праки и официалки разведены по двум разным массивам в скрипте, чтобы не смешивать тренировки с турнирами.
+            Тренировочные праки и официальные матчи ведутся в отдельных файлах pracs.json и officials.json.
           </p>
         </div>
 
@@ -456,8 +456,8 @@
   </footer>
 
   <script>
-    // По умолчанию пусто, чтобы на сайте не висели лишние карточки и матчи.
-    // При загрузке с сервера/GitHub подтягиваются roster.json, pracs.json, officials.json и contact.json.
+    // На сайте по умолчанию ничего не выводится (списки пустые).
+    // Для заполнения добавь объекты в roster.json, pracs.json и officials.json по примерам в этих файлах.
     const ROSTER_SLOTS = [];
     const PAST_PRACS = [];
     const PAST_OFFICIALS = [];
@@ -483,8 +483,8 @@
         hero_cta_roster: 'К составу и слотам',
         hero_cta_join: 'Как вступить',
         roster_title: 'Состав и слоты',
-        roster_desc: 'Сейчас список пуст — игроков и слотов пока не вносили. Фильтры по статусам уже на месте, а данные подтягиваются из roster.json или массива в скрипте.',
-        roster_empty: 'Слотов с таким статусом пока нет — список сейчас пустой.',
+        roster_desc: 'Текущий ростер и статусы слотов обновляются через roster.json.',
+        roster_empty: 'По выбранному статусу записей пока нет.',
         card_slot_label: 'Слот',
         card_status_label: 'Статус',
         card_note_label: 'Заметка',
@@ -493,10 +493,10 @@
         status_on_trial: 'На просмотре',
         status_open_slot: 'Открытый слот',
         matches_title: 'Прошедшие игры',
-        matches_desc: 'Короткий лог последних матчей. Пока пусто — карт, счёта и записей нет, всё подтянется из pracs.json и officials.json.',
+        matches_desc: 'Тренировочные праки и официальные матчи ведутся в отдельных файлах pracs.json и officials.json.',
         pracs_heading: 'Праки',
         officials_heading: 'Официалки',
-        matches_empty: 'Прошедших игр пока нет.',
+        matches_empty: 'Записей пока нет.',
         res_win: 'W',
         res_loss: 'L',
         res_draw: 'D',
@@ -540,8 +540,8 @@
         hero_cta_roster: 'Roster & slots',
         hero_cta_join: 'How to join',
         roster_title: 'Roster & slots',
-        roster_desc: 'Empty for now—no players or slots added yet. Status filters stay ready, and data can load from roster.json or the script array.',
-        roster_empty: 'No slots with this status yet—the roster is currently empty.',
+        roster_desc: 'Current lineup and slot statuses are managed via roster.json.',
+        roster_empty: 'No entries for this status yet.',
         card_slot_label: 'Slot',
         card_status_label: 'Status',
         card_note_label: 'Note',
@@ -550,10 +550,10 @@
         status_on_trial: 'On trial',
         status_open_slot: 'Open slot',
         matches_title: 'Past matches',
-        matches_desc: 'Short log of recent games. Empty right now—no maps, scores, or matches logged yet, ready for pracs.json and officials.json.',
+        matches_desc: 'Practice scrims and official matches are tracked in pracs.json and officials.json.',
         pracs_heading: 'Pracs',
         officials_heading: 'Officials',
-        matches_empty: 'No past matches yet.',
+        matches_empty: 'No entries yet.',
         res_win: 'W',
         res_loss: 'L',
         res_draw: 'D',
@@ -589,6 +589,7 @@
 
     let currentLang = 'ru';
     let activeStatusFilter = 'all';
+    let lastFeedbackState = null;
 
     function pickLang(val) {
       if (val && typeof val === 'object') {
@@ -897,40 +898,63 @@
       }
     }
 
+    function formatFeedbackMessage(state) {
+      if (!state) return '';
+      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
+      if (state.type === 'copied') {
+        return `${t.copied_msg}: ${state.value || ''}`;
+      }
+      if (state.type === 'error') {
+        return t.copy_err_msg;
+      }
+      return '';
+    }
+
+    function syncFeedbackUi() {
+      const feedback = document.getElementById('feedback-banner');
+      if (!feedback) return;
+      if (!lastFeedbackState) {
+        feedback.classList.add('hidden');
+        feedback.textContent = '';
+        return;
+      }
+      const isError = lastFeedbackState.type === 'error';
+      feedback.textContent = formatFeedbackMessage(lastFeedbackState);
+      feedback.classList.remove('hidden');
+      feedback.classList.toggle('border-crimson/50', isError);
+      feedback.classList.toggle('bg-crimson/10', isError);
+      feedback.classList.toggle('border-steel/40', !isError);
+      feedback.classList.toggle('bg-steel/10', !isError);
+    }
+
     function setupContact() {
       const copyBtn = document.getElementById('copy-contact-btn');
       const copyLabel = document.getElementById('copy-contact-label');
       const quickItems = document.getElementById('contact-quick-items');
-      const feedback = document.getElementById('feedback-banner');
 
       syncContactUi();
 
       let resetTimer = null;
 
-      function showFeedback(message, isError = false) {
-        feedback.textContent = message;
-        feedback.classList.remove('hidden');
-        feedback.classList.toggle('border-crimson/50', isError);
-        feedback.classList.toggle('bg-crimson/10', isError);
-        feedback.classList.toggle('border-steel/40', !isError);
-        feedback.classList.toggle('bg-steel/10', !isError);
+      function showFeedback(state) {
+        lastFeedbackState = state;
+        syncFeedbackUi();
       }
 
       async function handleCopy(textToCopy, updateMainLabel = false) {
-        const t = UI_TEXT[currentLang] || UI_TEXT.ru;
         if (!textToCopy) return;
         try {
           await copyTextSafe(textToCopy);
-          showFeedback(`${t.copied_msg}: ${textToCopy}`, false);
+          showFeedback({ type: 'copied', value: textToCopy });
           if (updateMainLabel) {
-            copyLabel.textContent = t.copied_btn;
+            copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copied_btn;
             clearTimeout(resetTimer);
             resetTimer = setTimeout(() => {
               copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copy_btn;
             }, 2000);
           }
         } catch (err) {
-          showFeedback(t.copy_err_msg, true);
+          showFeedback({ type: 'error' });
         }
       }
 
@@ -1015,6 +1039,7 @@
         menuLabel.textContent = isMenuOpen ? t.menu_close : t.menu_open;
       }
 
+      syncFeedbackUi();
       renderFilterButtons();
       renderRoster();
       renderMatches();
