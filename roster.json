@@ -1,23 +1,2 @@
 [
-{
-"id": "slot-1",
-"title": { "ru": "Игрок 01", "en": "Player 01" },
-"slotType": { "ru": "Основной слот", "en": "Main slot" },
-"status": "in_roster",
-"note": { "ru": "Стабильный онлайн, в основе", "en": "Steady schedule, core lineup" }
-},
-{
-"id": "slot-2",
-"title": { "ru": "Кандидат 02", "en": "Trial 02" },
-"slotType": { "ru": "Просмотр", "en": "Trial spot" },
-"status": "on_trial",
-"note": { "ru": "Тестим в праках и миксах", "en": "Testing in pracs and mixes" }
-},
-{
-"id": "slot-3",
-"title": { "ru": "Слот 03", "en": "Slot 03" },
-"slotType": { "ru": "Игровое место", "en": "Roster spot" },
-"status": "open_slot",
-"note": { "ru": "Открытое место в состав", "en": "Open spot on the roster" }
-}
 ]
