@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BLIND SPOT — CS2</title>
 
-  <!-- Подключаю шрифты с кириллицей, ничего лишнего -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Tailwind для базовой сетки и отступов -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -48,7 +46,6 @@
   </script>
 
   <style>
-    /* Простой тёмный фон без фоновых сеток и подсветок */
     :root {
       color-scheme: dark;
     }
@@ -80,40 +77,86 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #3a4250;
     }
+
+    .hltv-card {
+      position: relative;
+      background: linear-gradient(180deg, #14171d 0%, #101216 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 160ms ease, transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .hltv-card::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(131, 153, 173, 0.55), rgba(184, 70, 70, 0.3), transparent);
+      opacity: 0.55;
+      transition: opacity 160ms ease;
+    }
+
+    .hltv-card:hover {
+      border-color: rgba(131, 153, 173, 0.52);
+      background: linear-gradient(180deg, #171b22 0%, #12151b 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.48);
+      transform: translateY(-2px);
+    }
+
+    .hltv-card:hover::before {
+      opacity: 1;
+    }
+
+    .shadow-panel {
+      background: linear-gradient(180deg, #12151a 0%, #0f1115 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    @keyframes dossierIn {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .dossier-panel-enter {
+      animation: dossierIn 180ms ease-out forwards;
+    }
   </style>
 </head>
 <body class="bg-ground text-ink antialiased flex flex-col min-h-screen">
 
-  <!-- Шапка -->
-  <header class="sticky top-0 z-30 border-b border-white/10 bg-ground/95">
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-ground/90 backdrop-blur-md">
     <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
       <a href="#top" class="flex items-center gap-2.5 py-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel">
         <span class="font-mono text-sm sm:text-base font-medium tracking-[0.14em] text-white">
           BLIND SPOT
         </span>
-        <span class="border border-steel/40 px-1.5 py-0.5 font-mono text-[11px] text-steel">
+        <span class="border border-steel/40 bg-steel/10 px-1.5 py-0.5 font-mono text-[11px] text-steel">
           CS2
         </span>
       </a>
 
-      <!-- Навигация по разделам -->
       <nav aria-label="Навигация по разделам" class="hidden sm:flex items-center gap-5">
         <a href="#roster" data-i18n="nav_roster" class="text-sm text-muted transition-colors hover:text-white">
           Состав
         </a>
         <a href="#matches" data-i18n="nav_matches" class="text-sm text-muted transition-colors hover:text-white">
-          Игры
+          Матчи
         </a>
         <a href="#format" data-i18n="nav_format" class="text-sm text-muted transition-colors hover:text-white">
           Формат
         </a>
         <a href="#join" data-i18n="nav_join" class="border border-white/15 bg-surface px-3 py-1.5 text-sm text-white transition-colors hover:border-steel/50">
-          Вступить
+          Анкета
         </a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <!-- Переключатель языка RU / EN -->
         <div role="group" aria-label="Language / Язык" class="inline-flex border border-white/15 bg-surface">
           <button
             id="lang-ru-btn"
@@ -135,7 +178,6 @@
           </button>
         </div>
 
-        <!-- Кнопка меню для телефона -->
         <button
           id="mobile-menu-btn"
           type="button"
@@ -149,20 +191,19 @@
       </div>
     </div>
 
-    <!-- Выпадающее меню на мобилке -->
     <div id="mobile-nav" class="hidden sm:hidden border-t border-white/10 bg-surface px-4 py-2.5">
       <nav aria-label="Мобильная навигация" class="flex flex-col divide-y divide-white/5">
         <a href="#roster" data-i18n="nav_roster" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
           Состав
         </a>
         <a href="#matches" data-i18n="nav_matches" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
-          Игры
+          Матчи
         </a>
         <a href="#format" data-i18n="nav_format" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
           Формат
         </a>
         <a href="#join" data-i18n="nav_join" class="mobile-nav-link py-2.5 text-sm text-ink hover:text-steel">
-          Вступить
+          Анкета
         </a>
       </nav>
     </div>
@@ -171,102 +212,200 @@
   <main id="top" class="flex-1">
 
     <!-- Первый экран -->
-    <section class="border-b border-white/10 py-14 sm:py-20">
+    <section class="relative border-b border-white/10 py-14 sm:py-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="max-w-2xl">
-          <div class="flex items-center gap-2 font-mono text-xs text-steel">
-            <span class="inline-block h-1.5 w-1.5 bg-crimson" aria-hidden="true"></span>
-            <span data-i18n="hero_tag">COUNTER-STRIKE 2 // КОМАНДА</span>
-          </div>
+        <div class="border-l-2 border-crimson/70 pl-4 sm:pl-6">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-2 font-mono text-xs tracking-wider text-steel">
+              <span class="inline-block h-1.5 w-1.5 bg-crimson" aria-hidden="true"></span>
+              <span data-i18n="hero_tag">COUNTER-STRIKE 2 // КОМАНДА</span>
+            </div>
 
-          <h1 class="mt-3 font-mono text-3xl sm:text-5xl font-medium tracking-[0.08em] text-white">
-            BLIND SPOT
-          </h1>
+            <h1 class="mt-3 font-mono text-3xl sm:text-5xl font-medium tracking-[0.1em] text-white">
+              BLIND SPOT
+            </h1>
 
-          <p data-i18n="hero_desc" class="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
-            Собираем слаженный состав по CS2 без лишнего шума и суеты. Играем с головой, разбираем демки и держим ровную атмосферу в войсе.
-          </p>
+            <p data-i18n="hero_desc" class="mt-5 text-base leading-relaxed text-muted sm:text-[17px]">
+              Формируем стабильный состав по Counter-Strike 2 с дисциплиной, разбором игр и спокойной коммуникацией в команде.
+            </p>
 
-          <!-- Две кнопки перехода -->
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#roster"
-              data-i18n="hero_cta_roster"
-              class="inline-flex w-full sm:w-auto items-center justify-center border border-steel/50 bg-steel/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-steel hover:bg-steel/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
-            >
-              К составу и слотам
-            </a>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href="#roster"
+                data-i18n="hero_cta_roster"
+                class="inline-flex w-full sm:w-auto items-center justify-center border border-steel/50 bg-steel/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-steel hover:bg-steel/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+              >
+                Состав и слоты
+              </a>
 
-            <a
-              id="hero-form-link"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-i18n="hero_cta_join"
-              class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/50 bg-crimson/10 px-5 py-2.5 text-sm font-medium text-[#f0d0d0] transition-colors hover:border-crimson hover:bg-crimson/20 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
-            >
-              Анкета в команду
-            </a>
+              <a
+                data-form-link
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="hero_cta_join"
+                class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/55 bg-crimson/12 px-5 py-2.5 text-sm font-medium text-[#f2d4d4] transition-colors hover:border-crimson hover:bg-crimson/22 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
+              >
+                Анкета кандидата
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Состав и слоты -->
-    <section id="roster" class="border-b border-white/10 py-14 sm:py-20">
+    <section id="roster" class="scroll-mt-20 border-b border-white/10 py-14 sm:py-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between border-b border-white/10 pb-5">
           <div>
             <h2 data-i18n="roster_title" class="text-xl sm:text-2xl font-semibold text-white">
               Состав и слоты
             </h2>
             <p data-i18n="roster_desc" class="mt-1.5 max-w-xl text-sm leading-relaxed text-muted">
-              Кто сейчас в заявке, кто на просмотре и какие слоты открыты.
+              Текущий состав, кандидаты и открытые позиции. Нажмите на карточку, чтобы открыть профиль.
             </p>
           </div>
 
-          <!-- Фильтр по статусам -->
           <div
             id="status-filters"
             role="group"
             aria-label="Фильтр по статусу"
             class="flex flex-wrap items-center gap-1.5"
-          >
-            <!-- Кнопки фильтров подставит скрипт -->
-          </div>
+          ></div>
         </div>
 
-        <!-- Карточки -->
-        <div id="roster-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Карточки рисуются через JS из ROSTER_SLOTS -->
-        </div>
+        <div id="roster-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
 
-        <!-- Если по фильтру нет записей -->
         <div
           id="roster-empty"
           data-i18n="roster_empty"
           class="hidden mt-6 border border-white/10 bg-surface p-6 text-sm text-muted"
         >
-          По выбранному статусу записей пока нет.
+          По выбранному статусу записи отсутствуют.
         </div>
       </div>
     </section>
 
-    <!-- Прошедшие игры: праки и официалки -->
-    <section id="matches" class="border-b border-white/10 py-14 sm:py-20">
+    <!-- Боковая панель профиля игрока или слота -->
+    <div
+      id="player-dossier-backdrop"
+      class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-[1px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dossier-player-name"
+    >
+      <div class="flex h-full w-full justify-end">
+        <aside
+          id="player-dossier-panel"
+          class="dossier-panel-enter relative flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-white/15 bg-[#0e1014] text-ink shadow-2xl"
+        >
+          <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0e1014]/95 px-5 py-4 backdrop-blur-sm sm:px-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-steel">
+                <span data-i18n="dossier_kicker">PROFILE // BLIND SPOT CS2</span>
+                <span class="text-white/20">/</span>
+                <span id="dossier-role-top" class="text-white">—</span>
+              </div>
+              <h3 id="dossier-player-name" class="mt-1.5 font-mono text-xl sm:text-2xl font-medium tracking-wide text-white">
+                —
+              </h3>
+              <p id="dossier-player-sub" class="mt-0.5 text-xs text-muted">
+                —
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span
+                id="dossier-status-badge"
+                class="inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px]"
+              >
+                <span id="dossier-status-dot" class="h-1.5 w-1.5" aria-hidden="true"></span>
+                <span id="dossier-status-text">—</span>
+              </span>
+
+              <button
+                id="close-dossier-btn"
+                type="button"
+                aria-label="Закрыть профиль"
+                class="border border-white/15 bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-crimson/60 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+              >
+                ESC / ×
+              </button>
+            </div>
+          </div>
+
+          <div id="dossier-body" class="flex-1 space-y-5 px-5 py-5 sm:px-6"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Боковая панель подробного разбора матча -->
+    <div
+      id="match-detail-backdrop"
+      class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-[1px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="match-detail-title"
+    >
+      <div class="flex h-full w-full justify-end">
+        <aside
+          id="match-detail-panel"
+          class="dossier-panel-enter relative flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-white/15 bg-[#0e1014] text-ink shadow-2xl"
+        >
+          <div class="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0e1014]/95 px-5 py-4 backdrop-blur-sm sm:px-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-steel">
+                <span id="match-detail-category">MATCH REPORT</span>
+                <span class="text-white/20">/</span>
+                <span id="match-detail-map" class="text-white">—</span>
+              </div>
+              <h3 id="match-detail-title" class="mt-1.5 font-mono text-xl sm:text-2xl font-medium tracking-wide text-white">
+                —
+              </h3>
+              <p id="match-detail-meta" class="mt-0.5 font-mono text-xs text-muted">
+                —
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span
+                id="match-detail-result-badge"
+                class="border px-2.5 py-1 font-mono text-[11px]"
+              >
+                —
+              </span>
+              <button
+                id="close-match-btn"
+                type="button"
+                aria-label="Закрыть отчёт матча"
+                class="border border-white/15 bg-surface px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-crimson/60 hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+              >
+                ESC / ×
+              </button>
+            </div>
+          </div>
+
+          <div id="match-detail-body" class="flex-1 space-y-5 px-5 py-5 sm:px-6"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Прошедшие матчи: праки и официальные матчи -->
+    <section id="matches" class="scroll-mt-20 border-b border-white/10 py-14 sm:py-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="max-w-2xl">
-          <h2 data-i18n="matches_title" class="text-xl sm:text-2xl font-semibold text-white">
-            Прошедшие игры
+        <div class="max-w-2xl border-b border-white/10 pb-5">
+          <h2 data-i18n="matches_title" class="mt-1 text-xl sm:text-2xl font-semibold text-white">
+            Прошедшие матчи
           </h2>
           <p data-i18n="matches_desc" class="mt-1.5 text-sm leading-relaxed text-muted">
-            Результаты тренировочных праков и официальных встреч.
+            Результаты тренировочных праков и официальных матчей. Нажмите на матч, чтобы открыть статистику и разбор.
           </p>
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <!-- Левое окно: праки -->
-          <div class="border border-white/10 bg-surface p-4 sm:p-5">
+          <!-- Левый блок: праки -->
+          <div class="shadow-panel border border-white/10 p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
               <h3 data-i18n="pracs_heading" class="font-mono text-sm font-medium text-steel">
                 Праки
@@ -274,178 +413,117 @@
               <span id="pracs-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
             </div>
 
-            <div id="pracs-list" class="mt-3 divide-y divide-white/10">
-              <!-- Элементы подставит скрипт из PAST_PRACS -->
-            </div>
+            <div id="pracs-list" class="mt-3 divide-y divide-white/10"></div>
           </div>
 
-          <!-- Правое окно: официалки -->
-          <div class="border border-white/10 bg-surface p-4 sm:p-5">
+          <!-- Правый блок: официальные матчи -->
+          <div class="shadow-panel border border-white/10 p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
               <h3 data-i18n="officials_heading" class="font-mono text-sm font-medium text-crimson">
-                Официалки
+                Официальные матчи
               </h3>
               <span id="officials-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
             </div>
 
-            <div id="officials-list" class="mt-3 divide-y divide-white/10">
-              <!-- Элементы подставит скрипт из PAST_OFFICIALS -->
-            </div>
+            <div id="officials-list" class="mt-3 divide-y divide-white/10"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Формат игры и вступление -->
-    <section id="format" class="border-b border-white/10 py-14 sm:py-20">
+    <!-- Формат работы и подача заявки -->
+    <section id="format" class="scroll-mt-20 border-b border-white/10 py-14 sm:py-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6">
-        <div class="max-w-2xl">
-          <h2 data-i18n="format_title" class="text-xl sm:text-2xl font-semibold text-white">
-            Формат и как вступить
+        <div class="max-w-2xl border-b border-white/10 pb-5">
+          <h2 data-i18n="format_title" class="mt-1 text-xl sm:text-2xl font-semibold text-white">
+            Формат работы и подача заявки
           </h2>
           <p data-i18n="format_desc" class="mt-2 text-sm sm:text-base leading-relaxed text-muted">
-            Нам важнее нормальный график, спокойная голова и желание реально разбираться в игре, чем громкие слова и пропажи после пары вечеров.
+            Для нас принципиально важны соблюдение графика, самообладание и системный подход к развитию, а не громкие заявления.
           </p>
         </div>
 
-        <!-- Как устроен процесс -->
         <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="shadow-panel border border-white/10 p-5 transition-colors hover:border-steel/35">
             <h3 data-i18n="fmt_card1_title" class="font-mono text-sm font-medium text-steel">
-              ПРАКТИКА И РАСПИСАНИЕ
+              ТРЕНИРОВОЧНЫЙ ГРАФИК
             </h3>
             <p data-i18n="fmt_card1_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Заходим в оговорённые часы на праки, миксы и заготовки. Если план срывается — пишем заранее, без «ой, забыл».
+              Участие в запланированных тренировках, праках и тактической подготовке в согласованное время. Об изменениях графика необходимо сообщать заранее.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="shadow-panel border border-white/10 p-5 transition-colors hover:border-steel/35">
             <h3 data-i18n="fmt_card2_title" class="font-mono text-sm font-medium text-steel">
-              РАЗБОР ИГР
+              РАЗБОР МАТЧЕЙ
             </h3>
             <p data-i18n="fmt_card2_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              После каток глядим проблемные раунды, тайминги и смоки. Не ищем козла отпущения — просто чиним то, что развалилось.
+              После встреч проводим разбор ключевых раундов, таймингов и командного взаимодействия с фокусом на устранение ошибок.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="shadow-panel border border-white/10 p-5 transition-colors hover:border-steel/35">
             <h3 data-i18n="fmt_card3_title" class="font-mono text-sm font-medium text-steel">
-              СВЯЗЬ И КОЛЛЫ
+              КОММУНИКАЦИЯ И КОЛЛЫ
             </h3>
             <p data-i18n="fmt_card3_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Короткая инфа по делу, тишина в клатчах и никакой истерики, если кто-то не дожал 1v2.
+              Краткая и точная передача информации, тишина в клатч-ситуациях и корректное общение в любых игровых эпизодах.
             </p>
           </div>
 
-          <div class="border border-white/10 bg-surface p-5 transition-colors hover:border-white/20">
+          <div class="shadow-panel border border-white/10 p-5 transition-colors hover:border-steel/35">
             <h3 data-i18n="fmt_card4_title" class="font-mono text-sm font-medium text-steel">
-              ПРОСМОТР
+              ИСПЫТАТЕЛЬНЫЙ ПРОСМОТР
             </h3>
             <p data-i18n="fmt_card4_desc" class="mt-2 text-sm leading-relaxed text-muted">
-              Сначала катаем несколько тестовых сессий вместе, чтобы понять, сходимся ли по темпу, времени и общению.
+              Кандидаты проходят серию совместных тестовых сессий для оценки совместимости по игровому темпу, расписанию и коммуникации.
             </p>
           </div>
         </div>
 
-        <!-- Шаги для отклика и контакт -->
-        <div id="join" class="mt-10 scroll-mt-20 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <!-- Шаги -->
-          <div class="lg:col-span-7 border border-white/10 bg-surface p-5 sm:p-6">
+        <div id="join" class="mt-10 scroll-mt-24">
+          <div class="shadow-panel border border-white/10 p-5 sm:p-6">
             <h3 data-i18n="steps_title" class="font-mono text-sm font-medium text-white">
-              КАК ОТКЛИКНУТЬСЯ
+              ПОРЯДОК ПОДАЧИ ЗАЯВКИ
             </h3>
 
             <ol class="mt-4 space-y-4 text-sm">
               <li class="flex gap-3">
                 <span class="font-mono text-steel">01.</span>
                 <p class="leading-relaxed text-muted">
-                  <span data-i18n="step1_lead" class="font-medium text-ink">Глянь слоты выше.</span>
-                  <span data-i18n="step1_body">Проверь текущий статус набора и свободные места.</span>
+                  <span data-i18n="step1_lead" class="font-medium text-ink">Ознакомьтесь с доступными слотами.</span>
+                  <span data-i18n="step1_body">Проверьте текущий статус набора и вакантные роли в разделе состава.</span>
                 </p>
               </li>
 
               <li class="flex gap-3">
                 <span class="font-mono text-steel">02.</span>
                 <p class="leading-relaxed text-muted">
-                  <span data-i18n="step2_lead" class="font-medium text-ink">Заполни форму отклика.</span>
-                  <span data-i18n="step2_body">Укажи свой ник, ссылку на профиль/аккаунт, прайм по времени и пару слов о командной игре.</span>
+                  <span data-i18n="step2_lead" class="font-medium text-ink">Заполните анкету кандидата.</span>
+                  <span data-i18n="step2_body">Укажите игровой никнейм, ссылку на профиль, доступное время игры и краткую информацию о командном опыте.</span>
                 </p>
               </li>
 
               <li class="flex gap-3">
                 <span class="font-mono text-steel">03.</span>
                 <p class="leading-relaxed text-muted">
-                  <span data-i18n="step3_lead" class="font-medium text-ink">Пообщаемся и потестим.</span>
-                  <span data-i18n="step3_body">Если всё сходится — зайдём в войс, обсудим детали и сыграем пару тестовых игр.</span>
+                  <span data-i18n="step3_lead" class="font-medium text-ink">Ожидайте обратной связи.</span>
+                  <span data-i18n="step3_body">При соответствии требованиям мы свяжемся по указанным в анкете данным и пригласим на тестовые игры.</span>
                 </p>
               </li>
             </ol>
 
             <div class="mt-6 border-t border-white/10 pt-4">
               <a
-                id="steps-form-link"
+                data-form-link
                 href="https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-i18n="form_btn"
-                class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/50 bg-crimson/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-crimson hover:bg-crimson/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
+                class="inline-flex w-full sm:w-auto items-center justify-center border border-crimson/55 bg-crimson/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-crimson hover:bg-crimson/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-crimson"
               >
                 Открыть анкету
               </a>
-            </div>
-          </div>
-
-          <!-- Контакт -->
-          <div class="lg:col-span-5 flex flex-col justify-between border border-white/10 bg-surface p-5 sm:p-6">
-            <div>
-              <div class="flex items-center gap-2 font-mono text-xs text-crimson">
-                <span class="inline-block h-1.5 w-1.5 bg-crimson" aria-hidden="true"></span>
-                <span data-i18n="contact_kicker">КОНТАКТ ДЛЯ ОТКЛИКА</span>
-              </div>
-
-              <p data-i18n="contact_hint" class="mt-3 text-sm leading-relaxed text-muted">
-                Напиши пару слов о себе, скинь профиль и прайм — ответим, как только будем у компа.
-              </p>
-
-              <div class="mt-4 border border-white/10 bg-ground p-3.5">
-                <div data-i18n="contact_label" class="font-mono text-[11px] text-muted">КОНТАКТЫ</div>
-                <div id="contact-quick-items" class="mt-2.5 font-mono text-xs space-y-1.5">
-                  <!-- Подставит скрипт -->
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-5 space-y-2.5">
-              <div class="flex flex-col gap-2 sm:flex-row">
-                <button
-                  id="copy-contact-btn"
-                  type="button"
-                  class="flex-1 border border-steel/50 bg-steel/15 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-steel hover:bg-steel/25 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
-                >
-                  <span id="copy-contact-label" data-i18n="copy_btn">Скопировать всё</span>
-                </button>
-
-                <a
-                  id="contact-link-btn"
-                  href="https://t.me/trix7821"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-i18n="open_btn"
-                  class="inline-flex items-center justify-center border border-white/15 bg-surfaceAlt px-4 py-2.5 text-sm text-ink transition-colors hover:border-steel/40 hover:text-white"
-                >
-                  Открыть Telegram
-                </a>
-              </div>
-
-              <!-- Сообщение о копировании вместо alert -->
-              <div
-                id="feedback-banner"
-                role="status"
-                aria-live="polite"
-                class="hidden border border-steel/40 bg-steel/10 px-3 py-2 font-mono text-xs text-ink"
-              >
-                <!-- Текст подставит скрипт -->
-              </div>
             </div>
           </div>
         </div>
@@ -454,7 +532,6 @@
 
   </main>
 
-  <!-- Футер -->
   <footer class="bg-ground">
     <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-2 px-4 py-6 sm:flex-row sm:items-center sm:px-6">
       <div class="flex items-center gap-2.5">
@@ -466,206 +543,239 @@
         </span>
       </div>
       <p data-i18n="footer_note" class="font-mono text-xs text-muted">
-        CS2 squad page • без лишнего шума
+        BLIND SPOT • Counter-Strike 2 Roster
       </p>
     </div>
   </footer>
 
   <script>
-    // На сайте по умолчанию ничего не выводится (списки пустые).
-    // Для заполнения добавь объекты в roster.json, pracs.json и officials.json по примерам в этих файлах.
-    const ROSTER_SLOTS = [];
-    const PAST_PRACS = [];
-    const PAST_OFFICIALS = [];
+    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor';
 
-    const CONTACT_CONFIG = {
-      handle: '',
-      email: 'sxhew78@gmail.com',
-      discord: '.21trix',
-      telegramUrl: 'https://t.me/trix7821',
-      formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor',
-      url: 'https://t.me/trix7821'
-    };
+    const ROSTER_FALLBACK = [];
+
+    const PRACS_FALLBACK = [];
+
+    let rosterSlots = ROSTER_FALLBACK.slice();
+    let pracsData = PRACS_FALLBACK.slice();
+    let officialsData = [];
 
     const UI_TEXT = {
       ru: {
+        page_title: 'BLIND SPOT — CS2',
         nav_roster: 'Состав',
-        nav_matches: 'Игры',
+        nav_matches: 'Матчи',
         nav_format: 'Формат',
-        nav_join: 'Вступить',
+        nav_join: 'Анкета',
         menu_open: 'МЕНЮ',
         menu_close: 'ЗАКРЫТЬ',
         hero_tag: 'COUNTER-STRIKE 2 // КОМАНДА',
-        hero_desc: 'Собираем слаженный состав по CS2 без лишнего шума и суеты. Играем с головой, разбираем демки и держим ровную атмосферу в войсе.',
-        hero_cta_roster: 'К составу и слотам',
-        hero_cta_join: 'Анкета в команду',
+        hero_desc: 'Формируем стабильный состав по Counter-Strike 2 с дисциплиной, разбором игр и спокойной коммуникацией в команде.',
+        hero_cta_roster: 'Состав и слоты',
+        hero_cta_join: 'Анкета кандидата',
         roster_title: 'Состав и слоты',
-        roster_desc: 'Кто сейчас в заявке, кто на просмотре и какие слоты открыты.',
-        roster_empty: 'По выбранному статусу записей пока нет.',
-        card_slot_label: 'Слот',
-        card_status_label: 'Статус',
-        card_note_label: 'Заметка',
+        roster_desc: 'Текущий состав, кандидаты и открытые позиции. Нажмите на карточку, чтобы открыть профиль.',
+        roster_empty: 'По выбранному статусу записи отсутствуют.',
         filter_all: 'Все',
         status_in_roster: 'В составе',
         status_on_trial: 'На просмотре',
         status_open_slot: 'Открытый слот',
-        matches_title: 'Прошедшие игры',
-        matches_desc: 'Результаты тренировочных праков и официальных встреч.',
+        card_open_dossier: 'Открыть профиль →',
+        card_role_label: 'Роль',
+        card_region_label: 'Регион',
+        card_level_label: 'Уровень / опыт',
+        card_joined_label: 'В команде с',
+        card_slot_open_cta: 'Подать заявку на слот →',
+        dossier_kicker: 'PROFILE // BLIND SPOT CS2',
+        dossier_sec_identity: 'ИГРОВОЙ ПРОФИЛЬ',
+        dossier_name_label: 'Имя',
+        dossier_age_label: 'Возраст',
+        dossier_age_suffix: 'лет',
+        dossier_region_label: 'Регион',
+        dossier_hours_label: 'Опыт / часы',
+        dossier_rank_label: 'Ранг / уровень',
+        dossier_joined_label: 'В команде с',
+        dossier_apply_slot: 'Заполнить анкету на слот',
+        dossier_open_slot_desc: 'Позиция открыта для отклика. Заполните анкету — мы свяжемся с вами по указанным в заявке данным.',
+        matches_title: 'Прошедшие матчи',
+        matches_desc: 'Результаты тренировочных праков и официальных матчей. Нажмите на матч, чтобы открыть статистику и разбор.',
         pracs_heading: 'Праки',
-        officials_heading: 'Официалки',
-        matches_empty: 'Записей пока нет.',
-        res_win: 'W',
-        res_loss: 'L',
-        res_draw: 'D',
-        format_title: 'Формат и как вступить',
-        format_desc: 'Нам важны стабильный онлайн, адекватная связь без криков и желание нормально расти в игре, а не просто зайти пострелять пару вечеров и пропасть.',
-        fmt_card1_title: 'ПРАКТИКА И РАСПИСАНИЕ',
-        fmt_card1_desc: 'Собираемся в оговорённое время на праки, миксы и отработку заготовок. Если не получается прийти — предупреждаем заранее.',
-        fmt_card2_title: 'РАЗБОР ИГР',
-        fmt_card2_desc: 'После игр смотрим спорные раунды, тайминги и раскидки. Без поиска виноватых — просто смотрим, где просели и как сделать проще.',
-        fmt_card3_title: 'СВЯЗЬ И КОЛЛЫ',
-        fmt_card3_desc: 'Короткая и понятная инфа по делу, без лишнего шума поверх клатчей и спокойное отношение к ошибкам тиммейтов.',
-        fmt_card4_title: 'ПРОСМОТР',
-        fmt_card4_desc: 'Сначала играем несколько тестовых сессий вместе, смотрим, как человек вписывается по темпу, графику и общению.',
-        steps_title: 'КАК ОТКЛИКНУТЬСЯ',
-        step1_lead: 'Глянь слоты выше.',
-        step1_body: 'Проверь текущий статус набора и свободные места.',
-        step2_lead: 'Заполни форму отклика.',
-        step2_body: 'Укажи свой ник, ссылку на профиль/аккаунт, прайм по времени и пару слов о командной игре.',
-        step3_lead: 'Пообщаемся и потестим.',
-        step3_body: 'Если всё сходится — зайдём в войс, обсудим детали и сыграем пару тестовых игр.',
+        officials_heading: 'Официальные матчи',
+        no_matches_yet: 'Записи отсутствуют.',
+        match_open_details: 'Отчёт →',
+        match_sec_overview: 'СВОДКА МАТЧА',
+        match_sec_stats: 'СТАТИСТИКА ИГРОКОВ',
+        match_sec_summary: 'РАЗБОР И ИТОГ',
+        match_platform_label: 'Платформа / ID',
+        match_score_label: 'Счёт',
+        match_avg_elo_label: 'Средний рейтинг / ELO',
+        match_link_label: 'Ссылка на матч',
+        match_open_link: 'Открыть матч ↗',
+        match_col_player: 'Игрок',
+        match_col_role: 'Роль',
+        match_col_kda: 'K/D/A',
+        match_col_rating: 'Rating',
+        match_col_adr: 'ADR',
+        match_col_kast: 'KAST',
+        result_win: 'ПОБЕДА',
+        result_loss: 'ПОРАЖЕНИЕ',
+        result_draw: 'НИЧЬЯ',
+        format_title: 'Формат работы и подача заявки',
+        format_desc: 'Для нас принципиально важны соблюдение графика, самообладание и системный подход к развитию, а не громкие заявления.',
+        fmt_card1_title: 'ТРЕНИРОВОЧНЫЙ ГРАФИК',
+        fmt_card1_desc: 'Участие в запланированных тренировках, праках и тактической подготовке в согласованное время. Об изменениях графика необходимо сообщать заранее.',
+        fmt_card2_title: 'РАЗБОР МАТЧЕЙ',
+        fmt_card2_desc: 'После встреч проводим разбор ключевых раундов, таймингов и командного взаимодействия с фокусом на устранение ошибок.',
+        fmt_card3_title: 'КОММУНИКАЦИЯ И КОЛЛЫ',
+        fmt_card3_desc: 'Краткая и точная передача информации, тишина в клатч-ситуациях и корректное общение в любых игровых эпизодах.',
+        fmt_card4_title: 'ИСПЫТАТЕЛЬНЫЙ ПРОСМОТР',
+        fmt_card4_desc: 'Кандидаты проходят серию совместных тестовых сессий для оценки совместимости по игровому темпу, расписанию и коммуникации.',
+        steps_title: 'ПОРЯДОК ПОДАЧИ ЗАЯВКИ',
+        step1_lead: 'Ознакомьтесь с доступными слотами.',
+        step1_body: 'Проверьте текущий статус набора и вакантные роли в разделе состава.',
+        step2_lead: 'Заполните анкету кандидата.',
+        step2_body: 'Укажите игровой никнейм, ссылку на профиль, доступное время игры и краткую информацию о командном опыте.',
+        step3_lead: 'Ожидайте обратной связи.',
+        step3_body: 'При соответствии требованиям мы свяжемся по указанным в анкете данным и пригласим на тестовые игры.',
         form_btn: 'Открыть анкету',
-        contact_kicker: 'КОНТАКТ ДЛЯ ОТКЛИКА',
-        contact_hint: 'Напиши пару слов о себе, скинь профиль и прайм — ответим, как только будем у компа.',
-        contact_label: 'КОНТАКТЫ',
-        copy_btn: 'Скопировать всё',
-        copied_btn: 'Скопировано',
-        open_btn: 'Открыть Telegram',
-        copied_msg: 'Скопировал',
-        copy_fail_msg: 'Не получилось скопировать — выдели контакт руками.',
-        copy_err_msg: 'Копирование заблокировано, скопируй вручную.',
-        footer_note: 'CS2 squad page • без лишнего шума'
+        footer_note: 'BLIND SPOT • Counter-Strike 2 Roster'
       },
       en: {
+        page_title: 'BLIND SPOT — CS2',
         nav_roster: 'Roster',
         nav_matches: 'Matches',
         nav_format: 'Format',
-        nav_join: 'Join',
+        nav_join: 'Form',
         menu_open: 'MENU',
         menu_close: 'CLOSE',
         hero_tag: 'COUNTER-STRIKE 2 // TEAM',
-        hero_desc: 'Building a focused CS2 lineup without drama or noise. Smart games, demo reviews, and calm comms in voice.',
+        hero_desc: 'Building a composed CS2 lineup without ego or clutter. Playing smart, reviewing demos, and keeping comms steady.',
         hero_cta_roster: 'Roster & slots',
-        hero_cta_join: 'Team form',
+        hero_cta_join: 'Team application',
         roster_title: 'Roster & slots',
-        roster_desc: 'Current lineup, players on trial, and open spots.',
-        roster_empty: 'No entries for this status yet.',
-        card_slot_label: 'Slot',
-        card_status_label: 'Status',
-        card_note_label: 'Note',
+        roster_desc: 'Current lineup, candidates, and open slots. Click a card to view the profile.',
+        roster_empty: 'No entries match this status yet.',
         filter_all: 'All',
         status_in_roster: 'In roster',
         status_on_trial: 'On trial',
         status_open_slot: 'Open slot',
+        card_open_dossier: 'Open profile →',
+        card_role_label: 'Role',
+        card_region_label: 'Region',
+        card_level_label: 'Level / exp',
+        card_joined_label: 'Joined',
+        card_slot_open_cta: 'Apply for slot →',
+        dossier_kicker: 'PROFILE // BLIND SPOT CS2',
+        dossier_sec_identity: 'PLAYER PROFILE',
+        dossier_name_label: 'Name',
+        dossier_age_label: 'Age',
+        dossier_age_suffix: 'y/o',
+        dossier_region_label: 'Region',
+        dossier_hours_label: 'Experience / hrs',
+        dossier_rank_label: 'Rank / level',
+        dossier_joined_label: 'Joined',
+        dossier_apply_slot: 'Apply for slot',
+        dossier_open_slot_desc: 'This position is open for applications. Fill out the form — we will reply via your submission.',
         matches_title: 'Past matches',
-        matches_desc: 'Results from practice scrims and official games.',
-        pracs_heading: 'Pracs',
-        officials_heading: 'Officials',
-        matches_empty: 'No entries yet.',
-        res_win: 'W',
-        res_loss: 'L',
-        res_draw: 'D',
+        matches_desc: 'Results from practice scrims and official matches. Click a match to open stats and notes.',
+        pracs_heading: 'Scrims',
+        officials_heading: 'Official matches',
+        no_matches_yet: 'No matches recorded yet.',
+        match_open_details: 'Report →',
+        match_sec_overview: 'MATCH OVERVIEW',
+        match_sec_stats: 'PLAYER STATS',
+        match_sec_summary: 'REVIEW & SUMMARY',
+        match_platform_label: 'Platform / ID',
+        match_score_label: 'Score',
+        match_avg_elo_label: 'Avg rating / ELO',
+        match_link_label: 'Match link',
+        match_open_link: 'Open match ↗',
+        match_col_player: 'Player',
+        match_col_role: 'Role',
+        match_col_kda: 'K/D/A',
+        match_col_rating: 'Rating',
+        match_col_adr: 'ADR',
+        match_col_kast: 'KAST',
+        result_win: 'WIN',
+        result_loss: 'LOSS',
+        result_draw: 'DRAW',
         format_title: 'Format & how to join',
-        format_desc: 'We care about consistent hours, calm comms without yelling, and actually wanting to improve rather than playing two nights and vanishing.',
+        format_desc: 'Steady availability, a calm head, and real willingness to improve matter far more to us than big talk or disappearing after two nights.',
         fmt_card1_title: 'PRACTICE & SCHEDULE',
-        fmt_card1_desc: 'We get on at set times for pracs, mixes, and strats. If someone cannot make it, they give a heads-up early.',
+        fmt_card1_desc: 'Showing up at agreed hours for scrims, mixes, and prep. If plans change, we give a heads-up early.',
         fmt_card2_title: 'DEMO & GAME REVIEW',
-        fmt_card2_desc: 'After games we check rough rounds, timings, and utility. No finger-pointing—just spotting where we slipped and keeping things simple.',
+        fmt_card2_desc: 'After games we check rough rounds, timings, and smokes. No scapegoating — just fixing what broke.',
         fmt_card3_title: 'COMMS & CALLS',
-        fmt_card3_desc: 'Short, clear info that matters, zero noise over clutches, and level-headed reactions to teammate mistakes.',
-        fmt_card4_title: 'TRIAL PERIOD',
-        fmt_card4_desc: 'We run a few test sessions together first to see how you fit the pace, schedule, and vibe.',
+        fmt_card3_desc: 'Short, useful info, calm clutches, and zero tilt if a 1v2 does not go our way.',
+        fmt_card4_title: 'TRIAL SESSIONS',
+        fmt_card4_desc: 'We play test sessions together first to see if our pace, schedule, and communication click.',
         steps_title: 'HOW TO APPLY',
         step1_lead: 'Check the slots above.',
-        step1_body: 'Check current recruitment status and open spots.',
-        step2_lead: 'Fill out the application form.',
-        step2_body: 'Share your nickname, profile link, usual hours, and a few plain words on team play.',
-        step3_lead: 'Talk & run tests.',
-        step3_body: 'If it clicks, we hop in voice, go over the details, and play a couple of test games.',
+        step1_body: 'See current recruitment status and open positions.',
+        step2_lead: 'Fill out the form.',
+        step2_body: 'Include your nickname, profile link, schedule window, and a quick note on team play.',
+        step3_lead: 'Wait for a form reply.',
+        step3_body: 'If it looks like a fit, we will reach out using your form details and run test games.',
         form_btn: 'Open form',
-        contact_kicker: 'CONTACT FOR TRYOUTS',
-        contact_hint: 'Drop a few lines about yourself, your profile link, and usual hours—we will reply once at the PC.',
-        contact_label: 'CONTACTS',
-        copy_btn: 'Copy all',
-        copied_btn: 'Copied',
-        open_btn: 'Open Telegram',
-        copied_msg: 'Copied',
-        copy_fail_msg: 'Could not copy automatically—select the handle manually.',
-        copy_err_msg: 'Clipboard blocked here—copy it manually.',
-        footer_note: 'CS2 squad page • no extra noise'
+        footer_note: 'BLIND SPOT • Counter-Strike 2 Roster'
+      }
+    };
+
+    const STATUS_META = {
+      in_roster: {
+        labelKey: 'status_in_roster',
+        badgeClass: 'border-steel/45 bg-steel/15 text-steel',
+        dotClass: 'bg-steel'
+      },
+      on_trial: {
+        labelKey: 'status_on_trial',
+        badgeClass: 'border-amber-400/40 bg-amber-400/10 text-amber-300',
+        dotClass: 'bg-amber-300'
+      },
+      open_slot: {
+        labelKey: 'status_open_slot',
+        badgeClass: 'border-crimson/50 bg-crimson/15 text-[#f2b8b8]',
+        dotClass: 'bg-crimson'
       }
     };
 
     let currentLang = 'ru';
-    let activeStatusFilter = 'all';
-    let lastFeedbackState = null;
+    let currentFilter = 'all';
+    let mobileMenuOpen = false;
+    let activeDossierId = null;
+    let activeMatchKey = null;
+
+    function t(key) {
+      const dict = UI_TEXT[currentLang] || UI_TEXT.ru;
+      return dict[key] !== undefined ? dict[key] : UI_TEXT.ru[key] || key;
+    }
 
     function pickLang(val) {
-      if (val && typeof val === 'object') {
-        return val[currentLang] ?? val.ru ?? val.en ?? '';
-      }
-      return val ?? '';
+      if (!val) return '';
+      if (typeof val === 'string') return val;
+      return val[currentLang] || val.ru || val.en || '';
     }
 
-    function normalizeStatusKey(raw) {
-      const s = String(raw || '').trim().toLowerCase();
-      if (s === 'in_roster' || s === 'в составе' || s === 'in roster') return 'in_roster';
-      if (s === 'on_trial' || s === 'на просмотре' || s === 'on trial') return 'on_trial';
-      if (s === 'open_slot' || s === 'открытый слот' || s === 'open slot') return 'open_slot';
-      return raw || '';
+    function normalizeValue(val) {
+      const raw = String(val ?? '').trim();
+      if (!raw || raw === '—') return '-';
+      const lower = raw.toLowerCase();
+      if (
+        lower === 'не указано' ||
+        lower === 'не указаны' ||
+        lower === 'неизвестно' ||
+        lower === 'уточняется' ||
+        lower === 'уточняется на просмотре' ||
+        lower === 'not specified' ||
+        lower === 'tbd' ||
+        lower === 'tbd during trial'
+      ) {
+        return '-';
+      }
+      return raw;
     }
 
-    function getStatusLabel(rawStatus) {
-      const key = normalizeStatusKey(rawStatus);
-      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-      if (key === 'in_roster') return t.status_in_roster;
-      if (key === 'on_trial') return t.status_on_trial;
-      if (key === 'open_slot') return t.status_open_slot;
-      return String(rawStatus || '');
-    }
-
-    function getStatusStyle(rawStatus) {
-      const key = normalizeStatusKey(rawStatus);
-
-      if (key === 'in_roster') {
-        return {
-          border: 'border-steel/50 text-steel',
-          dot: 'bg-steel'
-        };
-      }
-
-      if (key === 'on_trial') {
-        return {
-          border: 'border-amber-400/40 text-amber-200/90',
-          dot: 'bg-amber-300'
-        };
-      }
-
-      if (key === 'open_slot') {
-        return {
-          border: 'border-crimson/50 text-[#e69a9a]',
-          dot: 'bg-crimson'
-        };
-      }
-
-      return {
-        border: 'border-white/15 text-muted',
-        dot: 'bg-muted'
-      };
-    }
-
-    function escapeHtml(value) {
-      return String(value ?? '')
+    function escapeHtml(str) {
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -673,470 +783,648 @@
         .replace(/'/g, '&#39;');
     }
 
-    function getFilterOptions() {
-      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-      const baseKeys = ['in_roster', 'on_trial', 'open_slot'];
-      const options = [{ key: 'all', label: t.filter_all }];
-      const seen = new Set(['all']);
-
-      baseKeys.forEach((key) => {
-        seen.add(key);
-        options.push({ key, label: getStatusLabel(key) });
-      });
-
-      ROSTER_SLOTS.forEach((slot) => {
-        const key = normalizeStatusKey(slot.status);
-        if (!key || seen.has(key)) return;
-        seen.add(key);
-        options.push({ key, label: getStatusLabel(slot.status) });
-      });
-
-      return options;
-    }
-
-    function renderFilterButtons() {
-      const container = document.getElementById('status-filters');
-      const options = getFilterOptions();
-
-      container.innerHTML = options
-        .map((opt) => {
-          const isActive = opt.key === activeStatusFilter;
-          const classes = isActive
-            ? 'border-steel/60 bg-steel/20 text-white'
-            : 'border-white/15 bg-surface text-muted hover:border-white/30 hover:text-white';
-
-          return `
-            <button
-              type="button"
-              data-filter="${escapeHtml(opt.key)}"
-              aria-pressed="${isActive}"
-              class="filter-btn border px-3 py-1.5 font-mono text-xs transition-colors ${classes}"
-            >
-              ${escapeHtml(opt.label)}
-            </button>
-          `;
-        })
-        .join('');
-
-      container.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeStatusFilter = btn.getAttribute('data-filter') || 'all';
-          renderFilterButtons();
-          renderRoster();
-        });
-      });
-    }
-
-    function renderRoster() {
-      const grid = document.getElementById('roster-grid');
-      const empty = document.getElementById('roster-empty');
-      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-
-      const filtered = ROSTER_SLOTS.filter((slot) => {
-        if (activeStatusFilter === 'all') return true;
-        return normalizeStatusKey(slot.status) === activeStatusFilter;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-
-      empty.classList.add('hidden');
-
-      grid.innerHTML = filtered
-        .map((slot, idx) => {
-          const st = getStatusStyle(slot.status);
-          const statusLabel = getStatusLabel(slot.status);
-          const titleText = pickLang(slot.title) || `${t.card_slot_label} ${idx + 1}`;
-          const slotTypeText = pickLang(slot.slotType);
-          const noteText = pickLang(slot.note);
-
-          return `
-            <article class="flex flex-col justify-between border border-white/10 bg-surface p-4 sm:p-5">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-base font-medium text-white">${escapeHtml(titleText)}</h3>
-                  <span class="inline-flex shrink-0 items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] ${st.border}">
-                    <span class="h-1.5 w-1.5 ${st.dot}" aria-hidden="true"></span>
-                    ${escapeHtml(statusLabel)}
-                  </span>
-                </div>
-
-                <div class="mt-3 border-t border-white/10 pt-3 text-xs">
-                  <span class="font-mono text-muted">${escapeHtml(t.card_slot_label)}:</span>
-                  <span class="ml-1 text-ink">${escapeHtml(slotTypeText || '—')}</span>
-                </div>
-              </div>
-
-              <div class="mt-3 border-t border-white/5 pt-2.5 text-xs leading-relaxed text-muted">
-                <span class="font-mono text-[11px] text-muted/80">${escapeHtml(t.card_note_label)}:</span>
-                <span class="ml-1 text-muted">${escapeHtml(noteText || '—')}</span>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    }
-
-    function getResultBadge(res) {
-      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-      const r = String(res || '').trim().toLowerCase();
-      if (r === 'win' || r === 'w') {
-        return { label: t.res_win, cls: 'border-steel/50 text-steel' };
-      }
-      if (r === 'loss' || r === 'l') {
-        return { label: t.res_loss, cls: 'border-crimson/50 text-[#e69a9a]' };
-      }
-      if (r === 'draw' || r === 'd') {
-        return { label: t.res_draw, cls: 'border-white/20 text-muted' };
-      }
-      return null;
-    }
-
-    function renderMatchList(containerId, countId, items) {
-      const listEl = document.getElementById(containerId);
-      const countEl = document.getElementById(countId);
-      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-
-      countEl.textContent = String(Array.isArray(items) ? items.length : 0);
-
-      if (!Array.isArray(items) || items.length === 0) {
-        listEl.innerHTML = `<p class="py-3 text-xs text-muted">${escapeHtml(t.matches_empty)}</p>`;
-        return;
-      }
-
-      listEl.innerHTML = items
-        .map((m) => {
-          const opp = pickLang(m.opponent) || '—';
-          const ev = pickLang(m.event);
-          const note = pickLang(m.note);
-          const badge = getResultBadge(m.result);
-
-          return `
-            <div class="py-3 first:pt-1 last:pb-1">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="font-mono text-xs text-muted">
-                  <span>${escapeHtml(m.date || '')}</span>
-                  ${m.map ? `<span class="mx-1.5 text-white/25">/</span><span class="text-ink">${escapeHtml(m.map)}</span>` : ''}
-                </div>
-
-                <div class="flex items-center gap-2 font-mono text-xs">
-                  ${m.score ? `<span class="text-white">${escapeHtml(m.score)}</span>` : ''}
-                  ${badge ? `<span class="border px-1.5 py-0.5 text-[10px] ${badge.cls}">${escapeHtml(badge.label)}</span>` : ''}
-                </div>
-              </div>
-
-              <div class="mt-1 text-sm font-medium text-white">
-                ${escapeHtml(opp)}
-              </div>
-
-              ${ev ? `<div class="mt-0.5 font-mono text-[11px] text-steel">${escapeHtml(ev)}</div>` : ''}
-              ${note ? `<p class="mt-1 text-xs leading-relaxed text-muted">${escapeHtml(note)}</p>` : ''}
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function renderMatches() {
-      renderMatchList('pracs-list', 'pracs-count', PAST_PRACS);
-      renderMatchList('officials-list', 'officials-count', PAST_OFFICIALS);
-    }
-
-    function buildContactLine() {
-      const customHandle = (CONTACT_CONFIG.handle || '').trim();
-      if (customHandle) return customHandle;
-
-      const parts = [];
-      if ((CONTACT_CONFIG.email || '').trim()) parts.push(CONTACT_CONFIG.email.trim());
-      if ((CONTACT_CONFIG.discord || '').trim()) parts.push(`${CONTACT_CONFIG.discord.trim()} (discord)`);
-      if ((CONTACT_CONFIG.telegramUrl || '').trim()) parts.push(`${CONTACT_CONFIG.telegramUrl.trim()} (telegram)`);
-      return parts.join(' / ');
-    }
-
-    async function copyTextSafe(textToCopy) {
-      if (!textToCopy) return false;
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(textToCopy);
-        return true;
-      }
-      const temp = document.createElement('textarea');
-      temp.value = textToCopy;
-      temp.setAttribute('readonly', '');
-      temp.style.position = 'fixed';
-      temp.style.left = '-9999px';
-      document.body.appendChild(temp);
-      temp.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(temp);
-      if (!ok) throw new Error('execCommand copy failed');
-      return true;
-    }
-
-    function syncContactUi() {
-      const quickItems = document.getElementById('contact-quick-items');
-      const linkBtn = document.getElementById('contact-link-btn');
-      const heroFormLink = document.getElementById('hero-form-link');
-      const stepsFormLink = document.getElementById('steps-form-link');
-
-      const email = (CONTACT_CONFIG.email || 'sxhew78@gmail.com').trim();
-      const discord = (CONTACT_CONFIG.discord || '.21trix').trim();
-      const tgUrl = (CONTACT_CONFIG.telegramUrl || CONTACT_CONFIG.url || 'https://t.me/trix7821').trim();
-      const formUrl = (CONTACT_CONFIG.formUrl || 'https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor').trim();
-
-      if (heroFormLink && /^https?:\/\//i.test(formUrl)) {
-        heroFormLink.href = formUrl;
-      }
-      if (stepsFormLink && /^https?:\/\//i.test(formUrl)) {
-        stepsFormLink.href = formUrl;
-      }
-
-      if (quickItems) {
-        quickItems.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-muted">mail:</span>
-            <button type="button" data-copy-single="${escapeHtml(email)}" class="single-copy-btn select-all text-left text-ink hover:text-white underline decoration-white/20 underline-offset-4">
-              ${escapeHtml(email)}
-            </button>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-muted">discord:</span>
-            <button type="button" data-copy-single="${escapeHtml(discord)}" class="single-copy-btn select-all text-left text-ink hover:text-white underline decoration-white/20 underline-offset-4">
-              ${escapeHtml(discord)}
-            </button>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-muted">telegram:</span>
-            <a href="${escapeHtml(tgUrl)}" target="_blank" rel="noopener noreferrer" class="truncate text-steel hover:text-white underline decoration-steel/40 underline-offset-4">
-              ${escapeHtml(tgUrl)}
-            </a>
-          </div>
-        `;
-      }
-
-      if (tgUrl && /^https?:\/\//i.test(tgUrl)) {
-        linkBtn.href = tgUrl;
-        linkBtn.removeAttribute('aria-disabled');
-        linkBtn.classList.remove('opacity-50', 'pointer-events-none');
-      } else {
-        linkBtn.href = '#join';
-        linkBtn.setAttribute('aria-disabled', 'true');
-        linkBtn.classList.add('opacity-50', 'pointer-events-none');
-      }
-    }
-
-    function formatFeedbackMessage(state) {
-      if (!state) return '';
-      const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-      if (state.type === 'copied') {
-        return `${t.copied_msg}: ${state.value || ''}`;
-      }
-      if (state.type === 'error') {
-        return t.copy_err_msg;
-      }
+    function sanitizeUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
       return '';
     }
 
-    function syncFeedbackUi() {
-      const feedback = document.getElementById('feedback-banner');
-      if (!feedback) return;
-      if (!lastFeedbackState) {
-        feedback.classList.add('hidden');
-        feedback.textContent = '';
-        return;
-      }
-      const isError = lastFeedbackState.type === 'error';
-      feedback.textContent = formatFeedbackMessage(lastFeedbackState);
-      feedback.classList.remove('hidden');
-      feedback.classList.toggle('border-crimson/50', isError);
-      feedback.classList.toggle('bg-crimson/10', isError);
-      feedback.classList.toggle('border-steel/40', !isError);
-      feedback.classList.toggle('bg-steel/10', !isError);
+    function getFormUrl() {
+      return sanitizeUrl(FORM_URL) || '#join';
     }
 
-    function setupContact() {
-      const copyBtn = document.getElementById('copy-contact-btn');
-      const copyLabel = document.getElementById('copy-contact-label');
-      const quickItems = document.getElementById('contact-quick-items');
+    function applyFormLinks() {
+      const url = getFormUrl();
+      document.querySelectorAll('[data-form-link]').forEach((el) => {
+        el.href = url;
+      });
+    }
 
-      syncContactUi();
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t('page_title');
 
-      let resetTimer = null;
-
-      function showFeedback(state) {
-        lastFeedbackState = state;
-        syncFeedbackUi();
-      }
-
-      async function handleCopy(textToCopy, updateMainLabel = false) {
-        if (!textToCopy) return;
-        try {
-          await copyTextSafe(textToCopy);
-          showFeedback({ type: 'copied', value: textToCopy });
-          if (updateMainLabel) {
-            copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copied_btn;
-            clearTimeout(resetTimer);
-            resetTimer = setTimeout(() => {
-              copyLabel.textContent = (UI_TEXT[currentLang] || UI_TEXT.ru).copy_btn;
-            }, 2000);
-          }
-        } catch (err) {
-          showFeedback({ type: 'error' });
-        }
-      }
-
-      copyBtn.addEventListener('click', () => {
-        const textToCopy = buildContactLine();
-        handleCopy(textToCopy, true);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
       });
 
-      if (quickItems) {
-        quickItems.addEventListener('click', (event) => {
-          const btn = event.target.closest('.single-copy-btn');
-          if (!btn) return;
-          const val = btn.getAttribute('data-copy-single');
-          handleCopy(val, false);
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const menuLabel = document.getElementById('mobile-menu-label');
+      if (menuBtn) {
+        menuBtn.setAttribute('aria-label', mobileMenuOpen ? t('menu_close') : t('menu_open'));
+      }
+      if (menuLabel) {
+        menuLabel.textContent = mobileMenuOpen ? t('menu_close') : t('menu_open');
+      }
+
+      const ruBtn = document.getElementById('lang-ru-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      if (ruBtn && enBtn) {
+        const isRu = currentLang === 'ru';
+        ruBtn.setAttribute('aria-pressed', String(isRu));
+        enBtn.setAttribute('aria-pressed', String(!isRu));
+        ruBtn.className = isRu
+          ? 'px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
+          : 'px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
+        enBtn.className = !isRu
+          ? 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
+          : 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
+      }
+
+      renderStatusFilters();
+      renderRoster();
+      renderMatches();
+
+      if (activeDossierId) {
+        renderDossierContent(activeDossierId);
+      }
+      if (activeMatchKey) {
+        renderMatchDetail(activeMatchKey);
+      }
+    }
+
+    function setupLanguageSwitch() {
+      const ruBtn = document.getElementById('lang-ru-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+      if (ruBtn) {
+        ruBtn.addEventListener('click', () => {
+          if (currentLang !== 'ru') {
+            currentLang = 'ru';
+            applyTranslations();
+          }
         });
       }
+      if (enBtn) {
+        enBtn.addEventListener('click', () => {
+          if (currentLang !== 'en') {
+            currentLang = 'en';
+            applyTranslations();
+          }
+        });
+      }
+    }
+
+    function setMobileMenuState(open) {
+      mobileMenuOpen = Boolean(open);
+      const nav = document.getElementById('mobile-nav');
+      const btn = document.getElementById('mobile-menu-btn');
+      const label = document.getElementById('mobile-menu-label');
+      if (nav) nav.classList.toggle('hidden', !mobileMenuOpen);
+      if (btn) {
+        btn.setAttribute('aria-expanded', String(mobileMenuOpen));
+        btn.setAttribute('aria-label', mobileMenuOpen ? t('menu_close') : t('menu_open'));
+      }
+      if (label) label.textContent = mobileMenuOpen ? t('menu_close') : t('menu_open');
     }
 
     function setupMobileMenu() {
       const btn = document.getElementById('mobile-menu-btn');
-      const nav = document.getElementById('mobile-nav');
-      const links = document.querySelectorAll('.mobile-nav-link');
+      if (btn) {
+        btn.addEventListener('click', () => setMobileMenuState(!mobileMenuOpen));
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuState(false));
+      });
+    }
 
-      function setMenuOpen(isOpen) {
-        const t = UI_TEXT[currentLang] || UI_TEXT.ru;
-        const label = document.getElementById('mobile-menu-label');
-        btn.setAttribute('aria-expanded', String(isOpen));
-        nav.classList.toggle('hidden', !isOpen);
-        if (label) {
-          label.textContent = isOpen ? t.menu_close : t.menu_open;
-        }
+    function renderStatusFilters() {
+      const container = document.getElementById('status-filters');
+      if (!container) return;
+      const filters = [
+        { key: 'all', label: t('filter_all') },
+        { key: 'in_roster', label: t('status_in_roster') },
+        { key: 'on_trial', label: t('status_on_trial') },
+        { key: 'open_slot', label: t('status_open_slot') }
+      ];
+      container.innerHTML = filters.map((f) => {
+        const active = currentFilter === f.key;
+        const activeClasses = active
+          ? 'border-steel/60 bg-steel/20 text-white'
+          : 'border-white/15 bg-surface text-muted hover:border-white/30 hover:text-white';
+        return `<button type="button" class="border px-3 py-1.5 font-mono text-xs transition-colors ${activeClasses}" data-filter="${escapeHtml(f.key)}" aria-pressed="${String(active)}">${escapeHtml(f.label)}</button>`;
+      }).join('');
+
+      container.querySelectorAll('button[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextFilter = btn.getAttribute('data-filter');
+          if (nextFilter && nextFilter !== currentFilter) {
+            currentFilter = nextFilter;
+            renderStatusFilters();
+            renderRoster();
+          }
+        });
+      });
+    }
+
+    function getStatusMeta(status) {
+      return STATUS_META[status] || STATUS_META.open_slot;
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById('roster-grid');
+      const emptyEl = document.getElementById('roster-empty');
+      if (!grid || !emptyEl) return;
+
+      const filtered = currentFilter === 'all'
+        ? rosterSlots
+        : rosterSlots.filter((item) => item.status === currentFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((item) => {
+        const meta = getStatusMeta(item.status);
+        const isOpenSlot = item.kind === 'open_slot' || item.status === 'open_slot';
+        const title = normalizeValue(pickLang(item.title) || item.nickname);
+        const role = normalizeValue(pickLang(item.role));
+        const region = normalizeValue(pickLang(item.region));
+        const levelOrHours = normalizeValue(pickLang(item.rankOrLevel) || pickLang(item.hours));
+        const joinedAt = normalizeValue(pickLang(item.joinedAt));
+        const realName = normalizeValue(pickLang(item.realName));
+        const hasRealName = realName !== '-';
+        const ageBadge = item.age ? `${escapeHtml(item.age)} ${escapeHtml(t('dossier_age_suffix'))}` : '';
+
+        const identitySubline = !isOpenSlot && (hasRealName || ageBadge)
+          ? `<div class="mt-0.5 font-mono text-[11px] text-muted">${hasRealName ? escapeHtml(realName) : ''}${hasRealName && ageBadge ? ' • ' : ''}${ageBadge}</div>`
+          : '';
+
+        return `
+          <article
+            tabindex="0"
+            role="button"
+            data-roster-id="${escapeHtml(item.id)}"
+            aria-label="${escapeHtml(title)} — ${escapeHtml(t(meta.labelKey))}"
+            class="hltv-card cursor-pointer border border-white/10 p-4 sm:p-5 flex flex-col justify-between gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] ${meta.badgeClass}">
+                  <span class="h-1.5 w-1.5 ${meta.dotClass}" aria-hidden="true"></span>
+                  <span>${escapeHtml(t(meta.labelKey))}</span>
+                </span>
+                <span class="font-mono text-[11px] text-steel">${escapeHtml(normalizeValue(item.roleShort) !== '-' ? item.roleShort : 'SLOT')}</span>
+              </div>
+
+              <h3 class="mt-3 font-mono text-lg font-medium text-white">${escapeHtml(title)}</h3>
+              ${identitySubline}
+
+              <dl class="mt-3.5 space-y-1.5 border-t border-white/10 pt-3 text-xs">
+                <div class="flex items-baseline justify-between gap-2">
+                  <dt class="text-muted">${escapeHtml(t('card_role_label'))}</dt>
+                  <dd class="text-right font-medium text-ink">${escapeHtml(role)}</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <dt class="text-muted">${escapeHtml(t('card_level_label'))}</dt>
+                  <dd class="text-right font-mono text-ink">${escapeHtml(levelOrHours)}</dd>
+                </div>
+                ${!isOpenSlot ? `
+                <div class="flex items-baseline justify-between gap-2">
+                  <dt class="text-muted">${escapeHtml(t('card_joined_label'))}</dt>
+                  <dd class="text-right font-mono text-ink">${escapeHtml(joinedAt)}</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <dt class="text-muted">${escapeHtml(t('card_region_label'))}</dt>
+                  <dd class="text-right text-muted">${escapeHtml(region)}</dd>
+                </div>` : ''}
+              </dl>
+            </div>
+
+            <div class="flex items-center justify-end border-t border-white/10 pt-3 font-mono text-xs text-steel">
+              <span>${escapeHtml(isOpenSlot ? t('card_slot_open_cta') : t('card_open_dossier'))}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-roster-id]').forEach((card) => {
+        const id = card.getAttribute('data-roster-id');
+        card.addEventListener('click', () => openDossier(id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDossier(id);
+          }
+        });
+      });
+    }
+
+    function renderDossierContent(id) {
+      const item = rosterSlots.find((r) => r.id === id);
+      const body = document.getElementById('dossier-body');
+      if (!item || !body) return;
+
+      const meta = getStatusMeta(item.status);
+      const isOpenSlot = item.kind === 'open_slot' || item.status === 'open_slot';
+
+      const nameEl = document.getElementById('dossier-player-name');
+      const subEl = document.getElementById('dossier-player-sub');
+      const roleTopEl = document.getElementById('dossier-role-top');
+      const badgeEl = document.getElementById('dossier-status-badge');
+      const dotEl = document.getElementById('dossier-status-dot');
+      const statusTextEl = document.getElementById('dossier-status-text');
+
+      const displayTitle = normalizeValue(pickLang(item.title) || item.nickname);
+      const displayRole = normalizeValue(pickLang(item.role));
+      const realName = normalizeValue(pickLang(item.realName));
+      const regionVal = normalizeValue(pickLang(item.region));
+
+      if (nameEl) nameEl.textContent = displayTitle;
+      if (roleTopEl) roleTopEl.textContent = displayRole;
+      if (subEl) {
+        const hasRealName = realName !== '-';
+        const hasRegion = regionVal !== '-';
+        const ageText = item.age ? `${item.age} ${t('dossier_age_suffix')}` : '';
+        subEl.textContent = [hasRealName ? realName : '', ageText, hasRegion ? regionVal : ''].filter(Boolean).join(' • ') || normalizeValue(pickLang(item.slotType)) || 'BLIND SPOT CS2';
+      }
+      if (badgeEl) badgeEl.className = `inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] ${meta.badgeClass}`;
+      if (dotEl) dotEl.className = `h-1.5 w-1.5 ${meta.dotClass}`;
+      if (statusTextEl) statusTextEl.textContent = t(meta.labelKey);
+
+      const row = (label, value) => `
+        <div class="flex items-baseline justify-between gap-3 py-1.5">
+          <dt class="text-xs text-muted">${escapeHtml(label)}</dt>
+          <dd class="text-right font-mono text-xs text-white">${escapeHtml(normalizeValue(value))}</dd>
+        </div>
+      `;
+
+      if (isOpenSlot) {
+        body.innerHTML = `
+          <div class="border border-white/10 bg-surface p-4 sm:p-5">
+            <div class="font-mono text-[11px] text-steel">${escapeHtml(t('dossier_sec_identity'))}</div>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+              ${escapeHtml(normalizeValue(pickLang(item.note)) !== '-' ? pickLang(item.note) : t('dossier_open_slot_desc'))}
+            </p>
+            <dl class="mt-4 divide-y divide-white/10 border-t border-white/10 pt-2">
+              ${row(t('card_role_label'), displayRole)}
+            </dl>
+          </div>
+
+          <div>
+            <a
+              href="${escapeHtml(getFormUrl())}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center border border-crimson/60 bg-crimson/15 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-crimson hover:bg-crimson/25"
+            >
+              ${escapeHtml(t('dossier_apply_slot'))}
+            </a>
+          </div>
+        `;
+        return;
       }
 
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        setMenuOpen(!expanded);
-      });
+      const displayAge = item.age ? `${item.age} ${t('dossier_age_suffix')}` : '-';
 
-      links.forEach((link) => {
-        link.addEventListener('click', () => setMenuOpen(false));
-      });
+      body.innerHTML = `
+        <div class="border border-white/10 bg-surface p-4 sm:p-5">
+          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('dossier_sec_identity'))}</div>
+          <dl class="mt-3 divide-y divide-white/10">
+            ${row(t('dossier_name_label'), realName)}
+            ${row(t('dossier_age_label'), displayAge)}
+            ${row(t('dossier_region_label'), regionVal)}
+            ${row(t('dossier_rank_label'), pickLang(item.rankOrLevel))}
+            ${row(t('dossier_hours_label'), pickLang(item.hours))}
+            ${row(t('dossier_joined_label'), pickLang(item.joinedAt))}
+          </dl>
+        </div>
+      `;
+    }
 
-      window.addEventListener('resize', () => {
-        if (window.innerWidth >= 640) {
-          setMenuOpen(false);
+    function openDossier(id) {
+      const item = rosterSlots.find((r) => r.id === id);
+      if (!item) return;
+      activeDossierId = id;
+      renderDossierContent(id);
+      const backdrop = document.getElementById('player-dossier-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        const closeBtn = document.getElementById('close-dossier-btn');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+
+    function closeDossier() {
+      activeDossierId = null;
+      const backdrop = document.getElementById('player-dossier-backdrop');
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+        if (!activeMatchKey) document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function findMatchByKey(key) {
+      if (!key) return null;
+      const [type, idxStr] = key.split(':');
+      const idx = Number(idxStr);
+      const source = type === 'officials' ? officialsData : pracsData;
+      if (!Array.isArray(source) || !source[idx]) return null;
+      return { type, index: idx, match: source[idx] };
+    }
+
+    function getResultBadge(result) {
+      const res = String(result || '').toLowerCase();
+      if (res === 'win') {
+        return { cls: 'border-steel/45 bg-steel/15 text-steel', label: t('result_win') };
+      }
+      if (res === 'loss') {
+        return { cls: 'border-crimson/50 bg-crimson/15 text-[#f2b8b8]', label: t('result_loss') };
+      }
+      return { cls: 'border-white/15 bg-surface text-muted', label: t('result_draw') };
+    }
+
+    function renderMatchDetail(key) {
+      const found = findMatchByKey(key);
+      const body = document.getElementById('match-detail-body');
+      if (!found || !body) return;
+
+      const { type, match } = found;
+      const titleEl = document.getElementById('match-detail-title');
+      const catEl = document.getElementById('match-detail-category');
+      const mapEl = document.getElementById('match-detail-map');
+      const metaEl = document.getElementById('match-detail-meta');
+      const badgeEl = document.getElementById('match-detail-result-badge');
+
+      const opponent = normalizeValue(match.opponent);
+      const mapName = normalizeValue(match.map);
+      const score = normalizeValue(match.score);
+      const dateStr = normalizeValue(match.date);
+      const platform = normalizeValue(match.platform);
+      const safeUrl = sanitizeUrl(match.matchUrl);
+      const resBadge = getResultBadge(match.result);
+
+      if (catEl) catEl.textContent = type === 'officials' ? t('officials_heading').toUpperCase() : t('pracs_heading').toUpperCase();
+      if (mapEl) mapEl.textContent = mapName;
+      if (titleEl) titleEl.textContent = `BLIND SPOT vs ${opponent}`;
+      if (metaEl) metaEl.textContent = [score !== '-' ? score : '', dateStr !== '-' ? dateStr : ''].filter(Boolean).join(' • ') || '-';
+      if (badgeEl) {
+        badgeEl.className = `border px-2.5 py-1 font-mono text-[11px] ${resBadge.cls}`;
+        badgeEl.textContent = resBadge.label;
+      }
+
+      const avgTeam = normalizeValue(match.avgElo && match.avgElo.team);
+      const avgOpp = normalizeValue(match.avgElo && match.avgElo.opponent);
+      const avgText = (avgTeam !== '-' || avgOpp !== '-')
+        ? `${avgTeam} vs ${avgOpp}`
+        : '-';
+
+      const summaryText = normalizeValue(pickLang(match.summary));
+      const players = Array.isArray(match.players) ? match.players : [];
+
+      const rowsHtml = players.length
+        ? players.map((p) => {
+            const pRole = normalizeValue(pickLang(p.role));
+            return `
+              <tr class="border-t border-white/10 font-mono text-xs">
+                <td class="py-2.5 pr-3 font-medium text-white">${escapeHtml(normalizeValue(p.nick))}</td>
+                <td class="py-2.5 pr-3 font-sans text-muted">${escapeHtml(pRole)}</td>
+                <td class="py-2.5 pr-3 text-ink tabular-nums">${escapeHtml(normalizeValue(p.kda))}</td>
+                <td class="py-2.5 pr-3 text-white tabular-nums">${escapeHtml(normalizeValue(p.rating))}</td>
+                <td class="py-2.5 pr-3 text-ink tabular-nums">${escapeHtml(normalizeValue(p.adr))}</td>
+                <td class="py-2.5 text-ink tabular-nums">${escapeHtml(normalizeValue(p.kast))}</td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="6" class="py-4 font-mono text-xs text-muted">-</td></tr>`;
+
+      body.innerHTML = `
+        <div class="border border-white/10 bg-surface p-4 sm:p-5">
+          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('match_sec_overview'))}</div>
+          <dl class="mt-3 divide-y divide-white/10 text-xs">
+            <div class="flex items-baseline justify-between gap-3 py-2">
+              <dt class="text-muted">${escapeHtml(t('match_platform_label'))}</dt>
+              <dd class="text-right font-mono text-white">${escapeHtml(platform)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 py-2">
+              <dt class="text-muted">${escapeHtml(t('match_score_label'))}</dt>
+              <dd class="text-right font-mono text-white">${escapeHtml(score)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 py-2">
+              <dt class="text-muted">${escapeHtml(t('match_avg_elo_label'))}</dt>
+              <dd class="text-right font-mono text-white">${escapeHtml(avgText)}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-3 py-2">
+              <dt class="text-muted">${escapeHtml(t('match_link_label'))}</dt>
+              <dd class="text-right font-mono">
+                ${safeUrl
+                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-steel underline underline-offset-4 hover:text-white">${escapeHtml(t('match_open_link'))}</a>`
+                  : `<span class="text-muted">-</span>`
+                }
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="border border-white/10 bg-surface p-4 sm:p-5">
+          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('match_sec_stats'))}</div>
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="font-mono text-[11px] text-muted">
+                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_player'))}</th>
+                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_role'))}</th>
+                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_kda'))}</th>
+                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_rating'))}</th>
+                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_adr'))}</th>
+                  <th class="pb-2 font-normal">${escapeHtml(t('match_col_kast'))}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="border border-white/10 bg-surface p-4 sm:p-5">
+          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('match_sec_summary'))}</div>
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            ${escapeHtml(summaryText)}
+          </p>
+        </div>
+      `;
+    }
+
+    function openMatchDetail(key) {
+      if (!findMatchByKey(key)) return;
+      activeMatchKey = key;
+      renderMatchDetail(key);
+      const backdrop = document.getElementById('match-detail-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        const closeBtn = document.getElementById('close-match-btn');
+        if (closeBtn) closeBtn.focus();
+      }
+    }
+
+    function closeMatchDetail() {
+      activeMatchKey = null;
+      const backdrop = document.getElementById('match-detail-backdrop');
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+        if (!activeDossierId) document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function setupDossierEvents() {
+      const backdrop = document.getElementById('player-dossier-backdrop');
+      const panel = document.getElementById('player-dossier-panel');
+      const closeBtn = document.getElementById('close-dossier-btn');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeDossier);
+      }
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          if (!panel || !panel.contains(e.target)) closeDossier();
+        });
+      }
+
+      const matchBackdrop = document.getElementById('match-detail-backdrop');
+      const matchPanel = document.getElementById('match-detail-panel');
+      const closeMatchBtn = document.getElementById('close-match-btn');
+      if (closeMatchBtn) {
+        closeMatchBtn.addEventListener('click', closeMatchDetail);
+      }
+      if (matchBackdrop) {
+        matchBackdrop.addEventListener('click', (e) => {
+          if (!matchPanel || !matchPanel.contains(e.target)) closeMatchDetail();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (activeMatchKey) closeMatchDetail();
+          else if (activeDossierId) closeDossier();
         }
       });
     }
 
-    function applyLanguage(lang) {
-      currentLang = lang === 'en' ? 'en' : 'ru';
-      document.documentElement.lang = currentLang;
+    function renderMatchList(containerId, countId, listType, items) {
+      const container = document.getElementById(containerId);
+      const countEl = document.getElementById(countId);
+      if (!container) return;
 
-      const t = UI_TEXT[currentLang];
+      const list = Array.isArray(items) ? items : [];
+      if (countEl) countEl.textContent = String(list.length);
 
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (key && Object.prototype.hasOwnProperty.call(t, key)) {
-          el.textContent = t[key];
-        }
-      });
-
-      const ruBtn = document.getElementById('lang-ru-btn');
-      const enBtn = document.getElementById('lang-en-btn');
-      const isRu = currentLang === 'ru';
-
-      ruBtn.setAttribute('aria-pressed', String(isRu));
-      enBtn.setAttribute('aria-pressed', String(!isRu));
-
-      ruBtn.className = isRu
-        ? 'px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
-        : 'px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
-
-      enBtn.className = !isRu
-        ? 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
-        : 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
-
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const menuLabel = document.getElementById('mobile-menu-label');
-      const isMenuOpen = menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
-      if (menuLabel) {
-        menuLabel.textContent = isMenuOpen ? t.menu_close : t.menu_open;
+      if (!list.length) {
+        container.innerHTML = `<p class="py-4 font-mono text-xs text-muted">${escapeHtml(t('no_matches_yet'))}</p>`;
+        return;
       }
 
-      syncFeedbackUi();
-      renderFilterButtons();
+      container.innerHTML = list.map((m, idx) => {
+        const resBadge = getResultBadge(m.result);
+        const opp = normalizeValue(m.opponent);
+        const mapVal = normalizeValue(m.map);
+        const scoreVal = normalizeValue(m.score);
+        const dateVal = normalizeValue(m.date);
+        const platformVal = normalizeValue(m.platform);
+        const key = `${listType}:${idx}`;
+
+        return `
+          <div
+            tabindex="0"
+            role="button"
+            data-match-key="${escapeHtml(key)}"
+            class="group cursor-pointer flex flex-wrap items-center justify-between gap-3 py-3 px-1.5 -mx-1.5 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+          >
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 text-sm font-medium text-white">
+                <span>${escapeHtml(opp)}</span>
+                <span class="border border-white/10 bg-ground px-1.5 py-0.5 font-mono text-[11px] text-steel">${escapeHtml(mapVal)}</span>
+              </div>
+              <div class="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+                <span>${escapeHtml(scoreVal)}</span>
+                ${platformVal !== '-' ? `<span>• ${escapeHtml(platformVal)}</span>` : ''}
+                ${dateVal !== '-' ? `<span>• ${escapeHtml(dateVal)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="border px-2 py-0.5 font-mono text-[11px] ${resBadge.cls}">
+                ${escapeHtml(resBadge.label)}
+              </span>
+              <span class="font-mono text-xs text-steel transition-transform group-hover:translate-x-0.5">
+                ${escapeHtml(t('match_open_details'))}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-match-key]').forEach((row) => {
+        const key = row.getAttribute('data-match-key');
+        row.addEventListener('click', () => openMatchDetail(key));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openMatchDetail(key);
+          }
+        });
+      });
+    }
+
+    function renderMatches() {
+      renderMatchList('pracs-list', 'pracs-count', 'pracs', pracsData);
+      renderMatchList('officials-list', 'officials-count', 'officials', officialsData);
+    }
+
+    async function fetchJsonSafe(url, fallback) {
+      try {
+        const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return fallback;
+        const data = await res.json();
+        return Array.isArray(data) ? data : fallback;
+      } catch (_err) {
+        return fallback;
+      }
+    }
+
+    async function loadDataFiles() {
+      const [loadedRoster, loadedPracs, loadedOfficials] = await Promise.all([
+        fetchJsonSafe('roster.json', ROSTER_FALLBACK),
+        fetchJsonSafe('pracs.json', PRACS_FALLBACK),
+        fetchJsonSafe('officials.json', officialsData)
+      ]);
+
+      rosterSlots = loadedRoster;
+      pracsData = loadedPracs;
+      officialsData = loadedOfficials;
+
       renderRoster();
       renderMatches();
-    }
 
-    function setupLanguageSwitch() {
-      document.getElementById('lang-ru-btn').addEventListener('click', () => applyLanguage('ru'));
-      document.getElementById('lang-en-btn').addEventListener('click', () => applyLanguage('en'));
-    }
-
-    async function loadExternalJson() {
-      try {
-        const [rosterRes, pracsRes, officialsRes, contactRes] = await Promise.all([
-          fetch('./roster.json', { cache: 'no-store' }),
-          fetch('./pracs.json', { cache: 'no-store' }),
-          fetch('./officials.json', { cache: 'no-store' }),
-          fetch('./contact.json', { cache: 'no-store' })
-        ]);
-
-        if (rosterRes.ok) {
-          const data = await rosterRes.json();
-          if (Array.isArray(data)) {
-            ROSTER_SLOTS.length = 0;
-            ROSTER_SLOTS.push(...data);
-          }
+      if (activeDossierId) {
+        if (rosterSlots.some((r) => r.id === activeDossierId)) {
+          renderDossierContent(activeDossierId);
+        } else {
+          closeDossier();
         }
-
-        if (pracsRes.ok) {
-          const data = await pracsRes.json();
-          if (Array.isArray(data)) {
-            PAST_PRACS.length = 0;
-            PAST_PRACS.push(...data);
-          }
+      }
+      if (activeMatchKey) {
+        if (findMatchByKey(activeMatchKey)) {
+          renderMatchDetail(activeMatchKey);
+        } else {
+          closeMatchDetail();
         }
-
-        if (officialsRes.ok) {
-          const data = await officialsRes.json();
-          if (Array.isArray(data)) {
-            PAST_OFFICIALS.length = 0;
-            PAST_OFFICIALS.push(...data);
-          }
-        }
-
-        if (contactRes.ok) {
-          const data = await contactRes.json();
-          if (data && typeof data === 'object') {
-            if (typeof data.handle === 'string') CONTACT_CONFIG.handle = data.handle;
-            if (typeof data.email === 'string') CONTACT_CONFIG.email = data.email;
-            if (typeof data.discord === 'string') CONTACT_CONFIG.discord = data.discord;
-            if (typeof data.telegramUrl === 'string') CONTACT_CONFIG.telegramUrl = data.telegramUrl;
-            if (typeof data.formUrl === 'string') CONTACT_CONFIG.formUrl = data.formUrl;
-            if (typeof data.url === 'string') CONTACT_CONFIG.url = data.url;
-            syncContactUi();
-          }
-        }
-
-        renderFilterButtons();
-        renderRoster();
-        renderMatches();
-      } catch (err) {
       }
     }
 
-    setupLanguageSwitch();
-    setupMobileMenu();
-    setupContact();
-    applyLanguage('ru');
-    loadExternalJson();
+    document.addEventListener('DOMContentLoaded', () => {
+      applyFormLinks();
+      setupLanguageSwitch();
+      setupMobileMenu();
+      setupDossierEvents();
+      applyTranslations();
+      loadDataFiles();
+    });
   </script>
 </body>
 </html>
