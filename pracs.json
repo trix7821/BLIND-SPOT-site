@@ -1,2 +1,27 @@
 [
+{
+"id": "cybershoke-14594100",
+"opponent": "team_ChineseBoy",
+"map": "de_anubis",
+"score": "5 : 13",
+"result": "loss",
+"date": "-",
+"platform": "Cybershoke #14594100",
+"matchUrl": "https://cybershoke.net/ru/match/14594100",
+"avgElo": {
+"team": "1368",
+"opponent": "~1399"
+},
+"summary": {
+"ru": "Проиграли 5:13 на Anubis: не хватило сыгранности и разменов, часть игроков просела по рейтингу и ADR.",
+"en": "Lost 5:13 on Anubis: lacked cohesion and trades, with several players dipping in rating and ADR."
+},
+"players": [
+{ "nick": "mushkiter0v", "role": { "ru": "Капитан", "en": "IGL" }, "kda": "16/16/5", "rating": "1.21", "adr": "93", "kast": "72%" },
+{ "nick": "zlaky", "role": { "ru": "Энтри", "en": "Entry" }, "kda": "16/16/5", "rating": "1.27", "adr": "99", "kast": "78%" },
+{ "nick": "Rudddk", "role": { "ru": "Люркер", "en": "Lurker" }, "kda": "11/15/2", "rating": "0.86", "adr": "54", "kast": "72%" },
+{ "nick": "BiToC", "role": { "ru": "Саппорт", "en": "Support" }, "kda": "8/13/4", "rating": "0.77", "adr": "52", "kast": "72%" },
+{ "nick": "kenma?", "role": { "ru": "Снайпер (AWP)", "en": "AWP" }, "kda": "8/17/2", "rating": "0.55", "adr": "46", "kast": "61%" }
+]
+}
 ]
