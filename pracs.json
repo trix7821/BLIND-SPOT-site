@@ -1,27 +1,46 @@
 [
 {
-"id": "cybershoke-14594100",
+"id": "anubis-chineseboy",
 "opponent": "team_ChineseBoy",
 "map": "de_anubis",
-"score": "5 : 13",
-"result": "loss",
+"score": "-",
+"result": "draw",
 "date": "-",
-"platform": "Cybershoke #14594100",
-"matchUrl": "https://cybershoke.net/ru/match/14594100",
+"platform": "-",
+"matchUrl": "",
 "avgElo": {
-"team": "1368",
-"opponent": "~1399"
+"team": "-",
+"opponent": "-"
 },
 "summary": {
-"ru": "Проиграли 5:13 на Anubis: не хватило сыгранности и разменов, часть игроков просела по рейтингу и ADR.",
-"en": "Lost 5:13 on Anubis: lacked cohesion and trades, with several players dipping in rating and ADR."
+"ru": "Тренировочный прак на de_anubis против team_ChineseBoy.",
+"en": "Practice scrim on de_anubis vs team_ChineseBoy."
+},
+"players": []
+},
+{
+"id": "cybershoke-14631849",
+"opponent": "team_Adeyuo",
+"map": "BO3: Mirage / Anubis / Ancient",
+"score": "2 : 1 (11:13, 13:6, 13:0)",
+"result": "win",
+"date": "-",
+"platform": "Cybershoke #14631849",
+"matchUrl": "https://cybershoke.net/ru/match/14631849",
+"avgElo": {
+"team": "~1339",
+"opponent": "~1513"
+},
+"summary": {
+"ru": "Прак против team_Adeyuo — выиграли 2:1 (11:13 Mirage, 13:6 Anubis, 13:0 Ancient — соперники ливнули по ходу карты). Зацепили упорный Mirage, уверенно закрыли Anubis и в сухую переехали соперника на Ancient, несмотря на более высокий средний ELO оппонентов (~1513 против ~1339).",
+"en": "Won 2:1 vs team_Adeyuo (11:13 Mirage, 13:6 Anubis, 13:0 Ancient — opponents left during the map). Took a close Mirage, closed Anubis cleanly, and took Ancient 13:0 despite the opponents' higher average ELO (~1513 vs ~1339)."
 },
 "players": [
-{ "nick": "mushkiter0v", "role": { "ru": "Капитан", "en": "IGL" }, "kda": "16/16/5", "rating": "1.21", "adr": "93", "kast": "72%" },
-{ "nick": "zlaky", "role": { "ru": "Энтри", "en": "Entry" }, "kda": "16/16/5", "rating": "1.27", "adr": "99", "kast": "78%" },
-{ "nick": "Rudddk", "role": { "ru": "Люркер", "en": "Lurker" }, "kda": "11/15/2", "rating": "0.86", "adr": "54", "kast": "72%" },
-{ "nick": "BiToC", "role": { "ru": "Саппорт", "en": "Support" }, "kda": "8/13/4", "rating": "0.77", "adr": "52", "kast": "72%" },
-{ "nick": "kenma?", "role": { "ru": "Снайпер (AWP)", "en": "AWP" }, "kda": "8/17/2", "rating": "0.55", "adr": "46", "kast": "61%" }
+{ "nick": "21trix", "role": { "ru": "-", "en": "-" }, "kda": "8/10/4 (23/32/11)", "rating": "0.94 / 0.97", "adr": "58", "kast": "84%" },
+{ "nick": "ZeQ1Q", "role": { "ru": "-", "en": "-" }, "kda": "17/11/4 (55/32/9)", "rating": "1.43", "adr": "83 (86)", "kast": "84% (80%)" },
+{ "nick": "000 / zlaky", "role": { "ru": "-", "en": "-" }, "kda": "21/9/2 (41/28/10)", "rating": "1.29 / 1.72", "adr": "92 (74)", "kast": "89% (85%)" },
+{ "nick": "kenma?", "role": { "ru": "-", "en": "-" }, "kda": "16/12/3", "rating": "1.37 / 1.31", "adr": "93", "kast": "74%" },
+{ "nick": "Rudddk", "role": { "ru": "-", "en": "-" }, "kda": "13/10/7", "rating": "1.34", "adr": "87", "kast": "89%" }
 ]
 }
 ]
