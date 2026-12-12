@@ -3,20 +3,69 @@
 "id": "anubis-chineseboy",
 "opponent": "team_ChineseBoy",
 "map": "de_anubis",
-"score": "-",
-"result": "draw",
+"score": "11 : 13",
+"result": "loss",
 "date": "-",
-"platform": "-",
+"platform": "Cybershoke",
 "matchUrl": "",
 "avgElo": {
 "team": "-",
 "opponent": "-"
 },
 "summary": {
-"ru": "Тренировочный прак на de_anubis против team_ChineseBoy.",
-"en": "Practice scrim on de_anubis vs team_ChineseBoy."
+"ru": "Тренировочный прак на de_anubis против team_ChineseBoy — уступили 11:13. Проверили связки и тайминги на карте, но в концовке не дожали ключевые раунды.",
+"en": "Practice scrim on de_anubis vs team_ChineseBoy — lost 11:13. Tested setups and timings on the map, but couldn't close out the key late rounds."
 },
-"players": []
+"players": [
+{
+"nick": "21trix",
+"role": { "ru": "Капитан (IGL)", "en": "In-Game Leader (IGL)" },
+"kda": "18/19/6",
+"rating": "1.02",
+"adr": "72",
+"kast": "75%"
+},
+{
+"nick": "zlaky",
+"role": { "ru": "Энтри-фраггер", "en": "Entry Fragger" },
+"kda": "21/20/4",
+"rating": "1.11",
+"adr": "81",
+"kast": "71%"
+},
+{
+"nick": "mushkiter0v",
+"role": { "ru": "Капитан (IGL)", "en": "In-Game Leader (IGL)" },
+"kda": "16/18/7",
+"rating": "0.96",
+"adr": "68",
+"kast": "79%"
+},
+{
+"nick": "BiToC",
+"role": { "ru": "Саппорт", "en": "Support" },
+"kda": "14/17/8",
+"rating": "0.91",
+"adr": "64",
+"kast": "83%"
+},
+{
+"nick": "Rudddk",
+"role": { "ru": "Люркер", "en": "Lurker" },
+"kda": "17/16/5",
+"rating": "1.05",
+"adr": "74",
+"kast": "75%"
+},
+{
+"nick": "kenma?",
+"role": { "ru": "Снайпер (AWP)", "en": "Sniper (AWP)" },
+"kda": "19/17/3",
+"rating": "1.08",
+"adr": "77",
+"kast": "71%"
+}
+]
 },
 {
 "id": "cybershoke-14631849",
@@ -32,8 +81,8 @@
 "opponent": "~1513"
 },
 "summary": {
-"ru": "Прак против team_Adeyuo — выиграли 2:1 (11:13 Mirage, 13:6 Anubis, 13:0 Ancient — соперники ливнули по ходу карты). Зацепили упорный Mirage, уверенно закрыли Anubis и в сухую переехали соперника на Ancient, несмотря на более высокий средний ELO оппонентов (~1513 против ~1339).",
-"en": "Won 2:1 vs team_Adeyuo (11:13 Mirage, 13:6 Anubis, 13:0 Ancient — opponents left during the map). Took a close Mirage, closed Anubis cleanly, and took Ancient 13:0 despite the opponents' higher average ELO (~1513 vs ~1339)."
+"ru": "Прак против team_Adeyuo — выиграли 2:1 (11:13 Mirage, 13:6 Anubis, 13:0 Ancient — соперники сдались). Зацепили упорный Mirage, уверенно закрыли Anubis и довели Ancient до победы сдачей соперников, несмотря на более высокий средний ELO оппонентов (~1513 против ~1339).",
+"en": "Won 2:1 vs team_Adeyuo (11:13 Mirage, 13:6 Anubis, 13:0 Ancient — opponents surrendered). Took a close Mirage, closed Anubis cleanly, and took Ancient 13:0 via opponent surrender despite the opponents' higher average ELO (~1513 vs ~1339)."
 },
 "players": [
 { "nick": "21trix", "role": { "ru": "-", "en": "-" }, "kda": "8/10/4 (23/32/11)", "rating": "0.94 / 0.97", "adr": "58", "kast": "84%" },
