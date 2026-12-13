@@ -1325,7 +1325,12 @@
 
       document.getElementById('close-dossier-btn')?.addEventListener('click', closePlayerDossier);
       document.getElementById('player-dossier-backdrop')?.addEventListener('click', (e) => {
-        if (e.target.id === 'player-dossier-backdrop') closePlayerDossier();
+        if (!e.target.closest('#player-dossier-panel')) closePlayerDossier();
+      });
+
+      document.getElementById('close-match-btn')?.addEventListener('click', closeMatchDetail);
+      document.getElementById('match-detail-backdrop')?.addEventListener('click', (e) => {
+        if (!e.target.closest('#match-detail-panel')) closeMatchDetail();
       });
 
       document.getElementById('close-match-btn')?.addEventListener('click', closeMatchDetail);
