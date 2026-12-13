@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -19,8 +19,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
           },
           colors: {
             ground: '#0b0c0e',
@@ -53,7 +53,7 @@
     body {
       background-color: #0b0c0e;
       color: #e4e8ed;
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
       text-rendering: optimizeLegibility;
     }
@@ -416,7 +416,7 @@
             <div id="pracs-list" class="mt-3 divide-y divide-white/10"></div>
           </div>
 
-          <!-- Правый блок: официальные матчи -->
+          <!-- Правый блок: официальные матчи (сворачиваемые турниры) -->
           <div class="shadow-panel border border-white/10 p-4 sm:p-5">
             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
               <h3 data-i18n="officials_heading" class="font-mono text-sm font-medium text-crimson">
@@ -425,7 +425,7 @@
               <span id="officials-count" class="border border-white/10 bg-ground px-2 py-0.5 font-mono text-xs text-muted">0</span>
             </div>
 
-            <div id="officials-list" class="mt-3 divide-y divide-white/10"></div>
+            <div id="officials-list" class="mt-3 space-y-2.5"></div>
           </div>
         </div>
       </div>
@@ -551,13 +551,12 @@
   <script>
     const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdYk4XgiVZ2zPGHm7rFXQUxq8zr2VMS4Dzm5Twc-bhYtuiODw/viewform?usp=publish-editor';
 
+    // Данные состава, праков и официалок загружаются из roster.json, pracs.json и officials.json
     const ROSTER_FALLBACK = [];
 
     const PRACS_FALLBACK = [];
 
-    let rosterSlots = ROSTER_FALLBACK.slice();
-    let pracsData = PRACS_FALLBACK.slice();
-    let officialsData = [];
+    const OFFICIALS_FALLBACK = [];
 
     const UI_TEXT = {
       ru: {
@@ -579,12 +578,10 @@
         status_in_roster: 'В составе',
         status_on_trial: 'На просмотре',
         status_open_slot: 'Открытый слот',
-        card_open_dossier: 'Открыть профиль →',
         card_role_label: 'Роль',
         card_region_label: 'Регион',
-        card_level_label: 'Уровень / опыт',
-        card_joined_label: 'В команде с',
-        card_slot_open_cta: 'Подать заявку на слот →',
+        card_level_label: 'Ранг / ELO',
+        card_hours_label: 'Опыт / часы',
         dossier_kicker: 'PROFILE // BLIND SPOT CS2',
         dossier_sec_identity: 'ИГРОВОЙ ПРОФИЛЬ',
         dossier_name_label: 'Имя',
@@ -592,7 +589,7 @@
         dossier_age_suffix: 'лет',
         dossier_region_label: 'Регион',
         dossier_hours_label: 'Опыт / часы',
-        dossier_rank_label: 'Ранг / уровень',
+        dossier_rank_label: 'Ранг / ELO',
         dossier_joined_label: 'В команде с',
         dossier_apply_slot: 'Заполнить анкету на слот',
         dossier_open_slot_desc: 'Позиция открыта для отклика. Заполните анкету — мы свяжемся с вами по указанным в заявке данным.',
@@ -601,13 +598,14 @@
         pracs_heading: 'Праки',
         officials_heading: 'Официальные матчи',
         no_matches_yet: 'Записи отсутствуют.',
+        no_tournament_matches: 'В этом турнире матчей пока нет.',
         match_open_details: 'Отчёт →',
         match_sec_overview: 'СВОДКА МАТЧА',
         match_sec_stats: 'СТАТИСТИКА ИГРОКОВ',
         match_sec_summary: 'РАЗБОР И ИТОГ',
-        match_platform_label: 'Платформа / ID',
+        match_platform_label: 'Платформа',
         match_score_label: 'Счёт',
-        match_avg_elo_label: 'Средний рейтинг / ELO',
+        match_avg_elo_label: 'Средний ELO',
         match_link_label: 'Ссылка на матч',
         match_open_link: 'Открыть матч ↗',
         match_col_player: 'Игрок',
@@ -658,12 +656,10 @@
         status_in_roster: 'In roster',
         status_on_trial: 'On trial',
         status_open_slot: 'Open slot',
-        card_open_dossier: 'Open profile →',
         card_role_label: 'Role',
         card_region_label: 'Region',
-        card_level_label: 'Level / exp',
-        card_joined_label: 'Joined',
-        card_slot_open_cta: 'Apply for slot →',
+        card_level_label: 'Rank / ELO',
+        card_hours_label: 'Exp / hrs',
         dossier_kicker: 'PROFILE // BLIND SPOT CS2',
         dossier_sec_identity: 'PLAYER PROFILE',
         dossier_name_label: 'Name',
@@ -671,7 +667,7 @@
         dossier_age_suffix: 'y/o',
         dossier_region_label: 'Region',
         dossier_hours_label: 'Experience / hrs',
-        dossier_rank_label: 'Rank / level',
+        dossier_rank_label: 'Rank / ELO',
         dossier_joined_label: 'Joined',
         dossier_apply_slot: 'Apply for slot',
         dossier_open_slot_desc: 'This position is open for applications. Fill out the form — we will reply via your submission.',
@@ -680,13 +676,14 @@
         pracs_heading: 'Scrims',
         officials_heading: 'Official matches',
         no_matches_yet: 'No matches recorded yet.',
+        no_tournament_matches: 'No matches recorded in this tournament yet.',
         match_open_details: 'Report →',
         match_sec_overview: 'MATCH OVERVIEW',
         match_sec_stats: 'PLAYER STATS',
         match_sec_summary: 'REVIEW & SUMMARY',
-        match_platform_label: 'Platform / ID',
+        match_platform_label: 'Platform',
         match_score_label: 'Score',
-        match_avg_elo_label: 'Avg rating / ELO',
+        match_avg_elo_label: 'Avg ELO',
         match_link_label: 'Match link',
         match_open_link: 'Open match ↗',
         match_col_player: 'Player',
@@ -740,38 +737,24 @@
 
     let currentLang = 'ru';
     let currentFilter = 'all';
-    let mobileMenuOpen = false;
-    let activeDossierId = null;
-    let activeMatchKey = null;
+    let rosterSlots = ROSTER_FALLBACK.slice();
+    let pracsData = PRACS_FALLBACK.slice();
+    let officialsData = OFFICIALS_FALLBACK.slice();
+    const expandedTournaments = {};
 
-    function t(key) {
+    function ui(key) {
       const dict = UI_TEXT[currentLang] || UI_TEXT.ru;
-      return dict[key] !== undefined ? dict[key] : UI_TEXT.ru[key] || key;
+      return dict[key] !== undefined ? dict[key] : (UI_TEXT.ru[key] || key);
     }
 
-    function pickLang(val) {
-      if (!val) return '';
-      if (typeof val === 'string') return val;
-      return val[currentLang] || val.ru || val.en || '';
-    }
-
-    function normalizeValue(val) {
-      const raw = String(val ?? '').trim();
-      if (!raw || raw === '—') return '-';
-      const lower = raw.toLowerCase();
-      if (
-        lower === 'не указано' ||
-        lower === 'не указаны' ||
-        lower === 'неизвестно' ||
-        lower === 'уточняется' ||
-        lower === 'уточняется на просмотре' ||
-        lower === 'not specified' ||
-        lower === 'tbd' ||
-        lower === 'tbd during trial'
-      ) {
-        return '-';
+    function locText(val) {
+      if (val === null || val === undefined) return '-';
+      if (typeof val === 'string') return val.trim() || '-';
+      if (typeof val === 'object') {
+        const picked = val[currentLang] ?? val.ru ?? val.en ?? '-';
+        return String(picked).trim() || '-';
       }
-      return raw;
+      return String(val);
     }
 
     function escapeHtml(str) {
@@ -783,41 +766,488 @@
         .replace(/'/g, '&#39;');
     }
 
-    function sanitizeUrl(url) {
-      if (!url || typeof url !== 'string') return '';
-      const trimmed = url.trim();
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return '';
-    }
-
-    function getFormUrl() {
-      return sanitizeUrl(FORM_URL) || '#join';
-    }
-
     function applyFormLinks() {
-      const url = getFormUrl();
-      document.querySelectorAll('[data-form-link]').forEach((el) => {
-        el.href = url;
+      document.querySelectorAll('[data-form-link]').forEach((link) => {
+        link.setAttribute('href', FORM_URL);
       });
     }
 
-    function applyTranslations() {
+    function renderFilterButtons() {
+      const container = document.getElementById('status-filters');
+      if (!container) return;
+
+      const filters = [
+        { key: 'all', label: ui('filter_all') },
+        { key: 'in_roster', label: ui('status_in_roster') },
+        { key: 'on_trial', label: ui('status_on_trial') },
+        { key: 'open_slot', label: ui('status_open_slot') }
+      ];
+
+      container.innerHTML = '';
+      filters.forEach((f) => {
+        const active = currentFilter === f.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = `border px-2.5 py-1 font-mono text-xs transition-colors ${
+          active
+            ? 'border-steel/60 bg-steel/20 text-white'
+            : 'border-white/15 bg-surface text-muted hover:border-steel/40 hover:text-white'
+        }`;
+        btn.textContent = f.label;
+        btn.addEventListener('click', () => {
+          currentFilter = f.key;
+          renderFilterButtons();
+          renderRosterGrid();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderRosterCard(item) {
+      const isOpenSlot = item.kind === 'open_slot' || item.status === 'open_slot';
+      const meta = STATUS_META[item.status] || STATUS_META.in_roster;
+      const title = escapeHtml(locText(item.title || item.nickname || item.slotType));
+      const role = escapeHtml(locText(item.role));
+      const rank = escapeHtml(locText(item.rankOrLevel));
+      const hours = escapeHtml(locText(item.hours));
+      const region = escapeHtml(locText(item.region));
+      const roleTag = escapeHtml(item.roleShort || (isOpenSlot ? 'SLOT' : 'CS2'));
+
+      const subLine = isOpenSlot
+        ? escapeHtml(locText(item.note || ui('dossier_open_slot_desc')))
+        : `${escapeHtml(locText(item.realName))}${item.age ? ` · ${escapeHtml(item.age)} ${escapeHtml(ui('dossier_age_suffix'))}` : ''} · ${region}`;
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'hltv-card group text-left border border-white/10 p-5 flex flex-col justify-between gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel';
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted">${roleTag}</span>
+            <span class="inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] ${meta.badgeClass}">
+              <span class="h-1.5 w-1.5 ${meta.dotClass}" aria-hidden="true"></span>
+              <span>${escapeHtml(ui(meta.labelKey))}</span>
+            </span>
+          </div>
+
+          <h3 class="mt-2.5 font-mono text-xl font-semibold text-white group-hover:text-steel transition-colors">
+            ${title}
+          </h3>
+          <p class="mt-1 text-xs text-muted line-clamp-2">
+            ${subLine}
+          </p>
+        </div>
+
+        <div class="pt-3.5 border-t border-white/10 grid grid-cols-3 gap-2 font-mono text-xs">
+          <div>
+            <div class="text-[10px] uppercase text-muted">${escapeHtml(ui('card_role_label'))}</div>
+            <div class="mt-0.5 text-ink truncate">${role}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-muted">${escapeHtml(ui('card_level_label'))}</div>
+            <div class="mt-0.5 text-white truncate">${rank}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase text-muted">${escapeHtml(ui('card_hours_label'))}</div>
+            <div class="mt-0.5 text-ink truncate">${hours}</div>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openPlayerDossier(item));
+      return card;
+    }
+
+    function renderRosterGrid() {
+      const grid = document.getElementById('roster-grid');
+      const emptyEl = document.getElementById('roster-empty');
+      if (!grid) return;
+
+      const list = Array.isArray(rosterSlots) ? rosterSlots : [];
+      const filtered = currentFilter === 'all'
+        ? list
+        : list.filter((item) => item.status === currentFilter);
+
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+      filtered.forEach((item) => {
+        grid.appendChild(renderRosterCard(item));
+      });
+    }
+
+    function openPlayerDossier(member) {
+      const backdrop = document.getElementById('player-dossier-backdrop');
+      const roleTop = document.getElementById('dossier-role-top');
+      const nameEl = document.getElementById('dossier-player-name');
+      const subEl = document.getElementById('dossier-player-sub');
+      const badgeEl = document.getElementById('dossier-status-badge');
+      const dotEl = document.getElementById('dossier-status-dot');
+      const statusTextEl = document.getElementById('dossier-status-text');
+      const bodyEl = document.getElementById('dossier-body');
+      if (!backdrop || !bodyEl) return;
+
+      const isOpenSlot = member.kind === 'open_slot' || member.status === 'open_slot';
+      const meta = STATUS_META[member.status] || STATUS_META.in_roster;
+
+      if (roleTop) roleTop.textContent = locText(member.role);
+      if (nameEl) nameEl.textContent = locText(member.title || member.nickname || member.slotType);
+      if (subEl) {
+        subEl.textContent = isOpenSlot
+          ? locText(member.note || ui('dossier_open_slot_desc'))
+          : `${locText(member.realName)}${member.age ? ` · ${member.age} ${ui('dossier_age_suffix')}` : ''}`;
+      }
+
+      if (badgeEl) badgeEl.className = `inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] ${meta.badgeClass}`;
+      if (dotEl) dotEl.className = `h-1.5 w-1.5 ${meta.dotClass}`;
+      if (statusTextEl) statusTextEl.textContent = ui(meta.labelKey);
+
+      const rows = [
+        { label: ui('dossier_name_label'), value: locText(member.realName) },
+        { label: ui('dossier_age_label'), value: member.age ? `${member.age} ${ui('dossier_age_suffix')}` : '-' },
+        { label: ui('dossier_region_label'), value: locText(member.region) },
+        { label: ui('dossier_rank_label'), value: locText(member.rankOrLevel) },
+        { label: ui('dossier_hours_label'), value: locText(member.hours) },
+        { label: ui('dossier_joined_label'), value: locText(member.joinedAt) }
+      ];
+
+      const rowsHtml = rows.map((r) => `
+        <div class="flex items-center justify-between gap-4 px-4 py-2.5">
+          <span class="text-muted">${escapeHtml(r.label)}</span>
+          <span class="font-mono text-white text-right">${escapeHtml(r.value)}</span>
+        </div>
+      `).join('');
+
+      const slotCtaHtml = isOpenSlot
+        ? `
+          <div class="border border-crimson/40 bg-crimson/10 p-4 space-y-3">
+            <p class="text-sm leading-relaxed text-ink">${escapeHtml(locText(member.note || ui('dossier_open_slot_desc')))}</p>
+            <a
+              href="${escapeHtml(FORM_URL)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center border border-steel/50 bg-steel/15 px-4 py-2.5 font-mono text-xs text-white transition-colors hover:bg-steel/25"
+            >
+              ${escapeHtml(ui('dossier_apply_slot'))} ↗
+            </a>
+          </div>
+        `
+        : '';
+
+      bodyEl.innerHTML = `
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-steel mb-2">${escapeHtml(ui('dossier_sec_identity'))}</div>
+          <div class="border border-white/10 bg-surface divide-y divide-white/10 text-sm">
+            ${rowsHtml}
+          </div>
+        </div>
+        ${slotCtaHtml}
+      `;
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function closePlayerDossier() {
+      document.getElementById('player-dossier-backdrop')?.classList.add('hidden');
+    }
+
+    function renderResultBadge(result) {
+      const norm = (result || '').toLowerCase();
+      if (norm === 'win') {
+        return `<span class="shrink-0 whitespace-nowrap border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-300">${escapeHtml(ui('result_win'))}</span>`;
+      }
+      if (norm === 'loss') {
+        return `<span class="shrink-0 whitespace-nowrap border border-crimson/50 bg-crimson/15 px-2 py-0.5 font-mono text-[11px] font-medium text-red-300">${escapeHtml(ui('result_loss'))}</span>`;
+      }
+      return `<span class="shrink-0 whitespace-nowrap border border-white/15 bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-muted">${escapeHtml(ui('result_draw'))}</span>`;
+    }
+
+    function renderMatchRow(match, onClick) {
+      const row = document.createElement('div');
+      row.className = 'py-3 first:pt-1 last:pb-1';
+
+      const opponent = escapeHtml(match.opponent || '-');
+      const map = escapeHtml(match.map || '-');
+      const score = escapeHtml(match.score || '-');
+      const platform = escapeHtml(match.platform || '-');
+      const date = escapeHtml(match.date || '');
+      const meta = date ? `${score} · ${platform} · ${date}` : `${score} · ${platform}`;
+
+      row.innerHTML = `
+        <button
+          type="button"
+          class="w-full text-left flex items-center justify-between gap-3 group focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
+        >
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-medium text-white group-hover:text-steel transition-colors truncate">
+                ${opponent}
+              </span>
+              <span class="border border-white/10 bg-surfaceAlt px-1.5 py-0.5 font-mono text-[11px] text-muted break-words">
+                ${map}
+              </span>
+            </div>
+            <div class="mt-1 font-mono text-xs text-muted">
+              ${meta}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            ${renderResultBadge(match.result)}
+            <span class="whitespace-nowrap font-mono text-xs text-steel group-hover:translate-x-0.5 transition-transform">
+              ${escapeHtml(ui('match_open_details'))}
+            </span>
+          </div>
+        </button>
+      `;
+
+      row.querySelector('button')?.addEventListener('click', () => onClick(match));
+      return row;
+    }
+
+    function renderPracsList() {
+      const container = document.getElementById('pracs-list');
+      const countEl = document.getElementById('pracs-count');
+      if (!container) return;
+
+      const list = Array.isArray(pracsData) ? pracsData : [];
+      if (countEl) countEl.textContent = String(list.length);
+
+      container.innerHTML = '';
+      if (!list.length) {
+        container.innerHTML = `<p class="py-4 text-sm text-muted">${escapeHtml(ui('no_matches_yet'))}</p>`;
+        return;
+      }
+
+      list.forEach((match) => {
+        container.appendChild(renderMatchRow(match, (m) => openMatchDetail(m, ui('pracs_heading'))));
+      });
+    }
+
+    function normalizeOfficialTournaments(raw) {
+      if (!Array.isArray(raw) || !raw.length) return [];
+
+      const hasGroups = raw.some((item) => item && typeof item === 'object' && Array.isArray(item.matches));
+      if (hasGroups) {
+        return raw.map((g, i) => ({
+          key: g.tournament || `tour-${i}`,
+          title: g.tournament || `Tournament #${i + 1}`,
+          matches: Array.isArray(g.matches) ? g.matches : []
+        }));
+      }
+
+      const map = new Map();
+      raw.forEach((m, i) => {
+        const name = (m.tournament || m.league || m.cup || 'Official Matches').toString();
+        if (!map.has(name)) {
+          map.set(name, { key: name || `group-${i}`, title: name, matches: [] });
+        }
+        map.get(name).matches.push(m);
+      });
+      return Array.from(map.values());
+    }
+
+    function renderOfficialsList() {
+      const container = document.getElementById('officials-list');
+      const countEl = document.getElementById('officials-count');
+      if (!container) return;
+
+      const groups = normalizeOfficialTournaments(officialsData);
+      const total = groups.reduce((acc, g) => acc + g.matches.length, 0);
+      if (countEl) countEl.textContent = String(total);
+
+      container.innerHTML = '';
+      if (!groups.length) {
+        container.innerHTML = `<p class="py-4 text-sm text-muted">${escapeHtml(ui('no_matches_yet'))}</p>`;
+        return;
+      }
+
+      groups.forEach((group, idx) => {
+        if (expandedTournaments[group.key] === undefined) {
+          expandedTournaments[group.key] = idx === 0;
+        }
+        const isOpen = Boolean(expandedTournaments[group.key]);
+        const wins = group.matches.filter((m) => (m.result || '').toLowerCase() === 'win').length;
+        const losses = group.matches.filter((m) => (m.result || '').toLowerCase() === 'loss').length;
+
+        const block = document.createElement('div');
+        block.className = 'border border-white/10 bg-ground/70';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        toggleBtn.className = 'w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left transition-colors hover:bg-surfaceAlt/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel';
+
+        toggleBtn.innerHTML = `
+          <div class="min-w-0 flex items-center gap-2.5">
+            <span class="font-mono text-xs text-steel w-3 shrink-0">${isOpen ? '▾' : '▸'}</span>
+            <span class="font-medium text-sm text-white truncate">${escapeHtml(group.title)}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 font-mono text-[11px]">
+            <span class="text-emerald-300">${wins}W</span>
+            <span class="text-muted">/</span>
+            <span class="text-red-300">${losses}L</span>
+            <span class="border border-white/15 bg-surface px-1.5 py-0.5 text-muted">${group.matches.length}</span>
+          </div>
+        `;
+
+        const body = document.createElement('div');
+        body.className = `${isOpen ? '' : 'hidden '}border-t border-white/10 px-3.5 py-2.5 divide-y divide-white/10 bg-surface/50`;
+
+        if (!group.matches.length) {
+          body.innerHTML = `<p class="py-2 text-xs text-muted">${escapeHtml(ui('no_tournament_matches'))}</p>`;
+        } else {
+          group.matches.forEach((match) => {
+            body.appendChild(renderMatchRow(match, (m) => openMatchDetail(m, group.title)));
+          });
+        }
+
+        toggleBtn.addEventListener('click', () => {
+          expandedTournaments[group.key] = !expandedTournaments[group.key];
+          renderOfficialsList();
+        });
+
+        block.appendChild(toggleBtn);
+        block.appendChild(body);
+        container.appendChild(block);
+      });
+    }
+
+    function openMatchDetail(match, categoryLabel) {
+      const backdrop = document.getElementById('match-detail-backdrop');
+      const catEl = document.getElementById('match-detail-category');
+      const mapEl = document.getElementById('match-detail-map');
+      const titleEl = document.getElementById('match-detail-title');
+      const metaEl = document.getElementById('match-detail-meta');
+      const badgeEl = document.getElementById('match-detail-result-badge');
+      const bodyEl = document.getElementById('match-detail-body');
+      if (!backdrop || !bodyEl) return;
+
+      const norm = (match.result || '').toLowerCase();
+      if (catEl) catEl.textContent = categoryLabel || 'MATCH REPORT';
+      if (mapEl) mapEl.textContent = match.map || '-';
+      if (titleEl) titleEl.textContent = `BLIND SPOT vs ${match.opponent || '-'}`;
+      if (metaEl) metaEl.textContent = `${match.score || '-'} · ${match.platform || '-'}${match.date ? ` · ${match.date}` : ''}`;
+
+      if (badgeEl) {
+        if (norm === 'win') {
+          badgeEl.className = 'border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] text-emerald-300';
+          badgeEl.textContent = ui('result_win');
+        } else if (norm === 'loss') {
+          badgeEl.className = 'border border-crimson/50 bg-crimson/15 px-2.5 py-1 font-mono text-[11px] text-red-300';
+          badgeEl.textContent = ui('result_loss');
+        } else {
+          badgeEl.className = 'border border-white/15 bg-surface px-2.5 py-1 font-mono text-[11px] text-muted';
+          badgeEl.textContent = ui('result_draw');
+        }
+      }
+
+      const avgTeam = match.avgElo?.team || '-';
+      const avgOpp = match.avgElo?.opponent || '-';
+      const avgEloStr = (avgTeam !== '-' || avgOpp !== '-') ? `${avgTeam} vs ${avgOpp}` : '-';
+      const players = Array.isArray(match.players) ? match.players : [];
+
+      let tableHtml = '';
+      if (players.length) {
+        const rows = players.map((p) => `
+          <tr class="border-t border-white/10 font-mono text-xs">
+            <td class="py-2.5 px-3 text-white font-medium whitespace-nowrap">${escapeHtml(p.nick || '-')}</td>
+            <td class="py-2.5 px-3 text-muted whitespace-nowrap">${escapeHtml(locText(p.role))}</td>
+            <td class="py-2.5 px-3 text-ink whitespace-nowrap">${escapeHtml(p.kda || '-')}</td>
+            <td class="py-2.5 px-3 text-white whitespace-nowrap">${escapeHtml(p.rating || '-')}</td>
+            <td class="py-2.5 px-3 text-ink whitespace-nowrap">${escapeHtml(p.adr || '-')}</td>
+            <td class="py-2.5 px-3 text-ink whitespace-nowrap">${escapeHtml(p.kast || '-')}</td>
+          </tr>
+        `).join('');
+
+        tableHtml = `
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider text-steel mb-2">${escapeHtml(ui('match_sec_stats'))}</div>
+            <div class="overflow-x-auto border border-white/10 bg-surface">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surfaceAlt font-mono text-[11px] uppercase text-muted">
+                    <th class="py-2.5 px-3">${escapeHtml(ui('match_col_player'))}</th>
+                    <th class="py-2.5 px-3">${escapeHtml(ui('match_col_role'))}</th>
+                    <th class="py-2.5 px-3">${escapeHtml(ui('match_col_kda'))}</th>
+                    <th class="py-2.5 px-3">${escapeHtml(ui('match_col_rating'))}</th>
+                    <th class="py-2.5 px-3">${escapeHtml(ui('match_col_adr'))}</th>
+                    <th class="py-2.5 px-3">${escapeHtml(ui('match_col_kast'))}</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      const linkHtml = match.matchUrl
+        ? `
+          <div>
+            <a
+              href="${escapeHtml(match.matchUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 border border-steel/40 bg-steel/10 px-3.5 py-2 font-mono text-xs text-steel hover:bg-steel/20 hover:text-white transition-colors"
+            >
+              ${escapeHtml(ui('match_open_link'))}
+            </a>
+          </div>
+        `
+        : '';
+
+      bodyEl.innerHTML = `
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-steel mb-2">${escapeHtml(ui('match_sec_overview'))}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
+            <div class="border border-white/10 bg-surface p-3">
+              <div class="text-[10px] uppercase text-muted">${escapeHtml(ui('match_platform_label'))}</div>
+              <div class="mt-1 text-white truncate">${escapeHtml(match.platform || '-')}</div>
+            </div>
+            <div class="border border-white/10 bg-surface p-3">
+              <div class="text-[10px] uppercase text-muted">${escapeHtml(ui('match_score_label'))}</div>
+              <div class="mt-1 text-white break-words">${escapeHtml(match.score || '-')}</div>
+            </div>
+            <div class="border border-white/10 bg-surface p-3 col-span-2 sm:col-span-1">
+              <div class="text-[10px] uppercase text-muted">${escapeHtml(ui('match_avg_elo_label'))}</div>
+              <div class="mt-1 text-white truncate">${escapeHtml(avgEloStr)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-steel mb-2">${escapeHtml(ui('match_sec_summary'))}</div>
+          <p class="border border-white/10 bg-surface p-4 text-sm leading-relaxed text-ink">
+            ${escapeHtml(locText(match.summary))}
+          </p>
+        </div>
+
+        ${tableHtml}
+        ${linkHtml}
+      `;
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeMatchDetail() {
+      document.getElementById('match-detail-backdrop')?.classList.add('hidden');
+    }
+
+    function applyLanguage() {
       document.documentElement.lang = currentLang;
-      document.title = t('page_title');
+      document.title = ui('page_title');
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
-        if (key) el.textContent = t(key);
+        if (key) el.textContent = ui(key);
       });
-
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const menuLabel = document.getElementById('mobile-menu-label');
-      if (menuBtn) {
-        menuBtn.setAttribute('aria-label', mobileMenuOpen ? t('menu_close') : t('menu_open'));
-      }
-      if (menuLabel) {
-        menuLabel.textContent = mobileMenuOpen ? t('menu_close') : t('menu_open');
-      }
 
       const ruBtn = document.getElementById('lang-ru-btn');
       const enBtn = document.getElementById('lang-en-btn');
@@ -825,605 +1255,97 @@
         const isRu = currentLang === 'ru';
         ruBtn.setAttribute('aria-pressed', String(isRu));
         enBtn.setAttribute('aria-pressed', String(!isRu));
-        ruBtn.className = isRu
-          ? 'px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
-          : 'px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
-        enBtn.className = !isRu
-          ? 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors bg-steel/20 text-white'
-          : 'border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors text-muted hover:text-white';
+        ruBtn.className = `px-2.5 py-1 font-mono text-xs transition-colors ${isRu ? 'bg-steel/20 text-white' : 'text-muted hover:text-white'}`;
+        enBtn.className = `border-l border-white/15 px-2.5 py-1 font-mono text-xs transition-colors ${!isRu ? 'bg-steel/20 text-white' : 'text-muted hover:text-white'}`;
       }
 
-      renderStatusFilters();
-      renderRoster();
-      renderMatches();
+      const mobileNav = document.getElementById('mobile-nav');
+      const mobileLabel = document.getElementById('mobile-menu-label');
+      if (mobileLabel && mobileNav) {
+        mobileLabel.textContent = mobileNav.classList.contains('hidden') ? ui('menu_open') : ui('menu_close');
+      }
 
-      if (activeDossierId) {
-        renderDossierContent(activeDossierId);
-      }
-      if (activeMatchKey) {
-        renderMatchDetail(activeMatchKey);
-      }
+      renderFilterButtons();
+      renderRosterGrid();
+      renderPracsList();
+      renderOfficialsList();
     }
 
-    function setupLanguageSwitch() {
-      const ruBtn = document.getElementById('lang-ru-btn');
-      const enBtn = document.getElementById('lang-en-btn');
-      if (ruBtn) {
-        ruBtn.addEventListener('click', () => {
-          if (currentLang !== 'ru') {
-            currentLang = 'ru';
-            applyTranslations();
-          }
-        });
-      }
-      if (enBtn) {
-        enBtn.addEventListener('click', () => {
-          if (currentLang !== 'en') {
-            currentLang = 'en';
-            applyTranslations();
-          }
-        });
-      }
-    }
+    async function loadExternalJsonIfAvailable() {
+      if (window.location.protocol === 'file:') return;
 
-    function setMobileMenuState(open) {
-      mobileMenuOpen = Boolean(open);
-      const nav = document.getElementById('mobile-nav');
-      const btn = document.getElementById('mobile-menu-btn');
-      const label = document.getElementById('mobile-menu-label');
-      if (nav) nav.classList.toggle('hidden', !mobileMenuOpen);
-      if (btn) {
-        btn.setAttribute('aria-expanded', String(mobileMenuOpen));
-        btn.setAttribute('aria-label', mobileMenuOpen ? t('menu_close') : t('menu_open'));
-      }
-      if (label) label.textContent = mobileMenuOpen ? t('menu_close') : t('menu_open');
-    }
-
-    function setupMobileMenu() {
-      const btn = document.getElementById('mobile-menu-btn');
-      if (btn) {
-        btn.addEventListener('click', () => setMobileMenuState(!mobileMenuOpen));
-      }
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => setMobileMenuState(false));
-      });
-    }
-
-    function renderStatusFilters() {
-      const container = document.getElementById('status-filters');
-      if (!container) return;
-      const filters = [
-        { key: 'all', label: t('filter_all') },
-        { key: 'in_roster', label: t('status_in_roster') },
-        { key: 'on_trial', label: t('status_on_trial') },
-        { key: 'open_slot', label: t('status_open_slot') }
+      const targets = [
+        { url: 'roster.json', apply: (data) => { if (Array.isArray(data) && data.length) { rosterSlots = data; renderRosterGrid(); } } },
+        { url: 'pracs.json', apply: (data) => { if (Array.isArray(data) && data.length) { pracsData = data; renderPracsList(); } } },
+        { url: 'officials.json', apply: (data) => { if (Array.isArray(data) && data.length) { officialsData = data; renderOfficialsList(); } } }
       ];
-      container.innerHTML = filters.map((f) => {
-        const active = currentFilter === f.key;
-        const activeClasses = active
-          ? 'border-steel/60 bg-steel/20 text-white'
-          : 'border-white/15 bg-surface text-muted hover:border-white/30 hover:text-white';
-        return `<button type="button" class="border px-3 py-1.5 font-mono text-xs transition-colors ${activeClasses}" data-filter="${escapeHtml(f.key)}" aria-pressed="${String(active)}">${escapeHtml(f.label)}</button>`;
-      }).join('');
 
-      container.querySelectorAll('button[data-filter]').forEach((btn) => {
+      for (const item of targets) {
+        try {
+          const res = await fetch(item.url, { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            item.apply(json);
+          }
+        } catch (_) {
+          // Используем встроенные данные при локальном запуске или отсутствии файла
+        }
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const nextFilter = btn.getAttribute('data-filter');
-          if (nextFilter && nextFilter !== currentFilter) {
-            currentFilter = nextFilter;
-            renderStatusFilters();
-            renderRoster();
+          const lang = btn.getAttribute('data-lang');
+          if (lang && lang !== currentLang) {
+            currentLang = lang;
+            applyLanguage();
           }
         });
       });
-    }
 
-    function getStatusMeta(status) {
-      return STATUS_META[status] || STATUS_META.open_slot;
-    }
-
-    function renderRoster() {
-      const grid = document.getElementById('roster-grid');
-      const emptyEl = document.getElementById('roster-empty');
-      if (!grid || !emptyEl) return;
-
-      const filtered = currentFilter === 'all'
-        ? rosterSlots
-        : rosterSlots.filter((item) => item.status === currentFilter);
-
-      if (!filtered.length) {
-        grid.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-      emptyEl.classList.add('hidden');
-
-      grid.innerHTML = filtered.map((item) => {
-        const meta = getStatusMeta(item.status);
-        const isOpenSlot = item.kind === 'open_slot' || item.status === 'open_slot';
-        const title = normalizeValue(pickLang(item.title) || item.nickname);
-        const role = normalizeValue(pickLang(item.role));
-        const region = normalizeValue(pickLang(item.region));
-        const levelOrHours = normalizeValue(pickLang(item.rankOrLevel) || pickLang(item.hours));
-        const joinedAt = normalizeValue(pickLang(item.joinedAt));
-        const realName = normalizeValue(pickLang(item.realName));
-        const hasRealName = realName !== '-';
-        const ageBadge = item.age ? `${escapeHtml(item.age)} ${escapeHtml(t('dossier_age_suffix'))}` : '';
-
-        const identitySubline = !isOpenSlot && (hasRealName || ageBadge)
-          ? `<div class="mt-0.5 font-mono text-[11px] text-muted">${hasRealName ? escapeHtml(realName) : ''}${hasRealName && ageBadge ? ' • ' : ''}${ageBadge}</div>`
-          : '';
-
-        return `
-          <article
-            tabindex="0"
-            role="button"
-            data-roster-id="${escapeHtml(item.id)}"
-            aria-label="${escapeHtml(title)} — ${escapeHtml(t(meta.labelKey))}"
-            class="hltv-card cursor-pointer border border-white/10 p-4 sm:p-5 flex flex-col justify-between gap-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 border px-2 py-0.5 font-mono text-[11px] ${meta.badgeClass}">
-                  <span class="h-1.5 w-1.5 ${meta.dotClass}" aria-hidden="true"></span>
-                  <span>${escapeHtml(t(meta.labelKey))}</span>
-                </span>
-                <span class="font-mono text-[11px] text-steel">${escapeHtml(normalizeValue(item.roleShort) !== '-' ? item.roleShort : 'SLOT')}</span>
-              </div>
-
-              <h3 class="mt-3 font-mono text-lg font-medium text-white">${escapeHtml(title)}</h3>
-              ${identitySubline}
-
-              <dl class="mt-3.5 space-y-1.5 border-t border-white/10 pt-3 text-xs">
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="text-muted">${escapeHtml(t('card_role_label'))}</dt>
-                  <dd class="text-right font-medium text-ink">${escapeHtml(role)}</dd>
-                </div>
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="text-muted">${escapeHtml(t('card_level_label'))}</dt>
-                  <dd class="text-right font-mono text-ink">${escapeHtml(levelOrHours)}</dd>
-                </div>
-                ${!isOpenSlot ? `
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="text-muted">${escapeHtml(t('card_joined_label'))}</dt>
-                  <dd class="text-right font-mono text-ink">${escapeHtml(joinedAt)}</dd>
-                </div>
-                <div class="flex items-baseline justify-between gap-2">
-                  <dt class="text-muted">${escapeHtml(t('card_region_label'))}</dt>
-                  <dd class="text-right text-muted">${escapeHtml(region)}</dd>
-                </div>` : ''}
-              </dl>
-            </div>
-
-            <div class="flex items-center justify-end border-t border-white/10 pt-3 font-mono text-xs text-steel">
-              <span>${escapeHtml(isOpenSlot ? t('card_slot_open_cta') : t('card_open_dossier'))}</span>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-roster-id]').forEach((card) => {
-        const id = card.getAttribute('data-roster-id');
-        card.addEventListener('click', () => openDossier(id));
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openDossier(id);
-          }
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', () => {
+          const willOpen = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden', !willOpen);
+          mobileBtn.setAttribute('aria-expanded', String(willOpen));
+          applyLanguage();
         });
+
+        mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileNav.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            applyLanguage();
+          });
+        });
+      }
+
+      document.getElementById('close-dossier-btn')?.addEventListener('click', closePlayerDossier);
+      document.getElementById('player-dossier-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'player-dossier-backdrop') closePlayerDossier();
       });
-    }
 
-    function renderDossierContent(id) {
-      const item = rosterSlots.find((r) => r.id === id);
-      const body = document.getElementById('dossier-body');
-      if (!item || !body) return;
-
-      const meta = getStatusMeta(item.status);
-      const isOpenSlot = item.kind === 'open_slot' || item.status === 'open_slot';
-
-      const nameEl = document.getElementById('dossier-player-name');
-      const subEl = document.getElementById('dossier-player-sub');
-      const roleTopEl = document.getElementById('dossier-role-top');
-      const badgeEl = document.getElementById('dossier-status-badge');
-      const dotEl = document.getElementById('dossier-status-dot');
-      const statusTextEl = document.getElementById('dossier-status-text');
-
-      const displayTitle = normalizeValue(pickLang(item.title) || item.nickname);
-      const displayRole = normalizeValue(pickLang(item.role));
-      const realName = normalizeValue(pickLang(item.realName));
-      const regionVal = normalizeValue(pickLang(item.region));
-
-      if (nameEl) nameEl.textContent = displayTitle;
-      if (roleTopEl) roleTopEl.textContent = displayRole;
-      if (subEl) {
-        const hasRealName = realName !== '-';
-        const hasRegion = regionVal !== '-';
-        const ageText = item.age ? `${item.age} ${t('dossier_age_suffix')}` : '';
-        subEl.textContent = [hasRealName ? realName : '', ageText, hasRegion ? regionVal : ''].filter(Boolean).join(' • ') || normalizeValue(pickLang(item.slotType)) || 'BLIND SPOT CS2';
-      }
-      if (badgeEl) badgeEl.className = `inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] ${meta.badgeClass}`;
-      if (dotEl) dotEl.className = `h-1.5 w-1.5 ${meta.dotClass}`;
-      if (statusTextEl) statusTextEl.textContent = t(meta.labelKey);
-
-      const row = (label, value) => `
-        <div class="flex items-baseline justify-between gap-3 py-1.5">
-          <dt class="text-xs text-muted">${escapeHtml(label)}</dt>
-          <dd class="text-right font-mono text-xs text-white">${escapeHtml(normalizeValue(value))}</dd>
-        </div>
-      `;
-
-      if (isOpenSlot) {
-        body.innerHTML = `
-          <div class="border border-white/10 bg-surface p-4 sm:p-5">
-            <div class="font-mono text-[11px] text-steel">${escapeHtml(t('dossier_sec_identity'))}</div>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">
-              ${escapeHtml(normalizeValue(pickLang(item.note)) !== '-' ? pickLang(item.note) : t('dossier_open_slot_desc'))}
-            </p>
-            <dl class="mt-4 divide-y divide-white/10 border-t border-white/10 pt-2">
-              ${row(t('card_role_label'), displayRole)}
-            </dl>
-          </div>
-
-          <div>
-            <a
-              href="${escapeHtml(getFormUrl())}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center border border-crimson/60 bg-crimson/15 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-crimson hover:bg-crimson/25"
-            >
-              ${escapeHtml(t('dossier_apply_slot'))}
-            </a>
-          </div>
-        `;
-        return;
-      }
-
-      const displayAge = item.age ? `${item.age} ${t('dossier_age_suffix')}` : '-';
-
-      body.innerHTML = `
-        <div class="border border-white/10 bg-surface p-4 sm:p-5">
-          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('dossier_sec_identity'))}</div>
-          <dl class="mt-3 divide-y divide-white/10">
-            ${row(t('dossier_name_label'), realName)}
-            ${row(t('dossier_age_label'), displayAge)}
-            ${row(t('dossier_region_label'), regionVal)}
-            ${row(t('dossier_rank_label'), pickLang(item.rankOrLevel))}
-            ${row(t('dossier_hours_label'), pickLang(item.hours))}
-            ${row(t('dossier_joined_label'), pickLang(item.joinedAt))}
-          </dl>
-        </div>
-      `;
-    }
-
-    function openDossier(id) {
-      const item = rosterSlots.find((r) => r.id === id);
-      if (!item) return;
-      activeDossierId = id;
-      renderDossierContent(id);
-      const backdrop = document.getElementById('player-dossier-backdrop');
-      if (backdrop) {
-        backdrop.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-        const closeBtn = document.getElementById('close-dossier-btn');
-        if (closeBtn) closeBtn.focus();
-      }
-    }
-
-    function closeDossier() {
-      activeDossierId = null;
-      const backdrop = document.getElementById('player-dossier-backdrop');
-      if (backdrop) {
-        backdrop.classList.add('hidden');
-        if (!activeMatchKey) document.body.classList.remove('overflow-hidden');
-      }
-    }
-
-    function findMatchByKey(key) {
-      if (!key) return null;
-      const [type, idxStr] = key.split(':');
-      const idx = Number(idxStr);
-      const source = type === 'officials' ? officialsData : pracsData;
-      if (!Array.isArray(source) || !source[idx]) return null;
-      return { type, index: idx, match: source[idx] };
-    }
-
-    function getResultBadge(result) {
-      const res = String(result || '').toLowerCase();
-      if (res === 'win') {
-        return { cls: 'border-steel/45 bg-steel/15 text-steel', label: t('result_win') };
-      }
-      if (res === 'loss') {
-        return { cls: 'border-crimson/50 bg-crimson/15 text-[#f2b8b8]', label: t('result_loss') };
-      }
-      return { cls: 'border-white/15 bg-surface text-muted', label: t('result_draw') };
-    }
-
-    function renderMatchDetail(key) {
-      const found = findMatchByKey(key);
-      const body = document.getElementById('match-detail-body');
-      if (!found || !body) return;
-
-      const { type, match } = found;
-      const titleEl = document.getElementById('match-detail-title');
-      const catEl = document.getElementById('match-detail-category');
-      const mapEl = document.getElementById('match-detail-map');
-      const metaEl = document.getElementById('match-detail-meta');
-      const badgeEl = document.getElementById('match-detail-result-badge');
-
-      const opponent = normalizeValue(match.opponent);
-      const mapName = normalizeValue(match.map);
-      const score = normalizeValue(match.score);
-      const dateStr = normalizeValue(match.date);
-      const platform = normalizeValue(match.platform);
-      const safeUrl = sanitizeUrl(match.matchUrl);
-      const resBadge = getResultBadge(match.result);
-
-      if (catEl) catEl.textContent = type === 'officials' ? t('officials_heading').toUpperCase() : t('pracs_heading').toUpperCase();
-      if (mapEl) mapEl.textContent = mapName;
-      if (titleEl) titleEl.textContent = `BLIND SPOT vs ${opponent}`;
-      if (metaEl) metaEl.textContent = [score !== '-' ? score : '', dateStr !== '-' ? dateStr : ''].filter(Boolean).join(' • ') || '-';
-      if (badgeEl) {
-        badgeEl.className = `border px-2.5 py-1 font-mono text-[11px] ${resBadge.cls}`;
-        badgeEl.textContent = resBadge.label;
-      }
-
-      const avgTeam = normalizeValue(match.avgElo && match.avgElo.team);
-      const avgOpp = normalizeValue(match.avgElo && match.avgElo.opponent);
-      const avgText = (avgTeam !== '-' || avgOpp !== '-')
-        ? `${avgTeam} vs ${avgOpp}`
-        : '-';
-
-      const summaryText = normalizeValue(pickLang(match.summary));
-      const players = Array.isArray(match.players) ? match.players : [];
-
-      const rowsHtml = players.length
-        ? players.map((p) => {
-            const pRole = normalizeValue(pickLang(p.role));
-            return `
-              <tr class="border-t border-white/10 font-mono text-xs">
-                <td class="py-2.5 pr-3 font-medium text-white">${escapeHtml(normalizeValue(p.nick))}</td>
-                <td class="py-2.5 pr-3 font-sans text-muted">${escapeHtml(pRole)}</td>
-                <td class="py-2.5 pr-3 text-ink tabular-nums">${escapeHtml(normalizeValue(p.kda))}</td>
-                <td class="py-2.5 pr-3 text-white tabular-nums">${escapeHtml(normalizeValue(p.rating))}</td>
-                <td class="py-2.5 pr-3 text-ink tabular-nums">${escapeHtml(normalizeValue(p.adr))}</td>
-                <td class="py-2.5 text-ink tabular-nums">${escapeHtml(normalizeValue(p.kast))}</td>
-              </tr>
-            `;
-          }).join('')
-        : `<tr><td colspan="6" class="py-4 font-mono text-xs text-muted">-</td></tr>`;
-
-      body.innerHTML = `
-        <div class="border border-white/10 bg-surface p-4 sm:p-5">
-          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('match_sec_overview'))}</div>
-          <dl class="mt-3 divide-y divide-white/10 text-xs">
-            <div class="flex items-baseline justify-between gap-3 py-2">
-              <dt class="text-muted">${escapeHtml(t('match_platform_label'))}</dt>
-              <dd class="text-right font-mono text-white">${escapeHtml(platform)}</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-3 py-2">
-              <dt class="text-muted">${escapeHtml(t('match_score_label'))}</dt>
-              <dd class="text-right font-mono text-white">${escapeHtml(score)}</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-3 py-2">
-              <dt class="text-muted">${escapeHtml(t('match_avg_elo_label'))}</dt>
-              <dd class="text-right font-mono text-white">${escapeHtml(avgText)}</dd>
-            </div>
-            <div class="flex items-baseline justify-between gap-3 py-2">
-              <dt class="text-muted">${escapeHtml(t('match_link_label'))}</dt>
-              <dd class="text-right font-mono">
-                ${safeUrl
-                  ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-steel underline underline-offset-4 hover:text-white">${escapeHtml(t('match_open_link'))}</a>`
-                  : `<span class="text-muted">-</span>`
-                }
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="border border-white/10 bg-surface p-4 sm:p-5">
-          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('match_sec_stats'))}</div>
-          <div class="mt-3 overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="font-mono text-[11px] text-muted">
-                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_player'))}</th>
-                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_role'))}</th>
-                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_kda'))}</th>
-                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_rating'))}</th>
-                  <th class="pb-2 pr-3 font-normal">${escapeHtml(t('match_col_adr'))}</th>
-                  <th class="pb-2 font-normal">${escapeHtml(t('match_col_kast'))}</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="border border-white/10 bg-surface p-4 sm:p-5">
-          <div class="font-mono text-[11px] text-steel">${escapeHtml(t('match_sec_summary'))}</div>
-          <p class="mt-2.5 text-sm leading-relaxed text-muted">
-            ${escapeHtml(summaryText)}
-          </p>
-        </div>
-      `;
-    }
-
-    function openMatchDetail(key) {
-      if (!findMatchByKey(key)) return;
-      activeMatchKey = key;
-      renderMatchDetail(key);
-      const backdrop = document.getElementById('match-detail-backdrop');
-      if (backdrop) {
-        backdrop.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden');
-        const closeBtn = document.getElementById('close-match-btn');
-        if (closeBtn) closeBtn.focus();
-      }
-    }
-
-    function closeMatchDetail() {
-      activeMatchKey = null;
-      const backdrop = document.getElementById('match-detail-backdrop');
-      if (backdrop) {
-        backdrop.classList.add('hidden');
-        if (!activeDossierId) document.body.classList.remove('overflow-hidden');
-      }
-    }
-
-    function setupDossierEvents() {
-      const backdrop = document.getElementById('player-dossier-backdrop');
-      const panel = document.getElementById('player-dossier-panel');
-      const closeBtn = document.getElementById('close-dossier-btn');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closeDossier);
-      }
-      if (backdrop) {
-        backdrop.addEventListener('click', (e) => {
-          if (!panel || !panel.contains(e.target)) closeDossier();
-        });
-      }
-
-      const matchBackdrop = document.getElementById('match-detail-backdrop');
-      const matchPanel = document.getElementById('match-detail-panel');
-      const closeMatchBtn = document.getElementById('close-match-btn');
-      if (closeMatchBtn) {
-        closeMatchBtn.addEventListener('click', closeMatchDetail);
-      }
-      if (matchBackdrop) {
-        matchBackdrop.addEventListener('click', (e) => {
-          if (!matchPanel || !matchPanel.contains(e.target)) closeMatchDetail();
-        });
-      }
+      document.getElementById('close-match-btn')?.addEventListener('click', closeMatchDetail);
+      document.getElementById('match-detail-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'match-detail-backdrop') closeMatchDetail();
+      });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          if (activeMatchKey) closeMatchDetail();
-          else if (activeDossierId) closeDossier();
-        }
-      });
-    }
-
-    function renderMatchList(containerId, countId, listType, items) {
-      const container = document.getElementById(containerId);
-      const countEl = document.getElementById(countId);
-      if (!container) return;
-
-      const list = Array.isArray(items) ? items : [];
-      if (countEl) countEl.textContent = String(list.length);
-
-      if (!list.length) {
-        container.innerHTML = `<p class="py-4 font-mono text-xs text-muted">${escapeHtml(t('no_matches_yet'))}</p>`;
-        return;
-      }
-
-      container.innerHTML = list.map((m, idx) => {
-        const resBadge = getResultBadge(m.result);
-        const opp = normalizeValue(m.opponent);
-        const mapVal = normalizeValue(m.map);
-        const scoreVal = normalizeValue(m.score);
-        const dateVal = normalizeValue(m.date);
-        const platformVal = normalizeValue(m.platform);
-        const key = `${listType}:${idx}`;
-
-        return `
-          <div
-            tabindex="0"
-            role="button"
-            data-match-key="${escapeHtml(key)}"
-            class="group cursor-pointer flex items-start sm:items-center justify-between gap-3 py-3 px-1.5 -mx-1.5 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:ring-1 focus-visible:ring-steel"
-          >
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-2 text-sm font-medium text-white">
-                <span class="truncate">${escapeHtml(opp)}</span>
-                <span class="border border-white/10 bg-ground px-1.5 py-0.5 font-mono text-[11px] text-steel">${escapeHtml(mapVal)}</span>
-              </div>
-              <div class="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
-                <span>${escapeHtml(scoreVal)}</span>
-                ${platformVal !== '-' ? `<span>• ${escapeHtml(platformVal)}</span>` : ''}
-                ${dateVal !== '-' ? `<span>• ${escapeHtml(dateVal)}</span>` : ''}
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0 pt-0.5 sm:pt-0">
-              <span class="whitespace-nowrap border px-2 py-0.5 font-mono text-[11px] ${resBadge.cls}">
-                ${escapeHtml(resBadge.label)}
-              </span>
-              <span class="whitespace-nowrap font-mono text-xs text-steel transition-transform group-hover:translate-x-0.5">
-                ${escapeHtml(t('match_open_details'))}
-              </span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.querySelectorAll('[data-match-key]').forEach((row) => {
-        const key = row.getAttribute('data-match-key');
-        row.addEventListener('click', () => openMatchDetail(key));
-        row.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openMatchDetail(key);
-          }
-        });
-      });
-    }
-
-    function renderMatches() {
-      renderMatchList('pracs-list', 'pracs-count', 'pracs', pracsData);
-      renderMatchList('officials-list', 'officials-count', 'officials', officialsData);
-    }
-
-    async function fetchJsonSafe(url, fallback) {
-      try {
-        const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) return fallback;
-        const data = await res.json();
-        return Array.isArray(data) ? data : fallback;
-      } catch (_err) {
-        return fallback;
-      }
-    }
-
-    async function loadDataFiles() {
-      const [loadedRoster, loadedPracs, loadedOfficials] = await Promise.all([
-        fetchJsonSafe('roster.json', ROSTER_FALLBACK),
-        fetchJsonSafe('pracs.json', PRACS_FALLBACK),
-        fetchJsonSafe('officials.json', officialsData)
-      ]);
-
-      rosterSlots = loadedRoster;
-      pracsData = loadedPracs;
-      officialsData = loadedOfficials;
-
-      renderRoster();
-      renderMatches();
-
-      if (activeDossierId) {
-        if (rosterSlots.some((r) => r.id === activeDossierId)) {
-          renderDossierContent(activeDossierId);
-        } else {
-          closeDossier();
-        }
-      }
-      if (activeMatchKey) {
-        if (findMatchByKey(activeMatchKey)) {
-          renderMatchDetail(activeMatchKey);
-        } else {
+          closePlayerDossier();
           closeMatchDetail();
         }
-      }
+      });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       applyFormLinks();
-      setupLanguageSwitch();
-      setupMobileMenu();
-      setupDossierEvents();
-      applyTranslations();
-      loadDataFiles();
+      bindEvents();
+      applyLanguage();
+      loadExternalJsonIfAvailable();
     });
   </script>
 </body>
