@@ -40,7 +40,7 @@
 "role": { "ru": "Саппорт", "en": "Support" },
 "roleShort": "SUPPORT",
 "region": { "ru": "Киев", "en": "Kyiv" },
-"rankOrLevel": { "ru": "5 лвл / 1100 ELO", "en": "Lvl 5 / 1100 ELO" },
+"rankOrLevel": { "ru": "1100 ELO", "en": "1100 ELO" },
 "hours": { "ru": "2000 часов", "en": "2000 hrs" },
 "joinedAt": { "ru": "10.12.2026", "en": "10.12.2026" }
 },
@@ -55,7 +55,7 @@
 "role": { "ru": "Люркер", "en": "Lurker" },
 "roleShort": "LURKER",
 "region": { "ru": "Киев", "en": "Kyiv" },
-"rankOrLevel": { "ru": "8 лвл FACEIT / 1600 ELO", "en": "FACEIT Lvl 8 / 1600 ELO" },
+"rankOrLevel": { "ru": "1600 ELO", "en": "1600 ELO" },
 "hours": { "ru": "2200 часов", "en": "2200 hrs" },
 "joinedAt": { "ru": "09.12.2026", "en": "09.12.2026" }
 },
