@@ -1,22 +1,63 @@
 [
 {
-"id": "prac-chineseeboy-anubis",
+"id": "prac-chineseeboy-14594100",
 "opponent": "team_ChineseBoy",
 "map": "de_anubis",
-"score": "11 : 13",
+"score": "5 : 13",
 "result": "loss",
-"platform": "Cybershoke",
+"platform": "Cybershoke #14594100",
 "date": "11.12.2026",
-"matchUrl": "",
+"matchUrl": "https://cybershoke.net/ru/match/14594100",
 "avgElo": {
-"team": "-",
-"opponent": "-"
+"team": "1368",
+"opponent": "~1399"
 },
 "summary": {
-"ru": "Упорный прак на de_anubis против team_ChineseBoy. Уступили в концовке 11:13.",
-"en": "Competitive practice on de_anubis against team_ChineseBoy. Dropped a close one 11:13."
+"ru": "Проиграли 5:13 на Anubis: не хватило сыгранности и разменов, часть игроков просела по рейтингу и ADR.",
+"en": "Lost 5:13 on Anubis: lacked cohesion and trades, with part of the lineup down on rating and ADR."
 },
-"players": []
+"players": [
+{
+"nick": "mushkiter0v",
+"role": { "ru": "Капитан", "en": "IGL" },
+"kda": "16/16/5",
+"rating": "1.21",
+"adr": "93",
+"kast": "72%"
+},
+{
+"nick": "zlaky",
+"role": { "ru": "Энтри", "en": "Entry" },
+"kda": "16/16/5",
+"rating": "1.27",
+"adr": "99",
+"kast": "78%"
+},
+{
+"nick": "Rudddk",
+"role": { "ru": "Люркер", "en": "Lurker" },
+"kda": "11/15/2",
+"rating": "0.86",
+"adr": "54",
+"kast": "72%"
+},
+{
+"nick": "BiToC",
+"role": { "ru": "Саппорт", "en": "Support" },
+"kda": "8/13/4",
+"rating": "0.77",
+"adr": "52",
+"kast": "72%"
+},
+{
+"nick": "kenma?",
+"role": { "ru": "Снайпер (AWP)", "en": "Sniper (AWP)" },
+"kda": "8/17/2",
+"rating": "0.55",
+"adr": "46",
+"kast": "61%"
+}
+]
 },
 {
 "id": "prac-adeyuo-14631849",
