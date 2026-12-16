@@ -11,7 +11,7 @@
 "roleShort": "ENTRY",
 "region": { "ru": "Воронеж", "en": "Voronezh" },
 "rankOrLevel": { "ru": "1600 ELO", "en": "1600 ELO" },
-"hours": { "ru": "-", "en": "-" },
+"hours": { "ru": "1600", "en": "1600" },
 "joinedAt": { "ru": "16.12.2026", "en": "16.12.2026" }
 },
 {
@@ -19,14 +19,14 @@
 "kind": "player",
 "nickname": "zlaky",
 "title": { "ru": "zlaky", "en": "zlaky" },
-"realName": { "ru": "-", "en": "-" },
-"age": null,
+"realName": { "ru": "Сергей", "en": "Sergey" },
+"age": 17,
 "status": "in_roster",
 "role": { "ru": "Саппорт", "en": "Support" },
 "roleShort": "SUP",
-"region": { "ru": "Москва", "en": "Moscow" },
-"rankOrLevel": { "ru": "-", "en": "-" },
-"hours": { "ru": "2000+", "en": "2000+" },
+"region": { "ru": "Россия", "en": "Russia" },
+"rankOrLevel": { "ru": "1300 ELO", "en": "1300 ELO" },
+"hours": { "ru": "1500", "en": "1500" },
 "joinedAt": { "ru": "-", "en": "-" }
 },
 {
