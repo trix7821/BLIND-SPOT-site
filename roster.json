@@ -30,21 +30,6 @@
 "joinedAt": { "ru": "-", "en": "-" }
 },
 {
-"id": "mushkiter0v",
-"kind": "player",
-"nickname": "mushkiter0v",
-"title": { "ru": "mushkiter0v", "en": "mushkiter0v" },
-"realName": { "ru": "-", "en": "-" },
-"age": null,
-"status": "in_roster",
-"role": { "ru": "Капитан / Опорник", "en": "IGL / Anchor" },
-"roleShort": "IGL",
-"region": { "ru": "-", "en": "-" },
-"rankOrLevel": { "ru": "-", "en": "-" },
-"hours": { "ru": "-", "en": "-" },
-"joinedAt": { "ru": "-", "en": "-" }
-},
-{
 "id": "BiToC",
 "kind": "player",
 "nickname": "BiToC",
