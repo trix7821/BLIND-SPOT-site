@@ -27,7 +27,7 @@
 "region": { "ru": "Россия", "en": "Russia" },
 "rankOrLevel": { "ru": "1300 ELO", "en": "1300 ELO" },
 "hours": { "ru": "1500", "en": "1500" },
-"joinedAt": { "ru": "-", "en": "-" }
+"joinedAt": { "ru": "10.12.2026", "en": "10.12.2026" }
 },
 {
 "id": "BiToC",
@@ -42,7 +42,7 @@
 "region": { "ru": "Киев", "en": "Kyiv" },
 "rankOrLevel": { "ru": "1100 ELO", "en": "1100 ELO" },
 "hours": { "ru": "2000+", "en": "2000+" },
-"joinedAt": { "ru": "-", "en": "-" }
+"joinedAt": { "ru": "10.12.2026", "en": "10.12.2026" }
 },
 {
 "id": "Rudddk",
@@ -57,22 +57,22 @@
 "region": { "ru": "Киев", "en": "Kyiv" },
 "rankOrLevel": { "ru": "1600 ELO", "en": "1600 ELO" },
 "hours": { "ru": "2200", "en": "2200" },
-"joinedAt": { "ru": "-", "en": "-" }
+"joinedAt": { "ru": "09.12.2026", "en": "09.12.2026" }
 },
 {
 "id": "kenma",
 "kind": "player",
 "nickname": "kenma?",
 "title": { "ru": "kenma?", "en": "kenma?" },
-"realName": { "ru": "-", "en": "-" },
-"age": null,
+"realName": { "ru": "Али", "en": "Ali" },
+"age": 18,
 "status": "in_roster",
 "role": { "ru": "Снайпер (AWP)", "en": "Sniper (AWP)" },
 "roleShort": "AWP",
-"region": { "ru": "-", "en": "-" },
-"rankOrLevel": { "ru": "-", "en": "-" },
-"hours": { "ru": "-", "en": "-" },
-"joinedAt": { "ru": "-", "en": "-" }
+"region": { "ru": "МСК", "en": "MSK" },
+"rankOrLevel": { "ru": "1600 ELO", "en": "1600 ELO" },
+"hours": { "ru": "500", "en": "500" },
+"joinedAt": { "ru": "09.12.2026", "en": "09.12.2026" }
 },
 {
 "id": "coach-slot",
